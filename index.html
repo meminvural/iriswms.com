@@ -705,6 +705,32 @@ body.fd-acik{overflow:hidden}
   .fd-tablo input,.fd-tablo select{width:62%;min-width:0}
   .fd-eylem{padding:8px 12px}
 }
+/* Stok Kartı Hareket Geçmişi */
+.hgFiltre{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.hgOzet{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.hgOzet span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13.5px}
+.hgSaril{overflow-x:auto}
+table.hgTablo{width:100%;border-collapse:collapse;font-size:14px}
+table.hgTablo th{text-align:left;color:var(--muted);font-weight:700;padding:9px 5px;border-bottom:2px solid var(--line);font-size:12.5px;text-transform:uppercase;white-space:nowrap}
+table.hgTablo td{padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}
+table.hgTablo tbody tr:nth-child(even){background:#fafbfd}
+table.hgTablo td.sayi{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hg-plus{color:var(--ok);font-weight:700}.hg-minus{color:var(--danger);font-weight:700}
+.hgAciklama{min-width:100px;max-width:150px;word-break:break-word}
+table.hgTablo td.sayi{padding-left:4px;padding-right:4px}
+table.hgTablo td:empty{display:none}
+.hgTablo .pill{font-size:12px;padding:2px 8px}
+@media (max-width:900px){ .hgFiltre{grid-template-columns:1fr 1fr} }
+@media (max-width:700px){
+  .hgFiltre{grid-template-columns:1fr}
+  table.hgTablo thead{display:none}
+  table.hgTablo,table.hgTablo tbody{display:block}
+  table.hgTablo tr{display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:8px 10px;background:#fff !important}
+  table.hgTablo td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 0;font-size:15px;text-align:right}
+  table.hgTablo td::before{content:attr(data-l);font-weight:700;color:var(--muted);text-align:left;flex:none}
+  table.hgTablo td.sayi{text-align:right}
+  .hgAciklama{max-width:none;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -2098,6 +2124,45 @@ body.fd-acik{overflow:hidden}
           </div>
           <div id="ncSalCokOnlyUyari" style="display:none;font-size:13px;color:var(--muted);padding:10px 0;text-align:center">Bu kartı düzenleme yetkiniz yok, sadece görüntüleyebilirsiniz.</div>
         </div>
+              <div class="card" id="hgKutu" style="display:none;margin-top:14px">
+          <h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span id="hgBaslik">📜 Stok Hareket Geçmişi</span>
+            <span style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-ghost btn-sm" id="hgExcelBtn">📥 Excel</button>
+              <button class="btn btn-ghost btn-sm adminOnly" id="hgDuzeltBtn">🔧 Stok Düzelt</button>
+            </span>
+          </h3>
+          <div style="font-size:13.5px;color:var(--muted);margin-bottom:8px">Bu malzemenin tüm stok hareketleri: en yeni üstte, her satırda hareket öncesi ve sonrası stok. Hareketler silinemez ve değiştirilemez; düzeltmeler yeni bir ters/düzeltme kaydı olarak eklenir.</div>
+          <div id="hgYetkiNotu" style="display:none;font-size:13.5px;background:var(--warn-50);color:var(--warn);border-radius:8px;padding:7px 10px;margin-bottom:8px">Yalnızca yetkili olduğunuz depoların hareketleri gösterilir.</div>
+          <div class="hgFiltre">
+            <div class="field"><label>Başlangıç Tarihi</label><input id="hgBas" type="date"></div>
+            <div class="field"><label>Bitiş Tarihi</label><input id="hgBit" type="date"></div>
+            <div class="field"><label>Hareket Türü</label>
+              <select id="hgTip"><option value="">Tümü</option><option value="GIRIS">Giriş</option><option value="CIKIS">Çıkış</option><option value="TRANSFER">Transfer</option><option value="ZIMMET">Zimmet</option><option value="DUZELTME">Düzeltme / İptal / Sistem</option></select>
+            </div>
+            <div class="field"><label>Depo / Lokasyon</label><select id="hgDepo"></select></div>
+            <div class="field"><label>Kullanıcı</label><select id="hgKullanici"></select></div>
+            <div class="field"><label>Belge / Talep No</label><input id="hgBelge" placeholder="örn. 123 veya T-2026-045" maxlength="60"></div>
+            <div class="field" style="display:flex;align-items:flex-end;gap:8px;grid-column:span 2"><button class="btn btn-primary" id="hgFiltreBtn">Filtrele</button><button class="btn btn-ghost" id="hgTemizleBtn">Temizle</button></div>
+          </div>
+          <div id="hgIslemPanel" class="adminOnly" style="display:none;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 12px">
+            <div id="hgIslemBaslik" style="font-weight:700;margin-bottom:8px"></div>
+            <div class="grid2">
+              <div class="field" id="hgIslemDepoWrap"><label>Depo</label><select id="hgIslemDepo"></select></div>
+              <div class="field" id="hgIslemMiktarWrap"><label>Doğru (sayılan) miktar</label><input id="hgIslemMiktar" type="number" step="any" min="0"></div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label>Masraf Merkezi</label><select id="hgIslemMasraf"></select></div>
+              <div class="field"><label>Açıklama (zorunlu)</label><input id="hgIslemAciklama" maxlength="300" placeholder="Düzeltme nedeni"></div>
+            </div>
+            <div style="display:flex;gap:8px"><button class="btn btn-primary" id="hgIslemKaydet">Kaydet</button><button class="btn btn-ghost" id="hgIslemIptal">Vazgeç</button></div>
+          </div>
+          <div class="hgOzet" id="hgOzet"></div>
+          <div class="hgSaril" id="hgListe"><div class="spin"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap">
+            <span id="hgSayfaBilgi" style="font-size:13.5px;color:var(--muted)"></span>
+            <span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" id="hgOncekiBtn">← Önceki</button><button class="btn btn-ghost btn-sm" id="hgSonrakiBtn">Sonraki →</button></span>
+          </div>
+        </div>
       </section>
 
     </main>
@@ -2687,11 +2752,11 @@ async function boot() {
     a.style.display = izinVarMi(a.dataset.view) ? '' : 'none';
   });
   navGruplariGuncelle();
-  ['tbDepo','syDepo','rfDepo','rfAutoDepo','hzDepo','tpDepo','irKaynak','irHedef','rpDepo','tlDepo'].forEach(id => fillSelect($(id), state.settings.depolar, 'ad'));
+  ['tbDepo','syDepo','rfDepo','rfAutoDepo','hzDepo','tpDepo','irKaynak','irHedef','rpDepo','tlDepo','hgIslemDepo'].forEach(id => fillSelect($(id), state.settings.depolar, 'ad'));
   // tbSeg/tpSeg varsayilan olarak "GİRİŞ" secili basliyor - depo listesini bastan ana depolarla sinirla
   depoSecenekleriGirisKisitla('tbDepo', 'GİRİŞ');
   depoSecenekleriGirisKisitla('tpDepo', 'GİRİŞ');
-  ['tbMasraf','hzMasraf','tpMasraf','irMasraf'].forEach(id => fillSelect($(id), state.settings.masrafMerkezleri, 'ad'));
+  ['tbMasraf','hzMasraf','tpMasraf','irMasraf','hgIslemMasraf'].forEach(id => fillSelect($(id), state.settings.masrafMerkezleri, 'ad'));
   const personelEtiketli = personelEtiketliListesi();
   fillSelect($('irTalepDepartman'), state.settings.departmanlar, 'ad');
   fillSelect($('irTalepPersonel'), personelEtiketli, 'ad');
@@ -3439,6 +3504,7 @@ function openEditCard(k) {
   $('ncButonlar').style.display = duzenlemeYetkisiVar ? 'flex' : 'none';
   $('ncSalCokOnlyUyari').style.display = duzenlemeYetkisiVar ? 'none' : 'block';
 
+  hgAc(k);
   goView('yenikart');
 }
 document.querySelectorAll('#araYeniKartBtn').forEach(function(b){ b.addEventListener('click', function() {
@@ -3447,6 +3513,7 @@ document.querySelectorAll('#araYeniKartBtn').forEach(function(b){ b.addEventList
   $('ncBtn').textContent = 'Kartı Oluştur';
   $('ncSilBtn').style.display = 'none';
   $('ncDepoDagilimKutu').style.display = 'none';
+  $('hgKutu').style.display = 'none'; HG.kartId = null;
   $('ncAcilisStokWrap').style.display = 'block';
   ncAcilisStokCiz();
   ['ncMalzeme','ncKategori','ncBirim','ncTedarikci','ncFiyat','ncMin','ncMax','ncZimmetlenebilir'].forEach(function(id){ $(id).disabled = false; });
@@ -3566,6 +3633,187 @@ document.addEventListener('click', async function(e) {
     toast(raf ? ('📍 Raf güncellendi: ' + raf.toUpperCase() + (miktar !== null ? ' (' + fmt(miktar) + ' adet)' : '')) : '📍 Raf temizlendi.');
   } catch (err) { toast(err.message, true); }
   finally { btn.disabled = false; btn.textContent = eskiMetin; }
+});
+
+const HG = { kartId: null, kartKod: '', kartAd: '', sayfa: 1, pageSize: 50, toplam: 0, satirlar: [], islem: null, yukleniyor: false };
+function hgEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+const HG_TIPLER = {
+  'GİRİŞ': ['ok', 'Giriş'], 'ÇIKIŞ': ['danger', 'Çıkış'],
+  'TRANSFER_ÇIKIŞ': ['info', 'Transfer Çıkış'], 'TRANSFER_GİRİŞ': ['info', 'Transfer Giriş'],
+  'TRANSFER_İPTAL': ['muted', 'Transfer İptali'], 'TRANSFER_DÜZELTME': ['muted', 'Transfer Düzeltme'],
+  'ZİMMET': ['warn', 'Zimmet'], 'ZİMMET_İADE': ['warn', 'Zimmet İade'],
+  'DÜZELTME': ['muted', 'Düzeltme'], 'İPTAL': ['muted', 'İptal (Ters Kayıt)'], 'MUTABAKAT': ['muted', 'Mutabakat'], 'SİSTEM': ['muted', 'Sistem']
+};
+function hgTipPill(t) { const e = HG_TIPLER[t] || ['muted', t]; return '<span class="pill ' + e[0] + '">' + hgEsc(e[1]) + '</span>'; }
+function hgBelge(h) {
+  const p = [];
+  if (h.fis_no) p.push('Fiş #' + h.fis_no);
+  if (h.transfer_no) p.push('Transfer #' + h.transfer_no);
+  if (h.zimmet_no) p.push('Zimmet #' + h.zimmet_no);
+  if (h.talep_fis_no) p.push('Talep ' + hgEsc(h.talep_fis_no));
+  return p.length ? p.join('<br>') : '—';
+}
+function hgBelgeDuz(h) { return [h.fis_no ? 'Fiş #' + h.fis_no : '', h.transfer_no ? 'Transfer #' + h.transfer_no : '', h.zimmet_no ? 'Zimmet #' + h.zimmet_no : '', h.talep_fis_no ? 'Talep ' + h.talep_fis_no : ''].filter(Boolean).join(' / '); }
+function hgAc(k) {
+  HG.kartId = k.id; HG.kartKod = k.stokKodu || ''; HG.kartAd = k.malzeme || ''; HG.sayfa = 1; HG.satirlar = [];
+  $('hgKutu').style.display = 'block';
+  $('hgBaslik').textContent = '📜 Stok Hareket Geçmişi — ' + HG.kartKod + ' · ' + HG.kartAd;
+  ['hgBas', 'hgBit', 'hgBelge'].forEach(function(id){ $(id).value = ''; });
+  $('hgTip').value = '';
+  fillSelect($('hgDepo'), [], 'ad', 'Tüm depolar'); fillSelect($('hgKullanici'), [], 'ad', 'Tüm kullanıcılar');
+  hgIslemKapat();
+  hgYukle(true, true);
+}
+function hgSorguUrl(sayfa, boyut, filtreleriIste) {
+  let u = 'card-history?kart_id=' + encodeURIComponent(HG.kartId) + '&page=' + sayfa + '&pageSize=' + boyut;
+  const bas = $('hgBas').value, bit = $('hgBit').value;
+  if (bas) u += '&from=' + encodeURIComponent(new Date(bas + 'T00:00:00').toISOString());
+  if (bit) { const d = new Date(bit + 'T00:00:00'); d.setDate(d.getDate() + 1); u += '&to=' + encodeURIComponent(d.toISOString()); }
+  if ($('hgTip').value) u += '&tip=' + encodeURIComponent($('hgTip').value);
+  if ($('hgDepo').value) u += '&depo_id=' + encodeURIComponent($('hgDepo').value);
+  if ($('hgKullanici').value) u += '&kullanici_id=' + encodeURIComponent($('hgKullanici').value);
+  if ($('hgBelge').value.trim()) u += '&belge=' + encodeURIComponent($('hgBelge').value.trim());
+  if (filtreleriIste) u += '&filtreler=1';
+  return u;
+}
+async function hgYukle(sayfaSifirla, filtreleriIste) {
+  if (!HG.kartId) return;
+  if (sayfaSifirla) HG.sayfa = 1;
+  const kart = HG.kartId, istekNo = (HG.istekNo = (HG.istekNo || 0) + 1);
+  $('hgListe').innerHTML = '<div class="spin"></div>';
+  try {
+    const r = await api(hgSorguUrl(HG.sayfa, HG.pageSize, filtreleriIste));
+    if (kart !== HG.kartId || istekNo !== HG.istekNo) return;
+    if (r.filtreler) {
+      fillSelect($('hgDepo'), r.filtreler.depolar, 'ad', 'Tüm depolar');
+      fillSelect($('hgKullanici'), r.filtreler.kullanicilar, 'ad', 'Tüm kullanıcılar');
+    }
+    HG.islemYetki = !!r.duzeltmeYetkisi;
+    $('hgYetkiNotu').style.display = r.tumDepolarGorunur === false ? 'block' : 'none';
+    HG.toplam = Number(r.toplam) || 0;
+    HG.satirlar = r.satirlar || [];
+    const depoChips = (r.depo_ozet || []).map(function(d){
+      const uyumsuz = d.defter_son != null && Number(d.defter_son) !== Number(d.guncel);
+      return '<span><b>' + hgEsc(d.depo) + '</b>: ' + fmt(d.guncel) + (uyumsuz ? ' <b style="color:var(--danger)" title="Defter bakiyesi: ' + fmt(d.defter_son) + '">⚠ defter uyuşmuyor</b>' : '') + '</span>';
+    }).join('');
+    $('hgOzet').innerHTML = '<span>Mevcut stok →</span>' + (depoChips || '<span>Depoda kayıt yok</span>') +
+      '<span style="margin-left:auto">Filtredeki giriş: <b class="hg-plus">+' + fmt(r.ozet && r.ozet.giris) + '</b> · çıkış: <b class="hg-minus">−' + fmt(r.ozet && r.ozet.cikis) + '</b></span>';
+    if (!HG.satirlar.length) {
+      $('hgListe').innerHTML = '<div class="empty">Bu filtreye uyan stok hareketi bulunamadı.</div>';
+    } else {
+      const adminMi = state.rol === 'admin';
+      $('hgListe').innerHTML = '<table class="hgTablo"><thead><tr><th>Tarih / Saat</th><th>Tür</th><th>Miktar</th><th>Önceki Stok</th><th>Sonraki Stok</th><th>Depo / Raf</th><th>Belge / Talep</th><th>Kullanıcı</th><th>Açıklama</th>' + (adminMi ? '<th></th>' : '') + '</tr></thead><tbody>' +
+        HG.satirlar.map(function(h, i){
+          const artis = h.yon > 0;
+          const miktarHtml = h.bilgi
+            ? '<span style="color:var(--muted)">' + fmt(h.miktar) + '</span> <span style="font-size:12px;color:var(--muted)">(stoğa etkisi yok)</span>'
+            : '<span class="' + (artis ? 'hg-plus' : 'hg-minus') + '">' + (artis ? '+' : '−') + fmt(h.miktar) + '</span>';
+          const not = (h.ters_edildi ? ' <span class="pill muted">Ters kaydı var</span>' : '') + (h.ters_ref_id ? ' <span class="pill muted">Ters kayıt</span>' : '');
+          const ekle = adminMi ? '<td data-l="İşlem">' + ((!h.bilgi && !h.ters_edildi && !h.ters_ref_id && ['GİRİŞ', 'ÇIKIŞ', 'DÜZELTME'].indexOf(h.tip) >= 0) ? '<button class="btn btn-ghost btn-sm" data-hgters="' + i + '">↩️ Ters Kayıt</button>' : '') + '</td>' : '';
+          return '<tr><td data-l="Tarih / Saat" style="white-space:nowrap">' + new Date(h.tarih).toLocaleString('tr-TR') + '</td>' +
+            '<td data-l="Tür">' + hgTipPill(h.tip) + '</td>' +
+            '<td data-l="Miktar" class="sayi">' + miktarHtml + '</td>' +
+            '<td data-l="Önceki Stok" class="sayi">' + fmt(h.onceki) + '</td>' +
+            '<td data-l="Sonraki Stok" class="sayi"><b>' + fmt(h.sonraki) + '</b></td>' +
+            '<td data-l="Depo / Raf">' + hgEsc(h.depo || '—') + (h.raf ? ' <span class="rafchip">' + hgEsc(h.raf) + '</span>' : '') + '</td>' +
+            '<td data-l="Belge / Talep">' + hgBelge(h) + '</td>' +
+            '<td data-l="Kullanıcı">' + hgEsc(h.kullanici || '—') + '</td>' +
+            '<td data-l="Açıklama" class="hgAciklama">' + hgEsc(h.aciklama || '—') + not + '</td>' + ekle + '</tr>';
+        }).join('') + '</tbody></table>';
+      $('hgListe').querySelectorAll('[data-hgters]').forEach(function(b){ b.addEventListener('click', function(){ hgIslemAc('ters', HG.satirlar[Number(b.dataset.hgters)]); }); });
+    }
+    const toplamSayfa = Math.max(1, Math.ceil(HG.toplam / HG.pageSize));
+    $('hgSayfaBilgi').textContent = 'Sayfa ' + HG.sayfa + ' / ' + toplamSayfa + ' · toplam ' + fmt(HG.toplam) + ' hareket';
+    $('hgOncekiBtn').disabled = HG.sayfa <= 1;
+    $('hgSonrakiBtn').disabled = HG.sayfa >= toplamSayfa;
+  } catch (e) {
+    if (kart === HG.kartId && istekNo === HG.istekNo) $('hgListe').innerHTML = '<div class="empty">' + hgEsc(e.message) + '</div>';
+  }
+}
+$('hgFiltreBtn').addEventListener('click', function(){ hgYukle(true); });
+$('hgTemizleBtn').addEventListener('click', function(){
+  ['hgBas', 'hgBit', 'hgBelge'].forEach(function(id){ $(id).value = ''; });
+  $('hgTip').value = ''; $('hgDepo').value = ''; $('hgKullanici').value = '';
+  aramaliGiristenSenkronEt($('hgDepo')); aramaliGiristenSenkronEt($('hgKullanici'));
+  hgYukle(true);
+});
+['hgBas', 'hgBit', 'hgTip', 'hgDepo', 'hgKullanici'].forEach(function(id){ $(id).addEventListener('change', function(){ hgYukle(true); }); });
+$('hgBelge').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); hgYukle(true); } });
+$('hgOncekiBtn').addEventListener('click', function(){ if (HG.sayfa > 1) { HG.sayfa--; hgYukle(false); } });
+$('hgSonrakiBtn').addEventListener('click', function(){ HG.sayfa++; hgYukle(false); });
+
+// Excel: mevcut filtrelerle TÜM sayfaları çekip dışa aktarır
+$('hgExcelBtn').addEventListener('click', async function(){
+  if (!HG.kartId) return;
+  if (typeof XLSX === 'undefined') { toast('Excel kütüphanesi yüklenemedi (internet bağlantısını kontrol edin).', true); return; }
+  const btn = $('hgExcelBtn'); btn.disabled = true; const eski = btn.textContent; btn.textContent = 'Hazırlanıyor…';
+  try {
+    const hepsi = [];
+    for (let s = 1; s <= 100; s++) {
+      const r = await api(hgSorguUrl(s, 200, false));
+      (r.satirlar || []).forEach(function(h){ hepsi.push(h); });
+      if (hepsi.length >= (Number(r.toplam) || 0) || !(r.satirlar || []).length) break;
+    }
+    const baslik = ['Tarih / Saat', 'Tür', 'Yön', 'Miktar', 'Önceki Stok', 'Sonraki Stok', 'Depo', 'Raf', 'Belge', 'Kullanıcı', 'Açıklama'];
+    const satirlar = hepsi.map(function(h){
+      return [new Date(h.tarih).toLocaleString('tr-TR'), (HG_TIPLER[h.tip] || [0, h.tip])[1], h.bilgi ? '—' : (h.yon > 0 ? '+' : '−'), Number(h.miktar), Number(h.onceki), Number(h.sonraki), h.depo || '', h.raf || '', hgBelgeDuz(h), h.kullanici || '', h.aciklama || ''];
+    });
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet([['Stok Kodu', HG.kartKod, 'Malzeme', HG.kartAd], [], baslik].concat(satirlar));
+    ws['!cols'] = [{ wch: 20 }, { wch: 20 }, { wch: 6 }, { wch: 10 }, { wch: 12 }, { wch: 12 }, { wch: 22 }, { wch: 10 }, { wch: 22 }, { wch: 18 }, { wch: 50 }];
+    XLSX.utils.book_append_sheet(wb, ws, 'Hareket Geçmişi');
+    excelKaydet(wb, 'Stok_Hareket_Gecmisi_' + (HG.kartKod || 'kart').replace(/[^A-Za-z0-9_-]/g, '_') + '.xlsx');
+    toast(hepsi.length + ' hareket dışa aktarıldı.');
+  } catch (e) { toast(e.message, true); }
+  finally { btn.disabled = false; btn.textContent = eski; }
+});
+
+// Düzeltme / Ters kayıt paneli (yalnızca yönetici)
+function hgIslemKapat() { HG.islem = null; $('hgIslemPanel').style.display = 'none'; }
+function hgIslemAc(mod, satir) {
+  HG.islem = { mod: mod, satir: satir || null };
+  $('hgIslemAciklama').value = ''; $('hgIslemMiktar').value = '';
+  $('hgIslemDepoWrap').style.display = mod === 'duzelt' ? '' : 'none';
+  $('hgIslemMiktarWrap').style.display = mod === 'duzelt' ? '' : 'none';
+  if (mod === 'ters') {
+    const h = satir;
+    $('hgIslemBaslik').textContent = '↩️ Ters kayıt: ' + (HG_TIPLER[h.tip] || [0, h.tip])[1] + ' ' + (h.yon > 0 ? '+' : '−') + fmt(h.miktar) + ' (' + (h.depo || '') + ') hareketinin karşı yönlü kaydı oluşturulacak. Orijinal satır değişmez.';
+  } else {
+    $('hgIslemBaslik').textContent = '🔧 Stok düzeltme: seçilen depodaki miktar, girilen doğru miktara eşitlenir ve fark DÜZELTME hareketi olarak kaydedilir.';
+    $('hgIslemDepo').value = ''; aramaliGiristenSenkronEt($('hgIslemDepo'));
+  }
+  $('hgIslemPanel').style.display = 'block';
+  $('hgIslemPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+$('hgDuzeltBtn').addEventListener('click', function(){ hgIslemAc('duzelt'); });
+$('hgIslemIptal').addEventListener('click', hgIslemKapat);
+$('hgIslemKaydet').addEventListener('click', async function(){
+  const i = HG.islem; if (!i || !HG.kartId) return;
+  const aciklama = $('hgIslemAciklama').value.trim(), masraf = $('hgIslemMasraf').value;
+  if (!masraf) { toast('Masraf merkezi seçin.', true); return; }
+  if (!aciklama) { toast('Açıklama girin.', true); return; }
+  const btn = $('hgIslemKaydet'); btn.disabled = true;
+  try {
+    if (i.mod === 'ters') {
+      if (!confirm('Bu hareket için ters kayıt oluşturulacak ve stok buna göre değişecek. Onaylıyor musunuz?')) return;
+      await api('card-history', { method: 'POST', body: { action: 'ters_kayit', defter_id: i.satir.id, masraf_merkezi_id: masraf, aciklama: aciklama } });
+      toast('Ters kayıt oluşturuldu.');
+    } else {
+      const depo = $('hgIslemDepo').value, miktar = $('hgIslemMiktar').value;
+      if (!depo) { toast('Depo seçin.', true); return; }
+      if (miktar === '' || Number(miktar) < 0) { toast('Doğru miktarı girin.', true); return; }
+      const r = await api('correct-record', { method: 'POST', body: { action: 'stok_duzelt', kart_id: HG.kartId, depo_id: depo, dogru_miktar: Number(miktar), masraf_merkezi_id: masraf, aciklama: aciklama } });
+      toast(r.sonuc && r.sonuc.degisiklik === false ? (r.sonuc.mesaj || 'Değişiklik yapılmadı.') : 'Stok düzeltildi.');
+    }
+    hgIslemKapat();
+    await hgYukle(true);
+    // Kart ekranındaki depo dağılımını da tazele
+    try {
+      const k = await api('get-cards?stok_kodu=' + encodeURIComponent(HG.kartKod));
+      if (k && k.id === HG.kartId) $('ncDepoDagilim').innerHTML = depoDagilimHtml(k);
+    } catch (e2) { /* sessiz */ }
+  } catch (e) { toast(e.message, true); }
+  finally { btn.disabled = false; }
 });
 
 async function araYukle(sayfaSifirla) {
@@ -5601,6 +5849,33 @@ async function loadUsers() {
       });
       if (!u.super_admin) right.appendChild(silBtn);
       row.appendChild(info); row.appendChild(right); box.appendChild(row);
+      if (u.rol !== 'admin') {
+        // Stok hareket geçmişinde görebileceği depolar (boş = tüm depolar). Düzenleme yalnızca Ana Yönetici.
+        const depoAdlari = (u.yetkili_depolar || []).map(function(id){ return depoAdFromId(id) || '?'; });
+        const meta = info.querySelector('.meta');
+        if (meta) meta.innerHTML += ' · Hareket geçmişi: <b>' + (depoAdlari.length ? depoAdlari.map(hgEsc).join(', ') : 'tüm depolar') + '</b>';
+        if (state.superAdmin) {
+          const dBtn = mkBtn('🏬 Depo Yetkisi', 'btn-ghost', function(){
+            const mevcut = row.nextSibling && row.nextSibling.dataset && row.nextSibling.dataset.depoPanel === u.id ? row.nextSibling : null;
+            if (mevcut) { mevcut.remove(); return; }
+            const panel = document.createElement('div'); panel.dataset.depoPanel = u.id;
+            panel.style.cssText = 'background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:4px 0 8px';
+            panel.innerHTML = '<div style="font-size:13.5px;color:var(--muted);margin-bottom:6px">Bu kullanıcının stok hareket geçmişinde göreceği depolar. Hiçbiri seçili değilse tüm depolar görünür.</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:8px">' + (state.settings.depolar || []).map(function(d){
+                return '<label style="display:flex;align-items:center;gap:6px;font-size:14.5px"><input type="checkbox" value="' + d.id + '"' + ((u.yetkili_depolar || []).indexOf(d.id) >= 0 ? ' checked' : '') + '> ' + hgEsc(d.ad) + '</label>';
+              }).join('') + '</div>';
+            const kaydet = mkBtn('Kaydet', 'btn-primary', async function(){
+              const secili = Array.from(panel.querySelectorAll('input:checked')).map(function(c){ return c.value; });
+              kaydet.disabled = true;
+              try { await api('manage-users', { method: 'POST', body: { action: 'set_depots', user_id: u.id, depolar: secili } }); toast('Depo yetkisi güncellendi.'); loadUsers(); }
+              catch (e) { toast(e.message, true); kaydet.disabled = false; }
+            });
+            panel.appendChild(kaydet);
+            row.parentNode.insertBefore(panel, row.nextSibling);
+          });
+          right.insertBefore(dBtn, silBtn);
+        }
+      }
     });
   } catch (e) { box.innerHTML = '<div class="empty">' + e.message + '</div>'; }
 }
