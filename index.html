@@ -6747,7 +6747,7 @@ $('rpExcelBtn').addEventListener('click', function() {
     ws['!cols'] = basliklar.map(function(){ return { wch: 18 }; });
     ws['!merges'] = [{ s: { r:0, c:0 }, e: { r:0, c: basliklar.length-1 } }, { s: { r:1, c:0 }, e: { r:1, c: basliklar.length-1 } }];
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, rpSonBaslik.slice(0,31));
+    XLSX.utils.book_append_sheet(wb, ws, excelSayfaAdi(rpSonBaslik));
     excelKaydet(wb, rpSonBaslik.replace(/[^a-zA-Z0-9ığüşöçİĞÜŞÖÇ ]/g,'') + '.xlsx');
   } catch (e) { toast(i18nT('Excel oluşturulamadı: ') + (e.message || e), true); }
 });
@@ -6783,6 +6783,11 @@ async function dosyaKaydetVeyaPaylas(blob, dosyaAdi) {
   }
 }
 function pdfKaydet(doc, dosyaAdi) { dosyaKaydetVeyaPaylas(doc.output('blob'), dosyaAdi); }
+// Excel sayfa adı: \ / ? * [ ] : yasak, en çok 31 karakter, boş olamaz
+function excelSayfaAdi(ad) {
+  var t = String(ad == null ? '' : ad).replace(/[\\\/\?\*\[\]:]+/g, '-').replace(/\s*-\s*/g, ' - ').replace(/\s+/g, ' ').trim().replace(/^'+|'+$/g, '');
+  return (t || 'Veri').slice(0, 31);
+}
 function excelKaydet(wb, dosyaAdi) {
   const arr = XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
   dosyaKaydetVeyaPaylas(new Blob([arr], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), dosyaAdi);
@@ -7014,7 +7019,7 @@ $('viExcelBtn').addEventListener('click', function() {
     ws['!cols'] = basliklar.map(function(){ return { wch: 18 }; });
     ws['!merges'] = [{ s: { r:0, c:0 }, e: { r:0, c: basliklar.length-1 } }, { s: { r:1, c:0 }, e: { r:1, c: basliklar.length-1 } }];
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, baslik.slice(0,31));
+    XLSX.utils.book_append_sheet(wb, ws, excelSayfaAdi(baslik));
     excelKaydet(wb, 'IRIS_WMS_' + tip + '_' + new Date().toISOString().slice(0,10) + '.xlsx');
   } catch (e) { toast(i18nT('Excel oluşturulamadı: ') + (e.message || e), true); }
 });
