@@ -766,6 +766,10 @@ table.hgTablo td:empty{display:none}
 .zmm-zaman li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
 .zmm-zaman .t{font-weight:700;font-size:14px}.zmm-zaman .m{font-size:13px;color:var(--ink-3);margin-top:2px;overflow-wrap:anywhere}
 .zm-tikla{cursor:pointer}.zm-tikla:hover{background:var(--surface-3)}
+.pill.ayrildi{background:rgba(142,68,173,.16);color:#7b3fa8;font-weight:700}
+.zm-ayrildi{border-left:4px solid #8e44ad !important;background:rgba(142,68,173,.08)}
+.zm-ayrildi:hover{background:rgba(142,68,173,.14)}
+.zmm-ayrildi-uyari{border:1px solid #8e44ad;background:rgba(142,68,173,.12);color:#6b2f93;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.45}
 @media (max-width:640px){
   #zmModal{padding:8px!important;align-items:flex-end!important}
   .zmm-kart{max-height:94vh;padding:14px}
@@ -7954,7 +7958,7 @@ function zimmetBaslik(z) {
 }
 function zimmetMeta(z) {
   if (z.tip === 'serbest') {
-    return [z.formNo ? 'Form ' + z.formNo : null, (z.personel || '—') + (z.personelNo ? ' (' + z.personelNo + ')' : ''), z.departman || '—', zimmetTarih(z.teslimTarihi),
+    return [z.formNo ? 'Form ' + z.formNo : null, (z.personel || '—') + (z.personelNo ? ' (' + z.personelNo + ')' : ''), z.departman || '—', z.gorev || null, zimmetTarih(z.teslimTarihi),
       z.seriNo ? 'S/N ' + z.seriNo : null, z.ekipmanDurumu ? zimmetDurumTr(z.ekipmanDurumu) : null].filter(Boolean).join(' · ');
   }
   const kod = z.tip === 'stok' ? (z.stokKodu + (z.depo ? ' · ' + z.depo : '')) : z.demirbasKodu;
@@ -8031,16 +8035,16 @@ function zmFiltrele() {
   return (window._zmTum || []).filter(function (z) { return (!kontrol || z.aktarimNotu) && (!q || zimmetAramaMetni(z).indexOf(q) >= 0); });
 }
 function zmOzetYaz(liste) {
-  const formlar = {}, kisiler = {}; let aktif = 0, iade = 0, devir = 0, kontrol = 0;
-  liste.forEach(function (z) { if (z.formNo) formlar[z.formNo] = 1; const k = z.personelNo || z.personel; if (k) kisiler[k] = 1; if (z.durum === 'Aktif') aktif++; else if (z.durum === 'Devredildi') devir++; else iade++; if (z.aktarimNotu) kontrol++; });
-  $('zmOzet').textContent = liste.length + ' kayıt · ' + aktif + ' aktif · ' + iade + ' iade · ' + (devir ? devir + ' devir · ' : '') + Object.keys(formlar).length + ' form · ' + Object.keys(kisiler).length + ' personel' + (kontrol ? ' · ' + kontrol + ' kayıtta kontrol gerekli' : '');
+  const formlar = {}, kisiler = {}; let aktif = 0, iade = 0, devir = 0, kontrol = 0, ayrilanAktif = 0;
+  liste.forEach(function (z) { if (z.formNo) formlar[z.formNo] = 1; const k = z.personelNo || z.personel; if (k) kisiler[k] = 1; if (z.durum === 'Aktif') aktif++; else if (z.durum === 'Devredildi') devir++; else iade++; if (z.aktarimNotu) kontrol++; if (z.personelAyrildi && z.durum === 'Aktif') ayrilanAktif++; });
+  $('zmOzet').textContent = liste.length + ' kayıt · ' + aktif + ' aktif · ' + iade + ' iade · ' + (devir ? devir + ' devir · ' : '') + Object.keys(formlar).length + ' form · ' + Object.keys(kisiler).length + ' personel' + (kontrol ? ' · ' + kontrol + ' kayıtta kontrol gerekli' : '') + (ayrilanAktif ? ' · 🚪 ' + ayrilanAktif + ' aktif zimmet işten ayrılan personelde' : '');
 }
 function zmSatirHtml(z, i) {
   const renk = z.durum === 'Aktif' ? 'ok' : (z.durum === 'Devredildi' ? 'info' : 'muted');
   const formBtn = (z.formNo || z.tip === 'serbest') ? '<button class="btn btn-ghost btn-sm" data-zmform="' + i + '">📄 Form</button>' : '';
-  return '<div class="itemrow zm-tikla" tabindex="0" role="button" data-zmac="' + i + '" title="Ayrıntı, düzenleme, iade ve devir için tıklayın" style="flex-direction:column;align-items:stretch">' +
+  return '<div class="itemrow zm-tikla' + (z.personelAyrildi ? ' zm-ayrildi' : '') + '" tabindex="0" role="button" data-zmac="' + i + '" title="Ayrıntı, düzenleme, iade ve devir için tıklayın" style="flex-direction:column;align-items:stretch">' +
     '<div class="zm-ust" style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px"><div class="nm">#' + esc(z.zimmetNo) + ' · ' + esc(zimmetBaslik(z)) + '</div><div class="zm-btnler" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">' +
-      (z.aktarimNotu ? '<span class="pill warn" title="' + esc(z.aktarimNotu) + '">⚠ Kontrol</span>' : '') + (((window._tkHarita || {})[z.id]) ? '<span class="pill ' + (TK_DURUM_RENK[window._tkHarita[z.id].durum] || 'muted') + '" title="Hasar/Kayıp Tespit Tutanağı ' + esc(window._tkHarita[z.id].kodu) + '">📄 ' + esc(window._tkHarita[z.id].durum) + '</span>' : '') + '<span class="pill ' + renk + '">' + esc(z.durum) + '</span>' + formBtn +
+      (z.personelAyrildi ? '<span class="pill ayrildi" title="Personel işten ayrıldı' + (z.personelIstenCikis ? ' (' + zimmetTarih(z.personelIstenCikis) + ')' : '') + '; adına işlem yapılamaz">🚪 İşten ayrıldı</span>' : '') + (z.aktarimNotu ? '<span class="pill warn" title="' + esc(z.aktarimNotu) + '">⚠ Kontrol</span>' : '') + (((window._tkHarita || {})[z.id]) ? '<span class="pill ' + (TK_DURUM_RENK[window._tkHarita[z.id].durum] || 'muted') + '" title="Hasar/Kayıp Tespit Tutanağı ' + esc(window._tkHarita[z.id].kodu) + '">📄 ' + esc(window._tkHarita[z.id].durum) + '</span>' : '') + '<span class="pill ' + renk + '">' + esc(z.durum) + '</span>' + formBtn +
       '<button class="btn btn-danger btn-sm adminOnly" data-zmsil="' + i + '">Sil</button></div></div>' +
     '<div class="meta">' + esc(zimmetMeta(z)) + (z.iadeTarihi ? ' → iade: ' + zimmetTarih(z.iadeTarihi) + (z.iadeDurumu ? ' (' + esc(z.iadeDurumu) + ')' : '') : '') + (z.devirTarihi ? ' → devir: ' + zimmetTarih(z.devirTarihi) : '') + '</div>' +
     (z.aktarimNotu ? '<div class="meta" style="color:var(--s-az-fg,#8a6100)">⚠ ' + esc(z.aktarimNotu) + '</div>' : '') +
@@ -8116,17 +8120,18 @@ function zmmAlan(id, etiket, deger, o) {
 }
 function zmmOzetHtml(z) {
   const kisi = (z.personel || '—') + (z.personelNo ? ' (' + z.personelNo + ')' : '');
-  const satirlar = [['Form No', z.formNo || '—'], ['Personel', kisi], ['Departman', z.departman || '—'], ['Teslim tarihi', zimmetTarih(z.teslimTarihi) || '—'], ['Teslim eden', z.teslimEden || '—'], ['Miktar', fmt(z.miktar)]];
+  const satirlar = [['Form No', z.formNo || '—'], ['Personel', kisi + (z.personelAyrildi ? ' — İŞTEN AYRILDI' : '')], ['Departman', z.departman || '—'], ['Görev', z.gorev || '—'], ['Teslim tarihi', zimmetTarih(z.teslimTarihi) || '—'], ['Teslim eden', z.teslimEden || '—'], ['Miktar', fmt(z.miktar)]];
   if (z.tip === 'demirbas') satirlar.push(['Demirbaş', (z.demirbasKodu || '') + ' · ' + (z.demirbasAdi || '')]);
   if (z.tip === 'stok') satirlar.push(['Stok kartı', (z.stokKodu || '') + ' · ' + (z.malzeme || '') + (z.depo ? ' · ' + z.depo : '')]);
   if (z.durum === 'İade Edildi') { satirlar.push(['İade tarihi', zimmetTarih(z.iadeTarihi) || '—']); satirlar.push(['İade durumu', z.iadeDurumu || '—']); if (z.kontrolEden) satirlar.push(['Teslim alan', z.kontrolEden]); if (z.iadeAciklama) satirlar.push(['İade açıklaması', z.iadeAciklama]); }
   if (z.durum === 'Devredildi') satirlar.push(['Devir tarihi', zimmetTarih(z.devirTarihi) || '—']);
   if ((window._tkHarita || {})[z.id]) satirlar.push(['Tutanak', window._tkHarita[z.id].kodu + ' · ' + window._tkHarita[z.id].durum]);
+  if (z.personelAyrildi) satirlar.push(['İşten ayrılış', zimmetTarih(z.personelIstenCikis) || '—']);
   if (z.aktarimNotu) satirlar.push(['⚠ Kontrol uyarısı', z.aktarimNotu]);
-  return '<div class="zmm-ozet">' + satirlar.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div>';
+  return (z.personelAyrildi ? '<div class="zmm-ayrildi-uyari">🚪 <b>' + esc(z.personel || 'Personel') + '</b> işten ayrılmış' + (z.personelIstenCikis ? ' (' + esc(zimmetTarih(z.personelIstenCikis)) + ')' : '') + '. Bu personel adına yeni zimmet verilemez, kayıt düzenlenemez. ' + (z.durum === 'Aktif' ? 'Ekipman iade alınabilir veya başka bir personele devredilebilir.' : '') + '</div>' : '') + '<div class="zmm-ozet">' + satirlar.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div>';
 }
 function zmmBilgiHtml(z) {
-  const yetki = zmmYetki(), dis = !yetki, serbest = z.tip === 'serbest', kapali = z.durum !== 'Aktif';
+  const yetki = zmmYetki(), dis = !yetki || !!z.personelAyrildi, serbest = z.tip === 'serbest', kapali = z.durum !== 'Aktif';
   let f = '';
   if (serbest) {
     f += zmmAlan('ekipman_adi', 'Ekipman (TR)', z.ekipmanAdi, { dis: dis, tam: true });
