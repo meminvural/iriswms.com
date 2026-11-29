@@ -8035,7 +8035,7 @@ function zmSatirHtml(z, i) {
   const formBtn = (z.formNo || z.tip === 'serbest') ? '<button class="btn btn-ghost btn-sm" data-zmform="' + i + '">📄 Form</button>' : '';
   return '<div class="itemrow zm-tikla" tabindex="0" role="button" data-zmac="' + i + '" title="Ayrıntı, düzenleme, iade ve devir için tıklayın" style="flex-direction:column;align-items:stretch">' +
     '<div class="zm-ust" style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px"><div class="nm">#' + esc(z.zimmetNo) + ' · ' + esc(zimmetBaslik(z)) + '</div><div class="zm-btnler" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">' +
-      (z.aktarimNotu ? '<span class="pill warn" title="' + esc(z.aktarimNotu) + '">⚠ Kontrol</span>' : '') + '<span class="pill ' + renk + '">' + esc(z.durum) + '</span>' + formBtn +
+      (z.aktarimNotu ? '<span class="pill warn" title="' + esc(z.aktarimNotu) + '">⚠ Kontrol</span>' : '') + (((window._tkHarita || {})[z.id]) ? '<span class="pill ' + (TK_DURUM_RENK[window._tkHarita[z.id].durum] || 'muted') + '" title="Hasar/Kayıp Tespit Tutanağı ' + esc(window._tkHarita[z.id].kodu) + '">📄 ' + esc(window._tkHarita[z.id].durum) + '</span>' : '') + '<span class="pill ' + renk + '">' + esc(z.durum) + '</span>' + formBtn +
       '<button class="btn btn-danger btn-sm adminOnly" data-zmsil="' + i + '">Sil</button></div></div>' +
     '<div class="meta">' + esc(zimmetMeta(z)) + (z.iadeTarihi ? ' → iade: ' + zimmetTarih(z.iadeTarihi) + (z.iadeDurumu ? ' (' + esc(z.iadeDurumu) + ')' : '') : '') + (z.devirTarihi ? ' → devir: ' + zimmetTarih(z.devirTarihi) : '') + '</div>' +
     (z.aktarimNotu ? '<div class="meta" style="color:var(--s-az-fg,#8a6100)">⚠ ' + esc(z.aktarimNotu) + '</div>' : '') +
@@ -8069,7 +8069,7 @@ async function zmYukle(zorla) {
   const box = $('zmListe'); if (!window._zmTum) box.innerHTML = '<div class="spin"></div>';
   try {
     const tum = await zimmetVeriGetir(zorla === true), durum = $('zmFiltre').value;
-    window._zmTum = durum ? tum.filter(function (z) { return z.durum === durum; }) : tum; zmGosterilen = ZM_SAYFA; zmCiz();
+    window._zmTum = durum ? tum.filter(function (z) { return z.durum === durum; }) : tum; zmGosterilen = ZM_SAYFA; zmCiz(); tkOzetYukle();
   } catch (e) { box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }
 }
 $('zmAra').addEventListener('input', zimmetGecikmeli(function () { zmGosterilen = ZM_SAYFA; zmCiz(); }, 150));
@@ -8092,13 +8092,13 @@ function zmmSaat(t) { return t ? new Date(t).toLocaleString('tr-TR', { timeZone:
 function zmModalAcikMi() { const o = $('zmModal'); return !!o && o.style.display !== 'none'; }
 function zmModalKirliMi() { return !!ZMM.kirli; }
 function zmmYetki() { return eylemIzniVarMi('stokzimmet', 'approve'); }
-function zmModalKapatDogrudan() { const o = $('zmModal'); if (o) o.style.display = 'none'; ZMM.z = null; ZMM.kirli = false; ZMM.gecmis = null; ZMM.secili = null; }
+function zmModalKapatDogrudan() { const o = $('zmModal'); if (o) o.style.display = 'none'; ZMM.z = null; ZMM.kirli = false; ZMM.gecmis = null; ZMM.secili = null; ZMM.tk = null; }
 function zmModalKapat() { if (ZMM.kirli && !confirm('Kaydedilmemiş değişiklikler var. Pencere kapatılsın mı?')) return; zmModalKapatDogrudan(); }
 function zmmMesaj(metin, tur) { const m = $('zmmMesaj'); if (!m) return; m.className = 'zmm-mesaj' + (metin ? ' ' + (tur || 'hata') : ''); m.textContent = metin || ''; if (metin && m.scrollIntoView) m.scrollIntoView({ block: 'nearest' }); }
 function zmModalAc(z, sekme) {
-  ZMM.z = z; ZMM.sekme = sekme || 'bilgi'; ZMM.kirli = false; ZMM.gecmis = null; ZMM.secili = null;
+  ZMM.z = z; ZMM.sekme = sekme || 'bilgi'; ZMM.kirli = false; ZMM.gecmis = null; ZMM.secili = null; ZMM.tk = null;
   $('zmModal').style.display = 'flex'; zmmMesaj('');
-  zmModalCiz(); if (ZMM.sekme === 'gecmis') zmGecmisYukle();
+  zmModalCiz(); if (ZMM.sekme === 'gecmis') zmGecmisYukle(); if (ZMM.sekme === 'tutanak') tkYukle();
 }
 function zmmAlan(id, etiket, deger, o) {
   o = o || {};
@@ -8116,6 +8116,7 @@ function zmmOzetHtml(z) {
   if (z.tip === 'stok') satirlar.push(['Stok kartı', (z.stokKodu || '') + ' · ' + (z.malzeme || '') + (z.depo ? ' · ' + z.depo : '')]);
   if (z.durum === 'İade Edildi') { satirlar.push(['İade tarihi', zimmetTarih(z.iadeTarihi) || '—']); satirlar.push(['İade durumu', z.iadeDurumu || '—']); if (z.kontrolEden) satirlar.push(['Teslim alan', z.kontrolEden]); if (z.iadeAciklama) satirlar.push(['İade açıklaması', z.iadeAciklama]); }
   if (z.durum === 'Devredildi') satirlar.push(['Devir tarihi', zimmetTarih(z.devirTarihi) || '—']);
+  if ((window._tkHarita || {})[z.id]) satirlar.push(['Tutanak', window._tkHarita[z.id].kodu + ' · ' + window._tkHarita[z.id].durum]);
   if (z.aktarimNotu) satirlar.push(['⚠ Kontrol uyarısı', z.aktarimNotu]);
   return '<div class="zmm-ozet">' + satirlar.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div>';
 }
@@ -8184,6 +8185,9 @@ function zmmZaman(z, g) {
       baslik = 'Devredildi'; metin = ((h.eski || {}).personel || '?') + ' → ' + ((h.yeni || {}).personel || '?') + ((h.yeni || {}).yeni_zimmet_no ? ' · yeni zimmet #' + h.yeni.yeni_zimmet_no : '');
     } else if (h.islem_tipi === 'DEVİR_ALIM') {
       baslik = 'Devir alındı'; metin = ((h.eski || {}).personel || '?') + ' → ' + ((h.yeni || {}).personel || '?') + ((h.eski || {}).onceki_zimmet_no ? ' · önceki zimmet #' + h.eski.onceki_zimmet_no : '');
+    } else if (h.islem_tipi === 'TUTANAK') {
+      const y = h.yeni || {}; baslik = 'Tutanak · ' + (TK_ISLEM_TR[y.islem] || y.islem || '');
+      metin = (y.tutanak_kodu || '') + (y.islem === 'DÜZENLEME' ? ' · ' + Object.keys(y).filter(function (k) { return k !== 'tutanak_kodu' && k !== 'islem'; }).map(function (k) { return TK_ALAN_ETIKET[k] || k; }).join(', ') : '');
     } else { baslik = h.islem_tipi; }
     if (h.aciklama) metin += (metin ? ' · ' : '') + 'not: ' + h.aciklama;
     ev.push({ t: h.islem_tarihi, k: h.tarih, s: 1, baslik: baslik, metin: metin, kim: h.kullanici });
@@ -8213,11 +8217,11 @@ function zmModalCiz() {
   $('zmmBaslik').textContent = '#' + z.zimmetNo + ' · ' + zimmetBaslik(z);
   $('zmmDurum').className = 'pill ' + renk; $('zmmDurum').textContent = z.durum;
   const aktif = z.durum === 'Aktif';
-  $('zmmSekmeler').innerHTML = [['bilgi', '📝 Bilgiler / Düzenle', false], ['iade', '↩️ İade Al', !aktif], ['devir', '🔁 Devret', !aktif], ['gecmis', '🕘 Geçmiş', false]].map(function (x) {
+  $('zmmSekmeler').innerHTML = zmmSekmeListe(z, aktif).map(function (x) {
     return '<button type="button" role="tab" class="zmm-sekme' + (ZMM.sekme === x[0] ? ' on' : '') + '" data-zmmsekme="' + x[0] + '" aria-selected="' + (ZMM.sekme === x[0]) + '"' + (x[2] ? ' title="Yalnızca aktif zimmetlerde"' : '') + '>' + x[1] + '</button>';
   }).join('');
   const g = $('zmmGovde');
-  g.innerHTML = ZMM.sekme === 'iade' ? zmmIadeHtml(z) : ZMM.sekme === 'devir' ? zmmDevirHtml(z) : ZMM.sekme === 'gecmis' ? zmmGecmisHtml(z) : zmmBilgiHtml(z);
+  g.innerHTML = ZMM.sekme === 'iade' ? zmmIadeHtml(z) : ZMM.sekme === 'devir' ? zmmDevirHtml(z) : ZMM.sekme === 'gecmis' ? zmmGecmisHtml(z) : ZMM.sekme === 'tutanak' ? zmmTutanakHtml(z) : zmmBilgiHtml(z);
 }
 async function zmGecmisYukle() {
   const z = ZMM.z; if (!z) return; const no = ++ZMM.istekNo;
@@ -8232,7 +8236,7 @@ async function zmmYenile(id, sekme, mesaj) {
   const tum = (_zmOnbellek && _zmOnbellek.items) || [];
   const z2 = tum.find(function (x) { return x.id === id; });
   ZMM.kirli = false;
-  if (z2) { ZMM.z = z2; ZMM.sekme = sekme; ZMM.gecmis = null; ZMM.secili = null; zmModalCiz(); if (sekme === 'gecmis') zmGecmisYukle(); }
+  if (z2) { ZMM.z = z2; ZMM.sekme = sekme; ZMM.gecmis = null; ZMM.secili = null; ZMM.tk = null; zmModalCiz(); if (sekme === 'gecmis') zmGecmisYukle(); if (sekme === 'tutanak') tkYukle(); }
   else zmModalKapatDogrudan();
   if (mesaj) zmmMesaj(mesaj, 'tamam');
 }
@@ -8266,7 +8270,13 @@ async function zmmIade(btn) {
   if (!tarih) { zmmMesaj('İade tarihi gerekli.', 'hata'); return; }
   if (durum !== 'Eksiksiz' && !acik) { zmmMesaj('Hasarlı veya eksik iade için açıklama gerekli.', 'hata'); return; }
   const r = await zmmIslem(btn, { action: 'iade', iade_tarihi: tarih, iade_durumu: durum, aciklama: acik || null }, 'Zimmet #' + z.zimmetNo + ' (' + (z.personel || '—') + ') ' + zimmetTarih(tarih + 'T12:00:00Z') + ' tarihiyle iade alınacak. Emin misiniz?');
-  if (r) { toast('İade kaydedildi.'); await zmmYenile(z.id, 'gecmis', 'İade kaydedildi; zimmet “İade Edildi” durumuna geçti.'); }
+  if (r) {
+    const tk = r.sonuc && r.sonuc.tutanak;
+    toast('İade kaydedildi.');
+    if (tk) await zmmYenile(z.id, 'tutanak', 'İade kaydedildi. ' + durum + ' iade için ' + tk.tutanak_kodu + ' numaralı Hasar/Kayıp Tespit Tutanağı otomatik oluşturuldu; alanları kontrol edip onaya gönderebilirsiniz.');
+    else await zmmYenile(z.id, 'gecmis', 'İade kaydedildi; zimmet “İade Edildi” durumuna geçti.');
+    tkOzetYukle();
+  }
 }
 async function zmmDevret(btn) {
   const z = ZMM.z, no = zmmDeger('d_no'), ad = zmmDeger('d_ad'), tarih = zmmDeger('d_tarih'), acik = zmmDeger('d_aciklama');
@@ -8290,6 +8300,183 @@ function zmmPersonelAra(q) {
     }).join('') : '<div class="zmm-not">Sonuç yok. Sicil no ve adı elle de yazabilirsiniz.</div>';
   }).catch(function (e) { if (no === ZMM.aramaNo && kutu) kutu.innerHTML = '<div class="zmm-not">' + esc(e.message) + '</div>'; });
 }
+// ── Hasar / Kayıp Tespit Tutanağı (V02.10): iade Hasarlı/Eksik ise otomatik oluşur; düzenlenir, onaylanır, TR/EN PDF ──
+const TK_ISLEMLER = [['kesinti', 'Personelden kesinti yapılması', 'Deduction from employee'], ['yeniden_temin', 'Malzemenin yeniden temin edilmesi', 'Replacement of the item'],
+  ['onarim', 'Onarım yapılması', 'Repair of the item'], ['hurda', 'Stoktan düşülmesi (hurda)', 'Write-off from stock (scrap)'],
+  ['uyari', 'Personele yazılı uyarı', 'Written warning to employee'], ['bilgi', 'Yalnızca kayıt altına alınması', 'Record only, no further action'],
+  ['diger', 'Diğer (açıklamada belirtilir)', 'Other (explain in remarks)']];
+const TK_DURUM_RENK = { 'Taslak': 'muted', 'Onay Bekliyor': 'warn', 'Onaylandı': 'ok', 'Reddedildi': 'danger' };
+const TK_DURUM_EN = { 'Taslak': 'Draft', 'Onay Bekliyor': 'Pending Approval', 'Onaylandı': 'Approved', 'Reddedildi': 'Rejected' };
+const TK_ISLEM_TR = { 'OLUŞTURMA': 'Tutanak oluşturuldu', 'DÜZENLEME': 'Tutanak düzenlendi', 'ONAYA_GÖNDERME': 'Onaya gönderildi', 'ONAY': 'Onaylandı', 'RED': 'Reddedildi', 'GERİ_ÇEKME': 'Onaydan geri çekildi', 'DÜZENLEMEYE_AÇMA': 'Düzenlemeye açıldı' };
+const TK_ALAN_ETIKET = { tip: 'Tür', duzenleme_tarihi: 'Düzenlenme tarihi', olay_tarihi: 'Olay tarihi', olay_yeri: 'Olay yeri', personel_ad: 'Ad', personel_soyad: 'Soyad', sicil_no: 'Sicil no', gorev: 'Görev', departman: 'Departman',
+  malzeme_ad: 'Malzeme adı', malzeme_ad_en: 'Malzeme adı (EN)', malzeme_kod: 'Malzeme kodu', miktar: 'Zimmetli miktar', etkilenen_miktar: 'Hasarlı/eksik miktar', birim: 'Birim', malzeme_durumu: 'Malzeme durumu',
+  olay_aciklama: 'Olay açıklaması', hasar_bilgisi: 'Hasar/kayıp bilgisi', islem_secenekleri: 'Yapılacak işlem', islem_aciklama: 'İşlem açıklaması', ek_aciklama: 'Ek açıklama', imzalar: 'İmza alanları' };
+window._tkHarita = {};
+function tkVar(z) { return !!z && z.durum === 'İade Edildi' && (z.iadeDurumu === 'Hasarlı' || z.iadeDurumu === 'Eksik'); }
+function zmmSekmeListe(z, aktif) {
+  const l = [['bilgi', '📝 Bilgiler / Düzenle', false], ['iade', '↩️ İade Al', !aktif], ['devir', '🔁 Devret', !aktif]];
+  if (tkVar(z) || (window._tkHarita || {})[z.id]) l.push(['tutanak', '📄 Tutanak', false]);
+  l.push(['gecmis', '🕘 Geçmiş', false]);
+  return l;
+}
+async function tkOzetYukle() {
+  try {
+    const r = await api('zimmet-islem', { method: 'POST', body: { action: 'tutanak_ozet' } });
+    const h = {}; (r.items || []).forEach(function (x) { h[x.zimmet_id] = x; });
+    window._tkHarita = h; if ($('zmListe') && window._zmItems) zmCiz();
+  } catch (e) { /* yetki yoksa rozet gösterilmez */ }
+}
+async function tkYukle() {
+  const z = ZMM.z; if (!z) return;
+  try {
+    const r = await api('zimmet-islem', { method: 'POST', body: { action: 'tutanak_detay', zimmet_id: z.id } });
+    if (!ZMM.z || ZMM.z.id !== z.id) return;
+    ZMM.tk = r; ZMM.kirli = false; if (ZMM.sekme === 'tutanak') zmModalCiz();
+  } catch (e) { if (ZMM.z && ZMM.z.id === z.id) { ZMM.tk = { hata: e.message }; if (ZMM.sekme === 'tutanak') zmModalCiz(); zmmMesaj(e.message, 'hata'); } }
+}
+function tkTarih(s) { if (!s) return ''; const m = String(s).slice(0, 10).split('-'); return m.length === 3 ? m[2] + '.' + m[1] + '.' + m[0] : String(s); }
+function zmmTutanakHtml(z) {
+  const d = ZMM.tk;
+  if (!d) return '<div class="spin"></div>';
+  if (d.hata) return '<div class="zmm-not">' + esc(d.hata) + '</div>';
+  const yetki = zmmYetki();
+  if (d.yok) return '<div class="zmm-not">Bu iade için tutanak bulunmuyor. Hasarlı veya eksik iadelerde tutanak otomatik açılır; bu kayıt özellikten önce iade edilmiş olabilir.</div>' +
+    (yetki && tkVar(z) ? '<div class="zmm-alt"><button class="btn btn-primary" data-tkolustur="1">Tutanak Oluştur</button></div>' : '');
+  const t = d.tutanak, duz = yetki && (t.durum === 'Taslak' || t.durum === 'Reddedildi'), dis = !duz;
+  const secili = t.islem_secenekleri || [];
+  let f = '';
+  f += zmmAlan('tk_duzenleme_tarihi', 'Düzenlenme tarihi / Date of report', t.duzenleme_tarihi, { dis: dis, tip: 'date' });
+  f += zmmAlan('tk_tip', 'Tür / Type', t.tip, { dis: dis, tip: 'select', secenekler: [['Hasar', 'Hasar / Damage'], ['Eksik', 'Eksik (Kayıp) / Missing (Loss)']] });
+  f += zmmAlan('tk_personel_ad', 'Ad / First name', t.personel_ad, { dis: dis }) + zmmAlan('tk_personel_soyad', 'Soyad / Last name', t.personel_soyad, { dis: dis });
+  f += zmmAlan('tk_sicil_no', 'Sicil no / Employee no', t.sicil_no, { dis: dis }) + zmmAlan('tk_gorev', 'Görev / Position', t.gorev, { dis: dis });
+  f += zmmAlan('tk_departman', 'Departman / Department', t.departman, { dis: dis, tam: true });
+  f += zmmAlan('tk_malzeme_ad', 'Malzeme adı / Item name', t.malzeme_ad, { dis: dis }) + zmmAlan('tk_malzeme_ad_en', 'Malzeme adı (EN) / Item name (EN)', t.malzeme_ad_en, { dis: dis });
+  f += zmmAlan('tk_malzeme_kod', 'Malzeme kodu / Item code', t.malzeme_kod, { dis: dis }) + zmmAlan('tk_birim', 'Birim / Unit', t.birim, { dis: dis });
+  f += zmmAlan('tk_miktar', 'Zimmetli miktar / Custody qty', t.miktar, { dis: dis, tip: 'number', step: 'any' }) + zmmAlan('tk_etkilenen_miktar', 'Hasarlı/eksik miktar / Affected qty', t.etkilenen_miktar, { dis: dis, tip: 'number', step: 'any' });
+  f += zmmAlan('tk_malzeme_durumu', 'Malzeme durumu / Item condition', t.malzeme_durumu, { dis: dis, tam: true });
+  f += zmmAlan('tk_olay_tarihi', 'Olay tarihi / Incident date', t.olay_tarihi, { dis: dis, tip: 'date' }) + zmmAlan('tk_olay_yeri', 'Olay yeri / Location', t.olay_yeri, { dis: dis });
+  f += zmmAlan('tk_olay_aciklama', 'Olay açıklaması / Incident description', t.olay_aciklama, { dis: dis, tip: 'textarea', tam: true });
+  f += zmmAlan('tk_hasar_bilgisi', 'Hasar / kayıp bilgisi / Damage-loss details', t.hasar_bilgisi, { dis: dis, tip: 'textarea', tam: true });
+  f += '<div class="field tam"><label>Yapılması gereken işlem / Action required</label>' + TK_ISLEMLER.map(function (x) {
+    return '<label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0;cursor:' + (dis ? 'default' : 'pointer') + '"><input type="checkbox" data-tkislem="' + x[0] + '"' + (secili.indexOf(x[0]) >= 0 ? ' checked' : '') + (dis ? ' disabled' : '') + '><span>' + esc(x[1]) + ' <span style="color:var(--muted)">/ ' + esc(x[2]) + '</span></span></label>';
+  }).join('') + '</div>';
+  f += zmmAlan('tk_islem_aciklama', 'İşlem açıklaması / Action remarks', t.islem_aciklama, { dis: dis, tip: 'textarea', tam: true });
+  f += zmmAlan('tk_ek_aciklama', 'Ek açıklama / Additional remarks', t.ek_aciklama, { dis: dis, tip: 'textarea', tam: true });
+  f += '<div class="field tam"><label>İmza alanları (adlar) / Signature fields (names)</label></div>';
+  (t.imzalar || []).forEach(function (im, i) { f += zmmAlan('tk_imza_' + i, (im.rol || '') + ' / ' + (im.rol_en || ''), im.ad, { dis: dis }); });
+  const butonlar = [];
+  butonlar.push('<button class="btn btn-ghost" data-tkpdf="1">⬇️ PDF İndir (TR/EN)</button>');
+  if (duz) { butonlar.unshift('<button class="btn btn-primary" data-tkkaydet="1">Kaydet</button>'); butonlar.push('<button class="btn btn-navy" data-tkdurum="gonder">Onaya Gönder</button>'); }
+  if (yetki && t.durum === 'Onay Bekliyor') butonlar.push('<button class="btn btn-primary" data-tkdurum="onayla">✔ Onayla</button><button class="btn btn-danger" data-tkdurum="reddet">Reddet</button><button class="btn btn-ghost" data-tkdurum="geri_cek">Geri Çek</button>');
+  if (yetki && t.durum === 'Onaylandı') butonlar.push('<button class="btn btn-ghost" data-tkdurum="ac">Düzenlemeye Aç</button>');
+  const notAlani = yetki && (t.durum === 'Onay Bekliyor' || t.durum === 'Onaylandı') ? zmmAlan('tk_not', t.durum === 'Onaylandı' ? 'Düzenlemeye açma gerekçesi (zorunlu)' : 'Karar notu (reddetmede zorunlu)', '', { tip: 'textarea', tam: true }) : '';
+  const onayBilgi = t.durum === 'Onaylandı' ? ' · onaylayan: ' + esc(t.onaylayan || '—') + ' · ' + esc(zmmSaat(t.onay_tarihi)) + (t.onay_notu ? ' · not: ' + esc(t.onay_notu) : '') : (t.durum === 'Reddedildi' && t.onay_notu ? ' · red gerekçesi: ' + esc(t.onay_notu) : '');
+  const gec = (d.gecmis || []).map(function (h) {
+    let m = ''; if (h.islem_tipi === 'DÜZENLEME') m = Object.keys(h.yeni || {}).map(function (k) { return (TK_ALAN_ETIKET[k] || k); }).join(', ');
+    return '<li><div class="t">' + esc(TK_ISLEM_TR[h.islem_tipi] || h.islem_tipi) + ' <span style="font-weight:400;color:var(--muted)">· ' + esc(zmmSaat(h.tarih)) + '</span></div>' +
+      (m ? '<div class="m">' + esc(m) + '</div>' : '') + (h.aciklama ? '<div class="m">not: ' + esc(h.aciklama) + '</div>' : '') + (h.kullanici ? '<div class="m">işlemi yapan: ' + esc(h.kullanici) + '</div>' : '') + '</li>';
+  }).join('');
+  return '<div class="zmm-ozet"><div><span>Tutanak no</span><b>' + esc(t.tutanak_kodu) + '</b></div><div><span>Durum</span><b>' + esc(t.durum) + '</b></div><div><span>Zimmet</span><b>#' + esc(t.zimmet_no) + '</b></div></div>' +
+    '<div class="zmm-not">Onay durumu: <span class="pill ' + (TK_DURUM_RENK[t.durum] || 'muted') + '">' + esc(t.durum) + '</span>' + onayBilgi + '<br>' +
+    (duz ? 'Alanların tümü düzenlenebilir; Onaya Göndermeden önce Kaydet’e basın.' : (yetki ? (t.durum === 'Onay Bekliyor' ? 'Onay bekleyen tutanak değiştirilemez; onaylayın, reddedin veya geri çekin.' : 'Onaylı tutanak değiştirilemez; değiştirmek için “Düzenlemeye Aç”.') : 'Bu tutanağı değiştirmek için “Malzeme Zimmetle / Onayla” yetkisi gerekir.')) + '</div>' +
+    '<div class="zmm-form">' + f + notAlani + '</div><div class="zmm-alt" style="flex-wrap:wrap;gap:8px">' + butonlar.join('') + '</div>' +
+    '<h4 style="margin:18px 0 8px">Tutanak işlem geçmişi</h4><ul class="zmm-zaman">' + gec + '</ul>';
+}
+async function tkYenileSonra(mesaj) {
+  ZMM.gecmis = null; ZMM.tk = null; ZMM.kirli = false; zmModalCiz(); await tkYukle(); tkOzetYukle(); if (mesaj) zmmMesaj(mesaj, 'tamam');
+}
+async function tkKaydet(btn) {
+  const d = ZMM.tk; if (!d || !d.tutanak) return; const t = d.tutanak, a = {};
+  ['duzenleme_tarihi', 'tip', 'personel_ad', 'personel_soyad', 'sicil_no', 'gorev', 'departman', 'malzeme_ad', 'malzeme_ad_en', 'malzeme_kod', 'birim', 'malzeme_durumu', 'olay_tarihi', 'olay_yeri', 'olay_aciklama', 'hasar_bilgisi', 'islem_aciklama', 'ek_aciklama', 'miktar', 'etkilenen_miktar'].forEach(function (k) {
+    const e = $('zmmf_tk_' + k); if (!e || e.disabled) return;
+    const yeni = zmmDeger('tk_' + k); let eski = t[k];
+    if (k === 'miktar' || k === 'etkilenen_miktar') { if (yeni === '' ? eski == null : Number(yeni) === Number(eski)) return; a[k] = yeni === '' ? null : yeni; return; }
+    eski = String(eski == null ? '' : eski).trim();
+    if (yeni !== eski) a[k] = (yeni === '' && k !== 'tip' && k !== 'duzenleme_tarihi') ? null : yeni;
+  });
+  const sec = []; document.querySelectorAll('#zmmGovde [data-tkislem]').forEach(function (c) { if (c.checked) sec.push(c.dataset.tkislem); });
+  const sirali = TK_ISLEMLER.map(function (x) { return x[0]; }).filter(function (k) { return sec.indexOf(k) >= 0; });
+  if (sirali.join(',') !== (t.islem_secenekleri || []).slice().join(',')) a.islem_secenekleri = sirali;
+  const im = (t.imzalar || []).map(function (x, i) { const e = $('zmmf_tk_imza_' + i); return Object.assign({}, x, { ad: e ? e.value.trim() : x.ad }); });
+  if (JSON.stringify(im) !== JSON.stringify(t.imzalar || [])) a.imzalar = im;
+  if (!Object.keys(a).length) { zmmMesaj('Değişiklik yapılmadı.', 'hata'); return; }
+  const r = await zmmIslem(btn, { action: 'tutanak_guncelle', id: t.id, alanlar: a });
+  if (r) { toast('Tutanak güncellendi.'); await tkYenileSonra('Tutanak kaydedildi ve işlem geçmişine yazıldı.'); }
+}
+async function tkDurum(btn, hedef) {
+  const d = ZMM.tk; if (!d || !d.tutanak) return; const t = d.tutanak;
+  if (ZMM.kirli) { zmmMesaj('Önce değişiklikleri kaydedin.', 'hata'); return; }
+  const not = zmmDeger('tk_not');
+  if ((hedef === 'reddet' || hedef === 'ac') && !not) { zmmMesaj(hedef === 'ac' ? 'Düzenlemeye açma gerekçesi gerekli.' : 'Red gerekçesi gerekli.', 'hata'); return; }
+  const onay = { gonder: 'Tutanak ' + t.tutanak_kodu + ' onaya gönderilecek ve onay bekleyen durumdayken değiştirilemeyecek. Emin misiniz?', onayla: 'Tutanak ' + t.tutanak_kodu + ' onaylanacak. Emin misiniz?', reddet: 'Tutanak reddedilecek. Emin misiniz?', geri_cek: 'Tutanak onaydan geri çekilecek. Emin misiniz?', ac: 'Onaylı tutanak yeniden düzenlemeye açılacak. Emin misiniz?' }[hedef];
+  const r = await zmmIslem(btn, { action: 'tutanak_durum', id: t.id, hedef: hedef, not: not || null }, onay);
+  if (r) { toast('Tutanak durumu güncellendi.'); await tkYenileSonra('Tutanak durumu: ' + ((r.sonuc || {}).durum || '')); }
+}
+async function tkOlustur(btn) {
+  const z = ZMM.z; const r = await zmmIslem(btn, { action: 'tutanak_olustur', zimmet_id: z.id });
+  if (r) { toast('Tutanak oluşturuldu.'); await tkYenileSonra('Tutanak oluşturuldu: ' + ((r.sonuc || {}).tutanak_kodu || '')); }
+}
+function tutanakPdfOlustur(t) {
+  const doc = new jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' }); pdfFontHazirla(doc);
+  const L = 14, R = 196, W = 210;
+  try { doc.addImage(LOGO_B64, 'PNG', L, 10, 30, 10); } catch (e) { /* logo yüklenemezse devam */ }
+  doc.setFont('Poppins', 'normal'); doc.setFontSize(8.5); doc.setTextColor(60);
+  doc.text('Tutanak No / Report No: ' + (t.tutanak_kodu || ''), R, 13, { align: 'right' });
+  doc.text('Tarih / Date: ' + tkTarih(t.duzenleme_tarihi), R, 18, { align: 'right' });
+  doc.text('Zimmet No / Custody No: #' + (t.zimmet_no || ''), R, 23, { align: 'right' });
+  doc.setDrawColor(150); doc.line(L, 26, R, 26);
+  doc.setTextColor(20); doc.setFont('Poppins', 'bold'); doc.setFontSize(12.5); doc.text('ZİMMETLİ MALZEME KAYIP / HASAR TESPİT TUTANAĞI', W / 2, 33, { align: 'center' });
+  doc.setFont('Poppins', 'normal'); doc.setFontSize(9.5); doc.setTextColor(90); doc.text('CUSTODIAN ITEM LOSS / DAMAGE FINDING REPORT', W / 2, 39, { align: 'center' });
+  doc.setTextColor(20);
+  const stil = { font: 'Poppins', fontSize: 8.5, cellPadding: 1.8, lineColor: [185, 185, 185], lineWidth: 0.2, valign: 'middle', textColor: 20 };
+  const bas = { fillColor: [30, 41, 59], textColor: 255, font: 'Poppins', fontStyle: 'bold', fontSize: 8.5 };
+  let y = 45;
+  function bolum(baslik, govde, kolon) {
+    doc.autoTable({ startY: y, head: [[{ content: baslik, colSpan: kolon }]], body: govde, theme: 'grid', styles: stil, headStyles: bas,
+      columnStyles: kolon === 4 ? { 0: { cellWidth: 36, fontStyle: 'bold', fillColor: [243, 244, 246] }, 2: { cellWidth: 36, fontStyle: 'bold', fillColor: [243, 244, 246] } } : { 0: { cellWidth: 52, fontStyle: 'bold', fillColor: [243, 244, 246] } },
+      margin: { left: L, right: W - R } });
+    y = doc.lastAutoTable.finalY + 4;
+  }
+  const tipMetni = t.tip === 'Hasar' ? 'Hasar / Damage' : 'Eksik (Kayıp) / Missing (Loss)';
+  const durumMetni = (t.durum || '') + ' / ' + (TK_DURUM_EN[t.durum] || '');
+  bolum('1. TUTANAK BİLGİLERİ / REPORT INFORMATION', [['Tutanak No / Report No', t.tutanak_kodu || '', 'Düzenlenme Tarihi / Date', tkTarih(t.duzenleme_tarihi)], ['Tür / Type', tipMetni, 'Onay Durumu / Status', durumMetni]], 4);
+  bolum('2. PERSONEL BİLGİLERİ / EMPLOYEE INFORMATION', [['Ad / First Name', t.personel_ad || '', 'Soyad / Last Name', t.personel_soyad || ''], ['Sicil No / Employee No', t.sicil_no || '', 'Görev / Position', t.gorev || ''], ['Departman / Department', { content: t.departman || '', colSpan: 3 }]], 4);
+  const mad = (t.malzeme_ad || '') + (t.malzeme_ad_en && t.malzeme_ad_en !== t.malzeme_ad ? ' / ' + t.malzeme_ad_en : '');
+  bolum('3. MALZEME BİLGİLERİ / ITEM INFORMATION', [['Malzeme Adı / Item Name', { content: mad, colSpan: 3 }], ['Malzeme Kodu / Item Code', t.malzeme_kod || '', 'Birim / Unit', t.birim || ''],
+    ['Zimmetli Miktar / Custody Qty', t.miktar == null ? '' : String(t.miktar), 'Hasarlı-Eksik Miktar / Affected Qty', t.etkilenen_miktar == null ? '' : String(t.etkilenen_miktar)], ['Malzeme Durumu / Condition', { content: t.malzeme_durumu || '', colSpan: 3 }]], 4);
+  bolum('4. OLAY BİLGİLERİ / INCIDENT DETAILS', [['Olay Tarihi / Incident Date', t.olay_tarihi ? tkTarih(t.olay_tarihi) : '', 'Olay Yeri / Location', t.olay_yeri || ''],
+    ['Olay Açıklaması / Incident Description', { content: t.olay_aciklama || '', colSpan: 3 }], ['Hasar - Kayıp Bilgisi / Damage-Loss Details', { content: t.hasar_bilgisi || '', colSpan: 3 }]], 4);
+  const sec = t.islem_secenekleri || [];
+  if (y > 215) { doc.addPage(); y = 18; }
+  doc.autoTable({ startY: y, head: [[{ content: '5. YAPILMASI GEREKEN İŞLEM / ACTION REQUIRED', colSpan: 2 }]], theme: 'grid', styles: stil, headStyles: bas,
+    body: TK_ISLEMLER.map(function (x) { return ['', x[1] + '\n' + x[2]]; }), columnStyles: { 0: { cellWidth: 12 } }, margin: { left: L, right: W - R },
+    didDrawCell: function (h) {
+      if (h.section !== 'body' || h.column.index !== 0) return;
+      const k = TK_ISLEMLER[h.row.index][0], bx = h.cell.x + 4, by = h.cell.y + (h.cell.height - 4) / 2;
+      doc.setDrawColor(40); doc.setLineWidth(0.3); doc.rect(bx, by, 4, 4);
+      if (sec.indexOf(k) >= 0) { doc.line(bx + 0.7, by + 0.7, bx + 3.3, by + 3.3); doc.line(bx + 3.3, by + 0.7, bx + 0.7, by + 3.3); }
+    } });
+  y = doc.lastAutoTable.finalY + 4;
+  bolum('6. AÇIKLAMALAR / REMARKS', [['İşlem Açıklaması / Action Remarks', t.islem_aciklama || ''], ['Ek Açıklama / Additional Remarks', t.ek_aciklama || '']], 2);
+  if (y > 200) { doc.addPage(); y = 18; }
+  const imz = (t.imzalar || []).map(function (im) {
+    const onayli = t.durum === 'Onaylandı' && im.rol === 'Onaylayan';
+    return [(im.rol || '') + '\n' + (im.rol_en || ''), im.ad || '', '', onayli ? tkTarih(t.onay_tarihi) : ''];
+  });
+  doc.autoTable({ startY: y, head: [['Görev / Role', 'Ad Soyad / Name', 'İmza / Signature', 'Tarih / Date']], body: imz, theme: 'grid', styles: Object.assign({}, stil, { minCellHeight: 15 }), headStyles: bas,
+    columnStyles: { 0: { cellWidth: 48, fontStyle: 'bold', fillColor: [243, 244, 246] }, 2: { cellWidth: 48 }, 3: { cellWidth: 28 } }, margin: { left: L, right: W - R } });
+  y = doc.lastAutoTable.finalY + 5;
+  doc.setFont('Poppins', 'normal'); doc.setFontSize(8); doc.setTextColor(70);
+  doc.text(doc.splitTextToSize('Onay Durumu / Approval Status: ' + durumMetni + (t.durum === 'Onaylandı' ? ' · ' + (t.onaylayan || '') + ' · ' + tkTarih(t.onay_tarihi) : ''), R - L), L, y);
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(120); doc.text('IRIS WMS · ' + (t.tutanak_kodu || '') + ' · Sayfa / Page ' + i + '/' + n, W / 2, 289, { align: 'center' }); }
+  return doc;
+}
+function tutanakPdfIndir(t) {
+  if (typeof jspdf === 'undefined') { zmmMesaj('PDF bileşeni (jsPDF) yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.', 'hata'); return; }
+  try { pdfKaydet(tutanakPdfOlustur(t), 'IRIS_WMS_Tutanak_' + String(t.tutanak_kodu || 'HKT').replace(/[^A-Za-z0-9_-]+/g, '_') + '.pdf'); toast('Tutanak PDF olarak indirildi.'); }
+  catch (e) { zmmMesaj(e.message, 'hata'); }
+}
 (function zmModalKur() {
   const o = $('zmModal'); if (!o) return;
   o.addEventListener('click', function (e) {
@@ -8299,11 +8486,15 @@ function zmmPersonelAra(q) {
     else if (b.dataset.zmmsekme) {
       if (b.dataset.zmmsekme === ZMM.sekme) return;
       if (ZMM.kirli && !confirm('Kaydedilmemiş değişiklikler var. Sekme değiştirilsin mi?')) return;
-      ZMM.sekme = b.dataset.zmmsekme; ZMM.kirli = false; zmmMesaj(''); zmModalCiz(); if (ZMM.sekme === 'gecmis' && !ZMM.gecmis) zmGecmisYukle();
+      ZMM.sekme = b.dataset.zmmsekme; ZMM.kirli = false; zmmMesaj(''); zmModalCiz(); if (ZMM.sekme === 'gecmis' && !ZMM.gecmis) zmGecmisYukle(); if (ZMM.sekme === 'tutanak' && !ZMM.tk) tkYukle();
     }
     else if (b.dataset.zmmkaydet) zmmKaydet(b);
     else if (b.dataset.zmmiade) zmmIade(b);
     else if (b.dataset.zmmdevret) zmmDevret(b);
+    else if (b.dataset.tkkaydet) tkKaydet(b);
+    else if (b.dataset.tkdurum) tkDurum(b, b.dataset.tkdurum);
+    else if (b.dataset.tkolustur) tkOlustur(b);
+    else if (b.dataset.tkpdf) { if (ZMM.kirli) { zmmMesaj('PDF kaydedilmiş veriyi kullanır; önce değişiklikleri kaydedin.', 'hata'); return; } if (ZMM.tk && ZMM.tk.tutanak) tutanakPdfIndir(ZMM.tk.tutanak); }
     else if (b.dataset.zmmsec != null && b.dataset.zmmsec !== '') {
       const p = (ZMM.sonuclar || [])[Number(b.dataset.zmmsec)]; if (!p || p.isten_cikis) return;
       $('zmmf_d_no').value = p.personel_no; $('zmmf_d_ad').value = p.ad_soyad; ZMM.kirli = true; $('zmmAraSonuc').innerHTML = '<div class="zmm-not">Seçildi: <b>' + esc(p.ad_soyad) + '</b> (' + esc(p.personel_no) + ')</div>';
