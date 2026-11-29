@@ -747,6 +747,11 @@ table.hgTablo td:empty{display:none}
 .zmm-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
 .zmm-form .field{margin:0}.zmm-form .tam{grid-column:1/-1}
 .zmm-form input,.zmm-form select,.zmm-form textarea{width:100%}
+.zmm-form input[type=checkbox],.field input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;flex:none;accent-color:var(--primary);box-shadow:none}
+.field label.tk-islem{display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-weight:400;font-size:14px;line-height:1.35;text-align:left;cursor:pointer;background:var(--paper)}
+.field label.tk-islem.dis{cursor:default;opacity:.75}
+.tk-islem span{flex:1;min-width:0;text-align:left}
+.tk-islem-liste{display:grid;gap:6px}
 .zmm-mesaj{margin:0 0 10px;padding:9px 12px;border-radius:8px;font-size:14px;display:none}
 .zmm-mesaj.hata{display:block;background:var(--danger-50);color:var(--danger)}
 .zmm-mesaj.tamam{display:block;background:var(--ok-50);color:var(--ok)}
@@ -8309,7 +8314,7 @@ const TK_DURUM_RENK = { 'Taslak': 'muted', 'Onay Bekliyor': 'warn', 'Onaylandı'
 const TK_DURUM_EN = { 'Taslak': 'Draft', 'Onay Bekliyor': 'Pending Approval', 'Onaylandı': 'Approved', 'Reddedildi': 'Rejected' };
 const TK_ISLEM_TR = { 'OLUŞTURMA': 'Tutanak oluşturuldu', 'DÜZENLEME': 'Tutanak düzenlendi', 'ONAYA_GÖNDERME': 'Onaya gönderildi', 'ONAY': 'Onaylandı', 'RED': 'Reddedildi', 'GERİ_ÇEKME': 'Onaydan geri çekildi', 'DÜZENLEMEYE_AÇMA': 'Düzenlemeye açıldı' };
 const TK_ALAN_ETIKET = { tip: 'Tür', duzenleme_tarihi: 'Düzenlenme tarihi', olay_tarihi: 'Olay tarihi', olay_yeri: 'Olay yeri', personel_ad: 'Ad', personel_soyad: 'Soyad', sicil_no: 'Sicil no', gorev: 'Görev', departman: 'Departman',
-  malzeme_ad: 'Malzeme adı', malzeme_ad_en: 'Malzeme adı (EN)', malzeme_kod: 'Malzeme kodu', miktar: 'Zimmetli miktar', etkilenen_miktar: 'Hasarlı/eksik miktar', birim: 'Birim', malzeme_durumu: 'Malzeme durumu',
+  malzeme_ad: 'Malzeme adı', malzeme_ad_en: 'Malzeme adı (EN)', malzeme_kod: 'Malzeme kodu', miktar: 'Zimmetli miktar', etkilenen_miktar: 'Hasarlı/eksik miktar', hasar_bedeli: 'Hasar bedeli', para_birimi: 'Para birimi', birim: 'Birim', malzeme_durumu: 'Malzeme durumu',
   olay_aciklama: 'Olay açıklaması', hasar_bilgisi: 'Hasar/kayıp bilgisi', islem_secenekleri: 'Yapılacak işlem', islem_aciklama: 'İşlem açıklaması', ek_aciklama: 'Ek açıklama', imzalar: 'İmza alanları' };
 window._tkHarita = {};
 function tkVar(z) { return !!z && z.durum === 'İade Edildi' && (z.iadeDurumu === 'Hasarlı' || z.iadeDurumu === 'Eksik'); }
@@ -8354,12 +8359,14 @@ function zmmTutanakHtml(z) {
   f += zmmAlan('tk_malzeme_kod', 'Malzeme kodu / Item code', t.malzeme_kod, { dis: dis }) + zmmAlan('tk_birim', 'Birim / Unit', t.birim, { dis: dis });
   f += zmmAlan('tk_miktar', 'Zimmetli miktar / Custody qty', t.miktar, { dis: dis, tip: 'number', step: 'any' }) + zmmAlan('tk_etkilenen_miktar', 'Hasarlı/eksik miktar / Affected qty', t.etkilenen_miktar, { dis: dis, tip: 'number', step: 'any' });
   f += zmmAlan('tk_malzeme_durumu', 'Malzeme durumu / Item condition', t.malzeme_durumu, { dis: dis, tam: true });
+  f += zmmAlan('tk_hasar_bedeli', 'Hasar bedeli tutarı / Damage cost * (zorunlu)', t.hasar_bedeli, { dis: dis, tip: 'number', step: '0.01', min: '0' }) +
+    zmmAlan('tk_para_birimi', 'Para birimi / Currency', t.para_birimi || 'USD', { dis: dis, tip: 'select', secenekler: [['USD', 'USD'], ['TZS', 'TZS'], ['EUR', 'EUR'], ['TRY', 'TRY']] });
   f += zmmAlan('tk_olay_tarihi', 'Olay tarihi / Incident date', t.olay_tarihi, { dis: dis, tip: 'date' }) + zmmAlan('tk_olay_yeri', 'Olay yeri / Location', t.olay_yeri, { dis: dis });
   f += zmmAlan('tk_olay_aciklama', 'Olay açıklaması / Incident description', t.olay_aciklama, { dis: dis, tip: 'textarea', tam: true });
   f += zmmAlan('tk_hasar_bilgisi', 'Hasar / kayıp bilgisi / Damage-loss details', t.hasar_bilgisi, { dis: dis, tip: 'textarea', tam: true });
-  f += '<div class="field tam"><label>Yapılması gereken işlem / Action required</label>' + TK_ISLEMLER.map(function (x) {
-    return '<label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0;cursor:' + (dis ? 'default' : 'pointer') + '"><input type="checkbox" data-tkislem="' + x[0] + '"' + (secili.indexOf(x[0]) >= 0 ? ' checked' : '') + (dis ? ' disabled' : '') + '><span>' + esc(x[1]) + ' <span style="color:var(--muted)">/ ' + esc(x[2]) + '</span></span></label>';
-  }).join('') + '</div>';
+  f += '<div class="field tam"><label>Yapılması gereken işlem / Action required</label><div class="tk-islem-liste">' + TK_ISLEMLER.map(function (x) {
+    return '<label class="tk-islem' + (dis ? ' dis' : '') + '"><input type="checkbox" data-tkislem="' + x[0] + '"' + (secili.indexOf(x[0]) >= 0 ? ' checked' : '') + (dis ? ' disabled' : '') + '><span>' + esc(x[1]) + ' <span style="color:var(--muted)">/ ' + esc(x[2]) + '</span></span></label>';
+  }).join('') + '</div></div>';
   f += zmmAlan('tk_islem_aciklama', 'İşlem açıklaması / Action remarks', t.islem_aciklama, { dis: dis, tip: 'textarea', tam: true });
   f += zmmAlan('tk_ek_aciklama', 'Ek açıklama / Additional remarks', t.ek_aciklama, { dis: dis, tip: 'textarea', tam: true });
   f += '<div class="field tam"><label>İmza alanları (adlar) / Signature fields (names)</label></div>';
@@ -8376,7 +8383,7 @@ function zmmTutanakHtml(z) {
     return '<li><div class="t">' + esc(TK_ISLEM_TR[h.islem_tipi] || h.islem_tipi) + ' <span style="font-weight:400;color:var(--muted)">· ' + esc(zmmSaat(h.tarih)) + '</span></div>' +
       (m ? '<div class="m">' + esc(m) + '</div>' : '') + (h.aciklama ? '<div class="m">not: ' + esc(h.aciklama) + '</div>' : '') + (h.kullanici ? '<div class="m">işlemi yapan: ' + esc(h.kullanici) + '</div>' : '') + '</li>';
   }).join('');
-  return '<div class="zmm-ozet"><div><span>Tutanak no</span><b>' + esc(t.tutanak_kodu) + '</b></div><div><span>Durum</span><b>' + esc(t.durum) + '</b></div><div><span>Zimmet</span><b>#' + esc(t.zimmet_no) + '</b></div></div>' +
+  return '<div class="zmm-ozet"><div><span>Tutanak no</span><b>' + esc(t.tutanak_kodu) + '</b></div><div><span>Durum</span><b>' + esc(t.durum) + '</b></div><div><span>Zimmet</span><b>#' + esc(t.zimmet_no) + '</b></div><div><span>Hasar bedeli</span><b>' + (t.hasar_bedeli == null ? '— (girilmedi)' : esc(Number(t.hasar_bedeli).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (t.para_birimi || ''))) + '</b></div></div>' +
     '<div class="zmm-not">Onay durumu: <span class="pill ' + (TK_DURUM_RENK[t.durum] || 'muted') + '">' + esc(t.durum) + '</span>' + onayBilgi + '<br>' +
     (duz ? 'Alanların tümü düzenlenebilir; Onaya Göndermeden önce Kaydet’e basın.' : (yetki ? (t.durum === 'Onay Bekliyor' ? 'Onay bekleyen tutanak değiştirilemez; onaylayın, reddedin veya geri çekin.' : 'Onaylı tutanak değiştirilemez; değiştirmek için “Düzenlemeye Aç”.') : 'Bu tutanağı değiştirmek için “Malzeme Zimmetle / Onayla” yetkisi gerekir.')) + '</div>' +
     '<div class="zmm-form">' + f + notAlani + '</div><div class="zmm-alt" style="flex-wrap:wrap;gap:8px">' + butonlar.join('') + '</div>' +
@@ -8387,10 +8394,10 @@ async function tkYenileSonra(mesaj) {
 }
 async function tkKaydet(btn) {
   const d = ZMM.tk; if (!d || !d.tutanak) return; const t = d.tutanak, a = {};
-  ['duzenleme_tarihi', 'tip', 'personel_ad', 'personel_soyad', 'sicil_no', 'gorev', 'departman', 'malzeme_ad', 'malzeme_ad_en', 'malzeme_kod', 'birim', 'malzeme_durumu', 'olay_tarihi', 'olay_yeri', 'olay_aciklama', 'hasar_bilgisi', 'islem_aciklama', 'ek_aciklama', 'miktar', 'etkilenen_miktar'].forEach(function (k) {
+  ['duzenleme_tarihi', 'tip', 'personel_ad', 'personel_soyad', 'sicil_no', 'gorev', 'departman', 'malzeme_ad', 'malzeme_ad_en', 'malzeme_kod', 'birim', 'malzeme_durumu', 'olay_tarihi', 'olay_yeri', 'olay_aciklama', 'hasar_bilgisi', 'islem_aciklama', 'ek_aciklama', 'para_birimi', 'miktar', 'etkilenen_miktar', 'hasar_bedeli'].forEach(function (k) {
     const e = $('zmmf_tk_' + k); if (!e || e.disabled) return;
     const yeni = zmmDeger('tk_' + k); let eski = t[k];
-    if (k === 'miktar' || k === 'etkilenen_miktar') { if (yeni === '' ? eski == null : Number(yeni) === Number(eski)) return; a[k] = yeni === '' ? null : yeni; return; }
+    if (k === 'miktar' || k === 'etkilenen_miktar' || k === 'hasar_bedeli') { if (yeni === '' ? eski == null : Number(yeni) === Number(eski)) return; a[k] = yeni === '' ? null : yeni; return; }
     eski = String(eski == null ? '' : eski).trim();
     if (yeni !== eski) a[k] = (yeni === '' && k !== 'tip' && k !== 'duzenleme_tarihi') ? null : yeni;
   });
@@ -8405,8 +8412,9 @@ async function tkKaydet(btn) {
 }
 async function tkDurum(btn, hedef) {
   const d = ZMM.tk; if (!d || !d.tutanak) return; const t = d.tutanak;
-  if (ZMM.kirli) { zmmMesaj('Önce değişiklikleri kaydedin.', 'hata'); return; }
+  if (ZMM.kirli && $('zmmf_tk_olay_yeri') && !$('zmmf_tk_olay_yeri').disabled) { zmmMesaj('Formda kaydedilmemiş değişiklik var. Önce alttaki “Kaydet” düğmesine basın.', 'hata'); return; }
   const not = zmmDeger('tk_not');
+  if (hedef === 'gonder' && !(Number(t.hasar_bedeli) > 0)) { zmmMesaj('Hasar bedeli tutarı zorunludur. Tutarı girip Kaydet’e basın, sonra onaya gönderin.', 'hata'); return; }
   if ((hedef === 'reddet' || hedef === 'ac') && !not) { zmmMesaj(hedef === 'ac' ? 'Düzenlemeye açma gerekçesi gerekli.' : 'Red gerekçesi gerekli.', 'hata'); return; }
   const onay = { gonder: 'Tutanak ' + t.tutanak_kodu + ' onaya gönderilecek ve onay bekleyen durumdayken değiştirilemeyecek. Emin misiniz?', onayla: 'Tutanak ' + t.tutanak_kodu + ' onaylanacak. Emin misiniz?', reddet: 'Tutanak reddedilecek. Emin misiniz?', geri_cek: 'Tutanak onaydan geri çekilecek. Emin misiniz?', ac: 'Onaylı tutanak yeniden düzenlemeye açılacak. Emin misiniz?' }[hedef];
   const r = await zmmIslem(btn, { action: 'tutanak_durum', id: t.id, hedef: hedef, not: not || null }, onay);
@@ -8443,7 +8451,7 @@ function tutanakPdfOlustur(t) {
   bolum('2. PERSONEL BİLGİLERİ / EMPLOYEE INFORMATION', [['Ad / First Name', t.personel_ad || '', 'Soyad / Last Name', t.personel_soyad || ''], ['Sicil No / Employee No', t.sicil_no || '', 'Görev / Position', t.gorev || ''], ['Departman / Department', { content: t.departman || '', colSpan: 3 }]], 4);
   const mad = (t.malzeme_ad || '') + (t.malzeme_ad_en && t.malzeme_ad_en !== t.malzeme_ad ? ' / ' + t.malzeme_ad_en : '');
   bolum('3. MALZEME BİLGİLERİ / ITEM INFORMATION', [['Malzeme Adı / Item Name', { content: mad, colSpan: 3 }], ['Malzeme Kodu / Item Code', t.malzeme_kod || '', 'Birim / Unit', t.birim || ''],
-    ['Zimmetli Miktar / Custody Qty', t.miktar == null ? '' : String(t.miktar), 'Hasarlı-Eksik Miktar / Affected Qty', t.etkilenen_miktar == null ? '' : String(t.etkilenen_miktar)], ['Malzeme Durumu / Condition', { content: t.malzeme_durumu || '', colSpan: 3 }]], 4);
+    ['Zimmetli Miktar / Custody Qty', t.miktar == null ? '' : String(t.miktar), 'Hasarlı-Eksik Miktar / Affected Qty', t.etkilenen_miktar == null ? '' : String(t.etkilenen_miktar)], ['Malzeme Durumu / Condition', t.malzeme_durumu || '', 'Hasar Bedeli / Damage Cost', t.hasar_bedeli == null ? '' : Number(t.hasar_bedeli).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (t.para_birimi || '')]], 4);
   bolum('4. OLAY BİLGİLERİ / INCIDENT DETAILS', [['Olay Tarihi / Incident Date', t.olay_tarihi ? tkTarih(t.olay_tarihi) : '', 'Olay Yeri / Location', t.olay_yeri || ''],
     ['Olay Açıklaması / Incident Description', { content: t.olay_aciklama || '', colSpan: 3 }], ['Hasar - Kayıp Bilgisi / Damage-Loss Details', { content: t.hasar_bilgisi || '', colSpan: 3 }]], 4);
   const sec = t.islem_secenekleri || [];
@@ -8508,7 +8516,7 @@ function tutanakPdfIndir(t) {
   });
   o.addEventListener('input', function (e) {
     if (!e.isTrusted) return;
-    ZMM.kirli = true;
+    if (!(e.target && e.target.id === 'zmmf_tk_not')) ZMM.kirli = true;
     if (e.target && e.target.id === 'zmmAra') { clearTimeout(ZMM.aramaT); const v = e.target.value; ZMM.aramaT = setTimeout(function () { zmmPersonelAra(v); }, 250); }
   });
   // Liste satırına tıklama / Enter ile açma (satır içindeki düğmeler hariç)
