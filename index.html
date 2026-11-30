@@ -4673,22 +4673,29 @@ function szIadeAc(i) {
   const z = window._szItems[i], wrap = $('szIadeDetay-' + i);
   document.querySelectorAll('[id^="szIadeDetay-"]').forEach(function(w){ if (w !== wrap) { w.style.display='none'; w.innerHTML=''; } });
   if (wrap.style.display === 'block') { wrap.style.display='none'; wrap.innerHTML=''; return; }
+  const bugun = zmmBugun(), coklu = Number(z.miktar) > 1;
   wrap.innerHTML =
     '<div class="grid2">' +
-      '<div class="field" style="margin-bottom:8px"><label>İade Miktarı (kısmi iade için azaltın)</label><input id="szIadeMiktar-' + i + '" type="number" step="any" min="0" value="' + z.miktar + '"></div>' +
-      '<div class="field" style="margin-bottom:8px"><label>İade Durumu</label><select id="szIadeDurum-' + i + '"><option value="Eksiksiz">Eksiksiz</option><option value="Hasarlı">Hasarlı</option><option value="Kayıp">Kayıp</option></select></div>' +
+      (coklu ? '<div class="field" style="margin-bottom:8px"><label>İade miktarı (zimmetteki: ' + fmt(z.miktar) + ') — kısmi iade için azaltın</label><input id="szIadeMiktar-' + i + '" type="number" step="any" min="0" max="' + esc(z.miktar) + '" value="' + esc(z.miktar) + '"></div>' : '<div class="field" style="margin-bottom:8px"><label>İade miktarı</label><input value="' + esc(z.miktar) + '" disabled></div>') +
+      '<div class="field" style="margin-bottom:8px"><label>İade tarihi</label><input id="szIadeTarih-' + i + '" type="date" value="' + bugun + '" max="' + bugun + '" min="' + zmmGun(z.teslimTarihi) + '"></div>' +
+      '<div class="field" style="margin-bottom:8px"><label>İade durumu</label><select id="szIadeDurum-' + i + '"><option value="Eksiksiz">Eksiksiz</option><option value="Hasarlı">Hasarlı</option><option value="Eksik">Eksik</option></select></div>' +
     '</div>' +
-    '<div class="field" style="margin-bottom:8px"><label>Açıklama <span style="color:var(--muted);font-weight:400">(opsiyonel)</span></label><input id="szIadeAciklama-' + i + '"></div>' +
+    (coklu ? '<div class="meta" style="margin-bottom:8px">Kalan miktar zimmette (aktif) kalır; iade edilen kısım ayrı kayıt olarak tutulur.</div>' : '') +
+    '<div class="field" style="margin-bottom:8px"><label>Açıklama <span style="color:var(--muted);font-weight:400">(hasarlı / eksik iadede zorunlu)</span></label><input id="szIadeAciklama-' + i + '"></div>' +
     '<button class="btn btn-primary btn-block btn-sm" id="szIadeKaydet-' + i + '">İadeyi Kaydet</button>';
   wrap.style.display = 'block';
   $('szIadeKaydet-' + i).addEventListener('click', async function() {
-    const iadeMiktar = Number($('szIadeMiktar-' + i).value);
-    if (!iadeMiktar || iadeMiktar <= 0) { toast(i18nT('Geçerli iade miktarı girin.'), true); return; }
+    const adet = coklu ? Number(String(($('szIadeMiktar-' + i) || {}).value).replace(',', '.')) : Number(z.miktar), durum = $('szIadeDurum-' + i).value, acik = $('szIadeAciklama-' + i).value.trim(), tarih = $('szIadeTarih-' + i).value;
+    if (!(adet > 0) || adet > Number(z.miktar)) { toast(i18nT('İade miktarı 0 ile ') + fmt(z.miktar) + i18nT(' arasında olmalı.'), true); return; }
+    if (!tarih) { toast(i18nT('İade tarihi gerekli.'), true); return; }
+    if (durum !== 'Eksiksiz' && !acik) { toast(i18nT('Hasarlı veya eksik iade için açıklama gerekli.'), true); return; }
     const kaydetBtn = $('szIadeKaydet-' + i); kaydetBtn.disabled = true; kaydetBtn.textContent = 'Kaydediliyor…';
     try {
-      const r = await api('manage-stok-zimmet', { method: 'POST', body: { action: 'return', zimmet_id: z.id, iade_durumu: $('szIadeDurum-' + i).value, iade_aciklama: $('szIadeAciklama-' + i).value.trim() || null, iade_miktar: iadeMiktar } });
-      toast(i18nT('✅ İade alındı: ') + fmt(r.sonuc.iadeEdilen) + ' adet' + (r.sonuc.stokDegisti ? i18nT(' (stoğa eklendi)') : i18nT(' (stok etkilenmedi)')));
-      szListeYukle();
+      const body = { action: 'iade', id: z.id, iade_tarihi: tarih, iade_durumu: durum, aciklama: acik || null };
+      if (coklu) body.miktar = adet;
+      const r = await api('zimmet-islem', { method: 'POST', body: body }), so = r.sonuc || {};
+      toast(i18nT('✅ İade alındı: ') + fmt(so.iadeEdilen != null ? so.iadeEdilen : adet) + ' adet' + (so.kismi ? ' · ' + fmt(so.kalan) + i18nT(' adet hâlâ zimmette') : '') + (so.tutanak ? ' · ' + so.tutanak.tutanak_kodu : ''));
+      szListeYukle(true);
     } catch (e) { toast(e.message, true); }
     finally { kaydetBtn.disabled = false; kaydetBtn.textContent = 'İadeyi Kaydet'; }
   });
@@ -8239,10 +8246,11 @@ function zmmBilgiHtml(z) {
 function zmmIadeHtml(z) {
   if (z.durum !== 'Aktif') return zmmOzetHtml(z) + '<div class="zmm-not">Bu zimmet zaten kapatılmış (durum: ' + esc(z.durum) + '). İade yalnızca aktif zimmetlerde yapılabilir.</div>';
   if (!zmmYetki()) return '<div class="zmm-not">İade almak için “Malzeme Zimmetle / Onayla” yetkisi gerekir.</div>';
-  return '<div class="zmm-not">İade alındığında kayıt otomatik olarak “İade Edildi” durumuna geçer ve işlem geçmişe yazılır.</div>' +
+  return '<div class="zmm-not">İade alındığında kayıt otomatik olarak “İade Edildi” durumuna geçer ve işlem geçmişe yazılır.' + (Number(z.miktar) > 1 && z.tip !== 'demirbas' ? ' <b>Zimmette ' + fmt(z.miktar) + ' adet var: tamamını veya bir kısmını iade alabilirsiniz; kalan miktar zimmette (aktif) kalır.</b>' : '') + '</div>' +
     '<div class="zmm-form">' +
     zmmAlan('iade_tarihi', 'İade tarihi', zmmBugun(), { tip: 'date', max: zmmBugun(), min: zmmGun(z.teslimTarihi) }) +
     zmmAlan('iade_durumu', 'İade durumu', 'Eksiksiz', { tip: 'select', secenekler: [['Eksiksiz', 'Eksiksiz'], ['Hasarlı', 'Hasarlı'], ['Eksik', 'Eksik']] }) +
+    (Number(z.miktar) > 1 && z.tip !== 'demirbas' ? zmmAlan('iade_miktar', 'İade miktarı (zimmetteki: ' + fmt(z.miktar) + ' adet) — kısmi iade için azaltın', z.miktar, { tip: 'number', min: '0', max: String(z.miktar), step: 'any' }) : '') +
     zmmAlan('iade_aciklama', 'Açıklama (hasarlı / eksik iadede zorunlu)', '', { tip: 'textarea', tam: true }) +
     '</div><div class="zmm-alt"><button class="btn btn-primary" data-zmmiade="1">İadeyi Kaydet</button></div>';
 }
@@ -8359,13 +8367,20 @@ async function zmmKaydet(btn) {
 }
 async function zmmIade(btn) {
   const z = ZMM.z, tarih = zmmDeger('iade_tarihi'), durum = zmmDeger('iade_durumu'), acik = zmmDeger('iade_aciklama');
+  const toplam = Number(z.miktar), adetEl = $('zmmf_iade_miktar'), adet = adetEl ? Number(String(adetEl.value).replace(',', '.')) : toplam;
   if (!tarih) { zmmMesaj('İade tarihi gerekli.', 'hata'); return; }
+  if (!(adet > 0) || adet > toplam) { zmmMesaj('İade miktarı 0 ile ' + fmt(toplam) + ' arasında olmalı.', 'hata'); return; }
   if (durum !== 'Eksiksiz' && !acik) { zmmMesaj('Hasarlı veya eksik iade için açıklama gerekli.', 'hata'); return; }
-  const r = await zmmIslem(btn, { action: 'iade', iade_tarihi: tarih, iade_durumu: durum, aciklama: acik || null }, 'Zimmet #' + z.zimmetNo + ' (' + (z.personel || '—') + ') ' + zimmetTarih(tarih + 'T12:00:00Z') + ' tarihiyle iade alınacak. Emin misiniz?');
+  const kismi = adet < toplam;
+  const govde = { action: 'iade', iade_tarihi: tarih, iade_durumu: durum, aciklama: acik || null };
+  if (adetEl) govde.miktar = adet;
+  const r = await zmmIslem(btn, govde, 'Zimmet #' + z.zimmetNo + ' (' + (z.personel || '—') + ') ' + zimmetTarih(tarih + 'T12:00:00Z') + ' tarihiyle ' + (kismi ? fmt(adet) + ' adet iade alınacak, ' + fmt(toplam - adet) + ' adet zimmette kalacak' : 'iade alınacak') + '. Emin misiniz?');
   if (r) {
-    const tk = r.sonuc && r.sonuc.tutanak;
-    toast('İade kaydedildi.');
-    if (tk) await zmmYenile(z.id, 'tutanak', 'İade kaydedildi. ' + durum + ' iade için ' + tk.tutanak_kodu + ' numaralı Hasar/Kayıp Tespit Tutanağı otomatik oluşturuldu; alanları kontrol edip onaya gönderebilirsiniz.');
+    const so = r.sonuc || {}, tk = so.tutanak;
+    toast(kismi ? fmt(adet) + ' adet iade alındı; ' + fmt(toplam - adet) + ' adet zimmette.' : 'İade kaydedildi.');
+    if (so.kismi) {
+      await zmmYenile(z.id, 'gecmis', fmt(so.iadeEdilen) + ' adet iade alındı; ' + fmt(so.kalan) + ' adet hâlâ zimmette (aktif). İade edilen kısım #' + so.yeni_zimmet_no + ' numaralı ayrı kayıtta tutulur.' + (tk ? ' ' + durum + ' iade için ' + tk.tutanak_kodu + ' numaralı Hasar/Kayıp Tespit Tutanağı bu kayıt (#' + so.yeni_zimmet_no + ') üzerinde otomatik oluşturuldu.' : ''));
+    } else if (tk) await zmmYenile(z.id, 'tutanak', 'İade kaydedildi. ' + durum + ' iade için ' + tk.tutanak_kodu + ' numaralı Hasar/Kayıp Tespit Tutanağı otomatik oluşturuldu; alanları kontrol edip onaya gönderebilirsiniz.');
     else await zmmYenile(z.id, 'gecmis', 'İade kaydedildi; zimmet “İade Edildi” durumuna geçti.');
     tkOzetYukle();
   }
