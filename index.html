@@ -1520,6 +1520,7 @@ body.sz-acik .sz-backdrop{display:block}
             Zimmet Kayıtları
             <select id="zmFiltre" style="width:auto;font-size:13.5px">
               <option value="">Tümü</option><option value="Aktif">Aktif</option><option value="İade Edildi">İade Edildi</option><option value="Devredildi">Devredildi</option>
+              <option value="tk">📄 Tutanak yazılanlar (tümü)</option><option value="tk:Taslak">📄 Tutanak: Taslak</option><option value="tk:Onay Bekliyor">📄 Tutanak: Onay Bekliyor</option><option value="tk:Onaylandı">📄 Tutanak: Onaylandı</option><option value="tk:Reddedildi">📄 Tutanak: Reddedildi</option>
             </select>
           </h3>
           <div class="zm-arac"><input id="zmAra" type="search" placeholder="Ara: personel, sicil, form no, ekipman, seri no…" autocomplete="off"><label><input type="checkbox" id="zmKontrol"> Yalnızca kontrol gerekenler</label><button class="btn btn-ghost btn-sm" id="zmFormTopluBtn" type="button">📄 Formları PDF indir</button><button class="btn btn-ghost btn-sm" id="zmYenileBtn" type="button">↻ Yenile</button><button class="btn btn-ghost btn-sm" id="zmExcelBtn" type="button">📊 Excel'e aktar</button></div>
@@ -8073,9 +8074,13 @@ function zimmetVeriGetir(zorla) {
 function zimmetGecikmeli(fn, ms) { let t = null; return function () { const a = arguments, o = this; clearTimeout(t); t = setTimeout(function () { fn.apply(o, a); }, ms); }; }
 
 // ── Zimmet Kayıtları ekranı ──
+function zmTkFiltre() { const v = ($('zmFiltre') || {}).value || ''; return v.indexOf('tk') === 0 ? v : ''; }
 function zmFiltrele() {
-  const q = zimmetFold(($('zmAra') || {}).value || ''), kontrol = !!($('zmKontrol') && $('zmKontrol').checked);
-  return (window._zmTum || []).filter(function (z) { return (!kontrol || z.aktarimNotu) && (!q || zimmetAramaMetni(z).indexOf(q) >= 0); });
+  const q = zimmetFold(($('zmAra') || {}).value || ''), kontrol = !!($('zmKontrol') && $('zmKontrol').checked), tkf = zmTkFiltre(), tkDurum = tkf.indexOf(':') > 0 ? tkf.slice(3) : '';
+  return (window._zmTum || []).filter(function (z) {
+    if (tkf) { const t = (window._tkHarita || {})[z.id]; if (!t || (tkDurum && t.durum !== tkDurum)) return false; }
+    return (!kontrol || z.aktarimNotu) && (!q || zimmetAramaMetni(z).indexOf(q) >= 0);
+  });
 }
 function zmOzetYaz(liste) {
   const formlar = {}, kisiler = {}; let aktif = 0, iade = 0, devir = 0, kontrol = 0, ayrilanAktif = 0;
@@ -8135,7 +8140,7 @@ function zmFormaMalzemeEkle(z) {
 function zmCiz() {
   const box = $('zmListe'), esle = zmFiltrele(), tum = window._zmTum || [];
   const anahtar = {}; esle.forEach(function (z) { anahtar[zmGrupAnahtar(z)] = 1; });
-  const liste = esle.length === tum.length ? tum : tum.filter(function (z) { return anahtar[zmGrupAnahtar(z)]; });
+  const liste = (zmTkFiltre() || esle.length === tum.length) ? esle : tum.filter(function (z) { return anahtar[zmGrupAnahtar(z)]; });
   const gruplar = zmGrupSayfala(zmGrupla(liste), zmGosterilen); let toplam = 0;
   window._zmItems = []; zmOzetYaz(liste);
   const html = gruplar.map(function (g) {
@@ -8178,7 +8183,7 @@ async function zmYukle(zorla) {
   const box = $('zmListe'); if (!window._zmTum) box.innerHTML = '<div class="spin"></div>';
   try {
     const tum = await zimmetVeriGetir(zorla === true), durum = $('zmFiltre').value;
-    window._zmTum = durum ? tum.filter(function (z) { return z.durum === durum; }) : tum; zmGosterilen = ZM_SAYFA; zmCiz(); tkOzetYukle();
+    window._zmTum = (durum && durum.indexOf('tk') !== 0) ? tum.filter(function (z) { return z.durum === durum; }) : tum; zmGosterilen = ZM_SAYFA; zmCiz(); tkOzetYukle();
   } catch (e) { box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }
 }
 $('zmAra').addEventListener('input', zimmetGecikmeli(function () { zmGosterilen = ZM_SAYFA; zmCiz(); }, 150));
@@ -8662,7 +8667,7 @@ function zmExcelIndir() {
     if (z.formNo) { formlar[z.formNo] = 1; const b = formBilgi[z.formNo] = formBilgi[z.formNo] || { kisi: {}, tarih: {}, satir: 0 }; b.kisi[z.personelNo || z.personel || '?'] = z.personel; b.tarih[zimmetTarih(z.teslimTarihi)] = 1; b.satir++; }
     const k = z.personelNo || z.personel; if (k) kisiler[k] = 1; if (z.durum === 'Aktif') aktif++; else if (z.durum === 'Devredildi') devir++; else iade++; if (z.aktarimNotu) kontrol++;
   });
-  const filtre = [($('zmAra') || {}).value || '', ($('zmKontrol') && $('zmKontrol').checked) ? 'Yalnızca kontrol gerekenler' : '', ($('zmFiltre') || {}).value || ''].filter(Boolean).join(' · ') || 'Yok (tüm kayıtlar)';
+  const filtre = [($('zmAra') || {}).value || '', ($('zmKontrol') && $('zmKontrol').checked) ? 'Yalnızca kontrol gerekenler' : '', (($('zmFiltre') || {}).value ? $('zmFiltre').selectedOptions[0].textContent : '')].filter(Boolean).join(' · ') || 'Yok (tüm kayıtlar)';
   const wb = XLSX.utils.book_new();
   const ozet = XLSX.utils.aoa_to_sheet([['IRIS WMS - Zimmet Kayıtları Raporu'], [], ['Rapor tarihi', new Date().toLocaleString('tr-TR')], ['Uygulanan filtre', filtre], [],
     ['Kayıt sayısı', liste.length], ['Aktif zimmet', aktif], ['İade edilmiş', iade], ['Form sayısı', Object.keys(formlar).length], ['Personel sayısı', Object.keys(kisiler).length], ['Kontrol gerekli kayıt', kontrol], [],
