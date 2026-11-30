@@ -769,6 +769,10 @@ table.hgTablo td:empty{display:none}
 .pill.ayrildi{background:rgba(142,68,173,.16);color:#7b3fa8;font-weight:700}
 .zm-ayrildi{border-left:4px solid #8e44ad !important;background:rgba(142,68,173,.08)}
 .zm-ayrildi:hover{background:rgba(142,68,173,.14)}
+.zm-tutanakli{border-left:4px solid #c0392b !important;background:rgba(192,57,43,.08)}
+.zm-tutanakli:hover{background:rgba(192,57,43,.15)}
+.zm-tk-ozet{color:#a5281b;font-weight:600}
+.zm-form-bas .pill.tk{background:rgba(192,57,43,.14);color:#a5281b;font-weight:700}
 .zm-form{border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:12px;margin:10px 0;background:var(--surface);overflow:hidden}
 .zm-form.zm-form-ayrildi{border-left-color:#8e44ad;background:rgba(142,68,173,.05)}
 .zm-form-bas{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--surface-3)}
@@ -8082,14 +8086,20 @@ function zimmetKalemMeta(z) {
   if (z.tip !== 'serbest') return zimmetMeta(z);
   return [zimmetTarih(z.teslimTarihi), z.seriNo ? 'S/N ' + z.seriNo : null, z.ekipmanDurumu ? zimmetDurumTr(z.ekipmanDurumu) : null].filter(Boolean).join(' · ');
 }
+function zmTk(z) { return (window._tkHarita || {})[z.id] || null; }
+function zmTkMetin(t) {
+  const parca = [t.kodu, t.tip === 'kayip' || t.tip === 'Kayıp' ? 'Kayıp' : (t.tip || 'Hasar/Kayıp'), t.etkilenen_miktar != null ? fmt(t.etkilenen_miktar) + ' adet' : null, t.hasar_bedeli ? 'bedel: ' + fmt(t.hasar_bedeli) + ' ' + (t.para_birimi || '') : null, t.onay_tarihi && t.durum === 'Onaylandı' ? 'onay: ' + zimmetTarih(t.onay_tarihi) : null].filter(Boolean);
+  return '📄 Hasar/Kayıp Tespit Tutanağı · ' + parca.join(' · ') + ' · ' + String(t.durum || '').toLocaleUpperCase('tr');
+}
 function zmSatirHtml(z, i, kisa) {
   const renk = z.durum === 'Aktif' ? 'ok' : (z.durum === 'Devredildi' ? 'info' : 'muted');
   const formBtn = (z.formNo || z.tip === 'serbest') ? '<button class="btn btn-ghost btn-sm" data-zmform="' + i + '">📄 Form</button>' : '';
-  return '<div class="itemrow zm-tikla' + (z.personelAyrildi && !kisa ? ' zm-ayrildi' : '') + '" tabindex="0" role="button" data-zmac="' + i + '" title="Ayrıntı, düzenleme, iade ve devir için tıklayın" style="flex-direction:column;align-items:stretch">' +
+  return '<div class="itemrow zm-tikla' + (z.personelAyrildi && !kisa ? ' zm-ayrildi' : '') + (zmTk(z) ? ' zm-tutanakli' : '') + '" tabindex="0" role="button" data-zmac="' + i + '" title="Ayrıntı, düzenleme, iade ve devir için tıklayın" style="flex-direction:column;align-items:stretch">' +
     '<div class="zm-ust" style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px"><div class="nm">#' + esc(z.zimmetNo) + ' · ' + esc(zimmetBaslik(z)) + '</div><div class="zm-btnler" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">' +
-      (z.personelAyrildi && !kisa ? '<span class="pill ayrildi" title="Personel işten ayrıldı' + (z.personelIstenCikis ? ' (' + zimmetTarih(z.personelIstenCikis) + ')' : '') + '; adına işlem yapılamaz">🚪 İşten ayrıldı</span>' : '') + (z.aktarimNotu ? '<span class="pill warn" title="' + esc(z.aktarimNotu) + '">⚠ Kontrol</span>' : '') + (((window._tkHarita || {})[z.id]) ? '<span class="pill ' + (TK_DURUM_RENK[window._tkHarita[z.id].durum] || 'muted') + '" title="Hasar/Kayıp Tespit Tutanağı ' + esc(window._tkHarita[z.id].kodu) + '">📄 ' + esc(window._tkHarita[z.id].durum) + '</span>' : '') + '<span class="pill ' + renk + '">' + esc(z.durum) + '</span>' + (kisa ? '' : formBtn) +
+      (z.personelAyrildi && !kisa ? '<span class="pill ayrildi" title="Personel işten ayrıldı' + (z.personelIstenCikis ? ' (' + zimmetTarih(z.personelIstenCikis) + ')' : '') + '; adına işlem yapılamaz">🚪 İşten ayrıldı</span>' : '') + (z.aktarimNotu ? '<span class="pill warn" title="' + esc(z.aktarimNotu) + '">⚠ Kontrol</span>' : '') + (((window._tkHarita || {})[z.id]) ? '<span class="pill ' + (TK_DURUM_RENK[window._tkHarita[z.id].durum] || 'muted') + '" title="Hasar/Kayıp Tespit Tutanağı ' + esc(window._tkHarita[z.id].kodu) + '">📄 TUTANAK ' + esc(String(window._tkHarita[z.id].durum || '').toLocaleUpperCase('tr')) + '</span>' : '') + '<span class="pill ' + renk + '">' + esc(z.durum) + '</span>' + (kisa ? '' : formBtn) +
       '<button class="btn btn-danger btn-sm adminOnly" data-zmsil="' + i + '">Sil</button></div></div>' +
     '<div class="meta">' + esc(kisa ? zimmetKalemMeta(z) : zimmetMeta(z)) + (z.iadeTarihi ? ' → iade: ' + zimmetTarih(z.iadeTarihi) + (z.iadeDurumu ? ' (' + esc(z.iadeDurumu) + ')' : '') : '') + (z.devirTarihi ? ' → devir: ' + zimmetTarih(z.devirTarihi) : '') + '</div>' +
+    (zmTk(z) ? '<div class="meta zm-tk-ozet">' + esc(zmTkMetin(zmTk(z))) + '</div>' : '') +
     (z.aciklama ? '<div class="meta">📝 ' + esc(z.aciklama) + '</div>' : '') +
     (z.aktarimNotu ? '<div class="meta" style="color:var(--s-az-fg,#8a6100)">⚠ ' + esc(z.aktarimNotu) + '</div>' : '') +
     (z.fotoUrl ? '<a href="' + esc(z.fotoUrl) + '" target="_blank"><img src="' + esc(z.fotoUrl) + '" style="max-width:110px;max-height:80px;border-radius:8px;margin-top:6px;border:1px solid var(--line)"></a>' : '') +
@@ -8107,13 +8117,14 @@ const ZM_ACIK = {};
 function zmGrupBaslikHtml(g, ilkIdx, ekleBtn) {
   const z = g.items[0], ay = !!z.personelAyrildi;
   const akt = g.items.filter(function (x) { return x.durum === 'Aktif'; }).length, dv = g.items.filter(function (x) { return x.durum === 'Devredildi'; }).length, ia = g.items.length - akt - dv;
+  const tkn = g.items.filter(function (x) { return zmTk(x); }).length;
   const tar = g.items.map(function (x) { return x.teslimTarihi ? new Date(x.teslimTarihi).getTime() : null; }).filter(Boolean).sort(function (a, b) { return a - b; });
   const meta = [(z.personel || '—') + (z.personelNo ? ' (' + z.personelNo + ')' : ''), z.departman || null, z.gorev || null, tar.length ? zimmetTarih(tar[0]) : null].filter(Boolean).join(' · ');
   const adlar = g.items.map(function (x) { return x.ekipmanAdi || x.malzeme || x.demirbasAdi || ''; }).filter(Boolean);
   const adOzet = adlar.slice(0, 3).join(', ') + (adlar.length > 3 ? ' +' + (adlar.length - 3) : '');
   return '<div class="zm-form-bas" role="button" tabindex="0" aria-expanded="' + (ZM_ACIK[g.key] ? 'true' : 'false') + '" data-gk="' + esc(g.key) + '" title="Malzemeleri göstermek / gizlemek için tıklayın"><div style="min-width:0;flex:1"><div class="fb"><span class="zm-chev">▶</span>📋 Form ' + esc(g.formNo) + ' <span class="pill info">' + g.items.length + ' malzeme</span></div><div class="fm">' + esc(meta) + '</div><div class="zm-form-ad">' + esc(adOzet) + '</div></div>' +
     '<div class="zm-form-btn">' + (ay ? '<span class="pill ayrildi" title="Personel işten ayrıldı' + (z.personelIstenCikis ? ' (' + zimmetTarih(z.personelIstenCikis) + ')' : '') + '; adına yeni zimmet verilemez">🚪 İşten ayrıldı</span>' : '') +
-      (akt ? '<span class="pill ok">' + akt + ' aktif</span>' : '') + (ia ? '<span class="pill muted">' + ia + ' iade</span>' : '') + (dv ? '<span class="pill info">' + dv + ' devir</span>' : '') +
+      (tkn ? '<span class="pill tk" title="Bu formda hasar/kayıp tutanağı tutulan malzeme var">📄 ' + tkn + ' tutanak</span>' : '') + (akt ? '<span class="pill ok">' + akt + ' aktif</span>' : '') + (ia ? '<span class="pill muted">' + ia + ' iade</span>' : '') + (dv ? '<span class="pill info">' + dv + ' devir</span>' : '') +
       '<button class="btn btn-ghost btn-sm" data-zmform="' + ilkIdx + '">📄 Form</button>' +
       (ekleBtn && !ay && eylemIzniVarMi('stokzimmet', 'create') ? '<button class="btn btn-navy btn-sm" data-zmekle="' + ilkIdx + '">➕ Malzeme ekle</button>' : '') + '</div></div>';
 }
