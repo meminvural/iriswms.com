@@ -909,6 +909,7 @@ body.sz-acik .sz-backdrop{display:block}
           <a data-view="sayim" class="depoOnly"><svg class="ic"><use href="#i-count"/></svg><span class="lbl">Sayım</span></a>
           <a data-view="hizli" class="depoOnly"><svg class="ic"><use href="#i-bolt"/></svg><span class="lbl">Hızlı Çıkış</span></a>
           <a data-view="karekod"><svg class="ic"><use href="#i-scan"/></svg><span class="lbl">Karekod / Raf</span></a>
+          <a data-view="etiket"><svg class="ic"><use href="#i-tag"/></svg><span class="lbl">Stok Etiketi</span></a>
           <a data-view="kritik"><svg class="ic"><use href="#i-alert"/></svg><span class="lbl">Kritik Stok</span></a>
           <a data-view="satinalma" class="depoOnly"><svg class="ic"><use href="#i-cart"/></svg><span class="lbl">Satın Alma Talepleri</span></a>
         </div>
@@ -1137,6 +1138,29 @@ body.sz-acik .sz-backdrop{display:block}
           <div class="field" style="margin-bottom:0;display:flex;gap:8px"><input id="krfQ" placeholder="Raf QR / barkod, ürün barkodu veya raf kodu…" style="flex:1"><button class="btn btn-ghost" data-scan-target="krfQ">📷</button></div>
         </div>
         <div class="card" id="krfSonuc"><div class="empty">Aramaya başlamak için yukarı yazın.</div></div>
+      </section>
+
+      <section class="view" id="view-etiket">
+        <div class="card">
+          <h3>🏷️ Stok Etiketi Yazdırma <span class="meta" style="font-weight:400">· 60 × 40 mm termal etiket</span></h3>
+          <p style="font-size:13.5px;color:var(--muted);margin-top:-8px">Etikete stok kartındaki ürün kodu, ürün adı, ambar, birim, raf ve kartın barkodu otomatik yazılır. Kartları arayıp işaretleyin, adedi belirleyin, önizlemeyi kontrol edip yazdırın.</p>
+          <div class="field" style="display:flex;gap:8px;margin-bottom:8px"><input id="seAra" placeholder="Stok kodu, malzeme adı veya ürün barkodu ile ara…" style="flex:1"><button class="btn btn-ghost" data-scan-target="seAra" type="button">📷</button></div>
+          <div id="seAramaSonuc"></div>
+          <details style="margin-top:10px"><summary style="cursor:pointer;font-size:13.5px;font-weight:600">📋 Stok kodlarını toplu ekle (her satıra / boşlukla bir kod)</summary>
+            <textarea id="seKodlar" rows="4" placeholder="20000123&#10;20000456" style="width:100%;margin-top:8px;font-family:var(--mono);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical"></textarea>
+            <button class="btn btn-ghost btn-sm" id="seKodlarEkleBtn" type="button" style="margin-top:6px">➕ Koddan Listeye Ekle</button>
+          </details>
+        </div>
+        <div class="card">
+          <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">Yazdırılacak Etiketler <span style="display:flex;gap:10px;align-items:center"><span id="seSayi" class="meta"></span><button class="btn btn-ghost btn-sm" id="seTemizleBtn" type="button">Listeyi temizle</button></span></h3>
+          <div id="seListe"><div class="empty">Henüz kart eklenmedi. Yukarıdan arayıp ekleyin.</div></div>
+          <div id="seIslemler" style="display:none;flex-direction:column;gap:10px;margin-top:12px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="seOtoBarkod" checked style="width:17px;height:17px"> Barkodu olmayan kartlara yazdırırken otomatik sistem barkodu (EAN-13) üretip karta bağla</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="seYazdirBtn" type="button">🖨️ Yazdır</button><button class="btn btn-navy" id="sePdfBtn" type="button">📄 PDF indir (60×40 mm)</button></div>
+            <div style="font-size:12px;color:var(--muted)">PDF'in her sayfası tam 60 × 40 mm'dir. Yazıcı ayarında kağıt boyutunu 60×40 mm, ölçeği %100 (Gerçek boyut / Sığdır kapalı) seçin; yazıcı sürücüsünde etiket boyutu da 60×40 olmalıdır.</div>
+          </div>
+        </div>
+        <div class="card"><h3>👁️ Etiket Önizleme <span class="meta" style="font-weight:400">· gerçek oran 60:40</span></h3><div id="seOnizleme"><div class="empty">Önizleme için listeye kart ekleyin.</div></div></div>
       </section>
 
       <section class="view" id="view-kritik">
@@ -3003,6 +3027,7 @@ const I18N_NAV = {
   pano: { tr:'📊 KPI & Pano', en:'📊 KPI & Dashboard' },
   ara: { tr:'📦 Stok Kartları', en:'📦 Stock Cards' },
   karekod: { tr:'🔎 Karekod / Raf', en:'🔎 Barcode / Shelf' },
+  etiket: { tr:'🏷️ Stok Etiketi', en:'🏷️ Stock Label' },
   kritik: { tr:'⚠️ Kritik Stok', en:'⚠️ Critical Stock' },
   raf: { tr:'🏷️ Raf Yönetimi', en:'🏷️ Shelf Management' },
   hareket: { tr:'↔️ Giriş / Çıkış', en:'↔️ Stock In / Out' },
@@ -3065,7 +3090,7 @@ if ($('langEnLogin')) $('langEnLogin').addEventListener('click', function(){ app
 applyLang(appLang); // kayitli dil tercihini giris ekranina da hemen uygula
 
 const TITLES = {
-  pano:'KPI & Pano', ara:'Stok Kartları', karekod:'Karekod / Raf', kritik:'Kritik Stok', raf:'Raf Yönetimi',
+  pano:'KPI & Pano', ara:'Stok Kartları', karekod:'Karekod / Raf', etiket:'Stok Etiketi', kritik:'Kritik Stok', raf:'Raf Yönetimi',
   hareket:'Giriş / Çıkış', formlar:'Formlar', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye',
   talep:'Depo Malzeme Talebi', sayim:'Sayım', hizli:'Hızlı Çıkış', raporlar:'Raporlar', yenikart:'Yeni Stok Kartı',
   demirbas:'Demirbaşlar', zimmetler:'Zimmet Kayıtları', zimmetraporlar:'Zimmet Raporları', zimmetkontrol:'Zimmet Kontrol', hasarkesinti:'Hasar & Kesinti',
@@ -5729,6 +5754,259 @@ $('ncBarkodListe').addEventListener('click', async function(e) {
   } catch (x) { toast(x.message, true); }
 });
 
+// ══════════════════════════════════════════════════════════════════════════
+// ── STOK ETİKETİ YAZDIRMA (60 × 40 mm termal etiket) ──────────────────────
+// ══════════════════════════════════════════════════════════════════════════
+// Etiket: üstte logo + barkod (sayısal karşılığıyla), altında Ürün Kodu / Ürün Adı / Ambar / Birim / Raf.
+// Tek bir yerleşim fonksiyonu hem PDF'i (gerçek mm ölçüsü, ölçeklemesiz) hem ekran önizlemesini çizer.
+const SE_W = 60, SE_H = 40; // mm (genişlik × yükseklik)
+const SE = { items: [], bulunan: [], olcuDoc: null };
+function seOlcuDoc() {
+  if (!SE.olcuDoc) { SE.olcuDoc = new jspdf.jsPDF({ unit: 'mm', format: [SE_W, SE_H], orientation: 'landscape' }); pdfFontHazirla(SE.olcuDoc); }
+  return SE.olcuDoc;
+}
+function seSigdir(metin, pt, kalin, genislik, maxSatir) {
+  const d = seOlcuDoc(); d.setFont('Poppins', kalin ? 'bold' : 'normal'); d.setFontSize(pt);
+  let s = d.splitTextToSize(String(metin == null ? '' : metin), genislik);
+  if (s.length > maxSatir) { s = s.slice(0, maxSatir); let son = s[maxSatir - 1]; while (son.length > 1 && d.getTextWidth(son + '…') > genislik) son = son.slice(0, -1); s[maxSatir - 1] = son.replace(/\s+$/, '') + '…'; }
+  return s;
+}
+function seTekSatir(metin, pt, kalin, genislik) { // tek satıra sığana kadar punto küçültür (en az minPt)
+  let p = pt; const d = seOlcuDoc();
+  while (p > 5) { d.setFont('Poppins', kalin ? 'bold' : 'normal'); d.setFontSize(p); if (d.getTextWidth(String(metin)) <= genislik) break; p -= 0.5; }
+  return p;
+}
+// Etiket bilgisi → çizim ilkelleri (mm). lbl: { kod, ad, depo, birim, raf, barkod }
+function seYerlesim(lbl) {
+  const P = [], M = 2, IC = SE_W - 2 * M; // 2 mm kenar boşluğu
+  const mod = lbl.barkod ? bkModuller(lbl.barkod).mod.length : 0;
+  const MOD_MIN = 0.19; // mm: 203 dpi termal yazıcıda güvenle basılan en dar modül
+  const sagGen = 31;    // logonun sağındaki barkod alanı
+  const genisMi = mod * MOD_MIN > sagGen; // uzun Code 128 barkodlar tam genişlik satıra alınır
+  P.push({ t: 'img', x: M, y: M, w: 22, h: 22 * 150 / 456 });
+  let y;
+  if (lbl.barkod && !genisMi) {
+    P.push({ t: 'bars', x: SE_W - M - sagGen, y: M, w: sagGen, h: 8.2, deger: lbl.barkod });
+    P.push({ t: 'text', x: SE_W - M - sagGen / 2, y: M + 8.2 + 2.6, pt: seTekSatir(lbl.barkod, 6.5, false, sagGen), b: false, txt: lbl.barkod, al: 'center' });
+    y = 17.6;
+  } else if (lbl.barkod) {
+    P.push({ t: 'bars', x: M, y: 10.4, w: IC, h: 7.2, deger: lbl.barkod });
+    P.push({ t: 'text', x: SE_W / 2, y: 10.4 + 7.2 + 2.4, pt: seTekSatir(lbl.barkod, 6, false, IC), b: false, txt: lbl.barkod, al: 'center' });
+    y = 24.4;
+  } else {
+    P.push({ t: 'text', x: SE_W - M, y: M + 4, pt: 6.5, b: false, txt: 'BARKOD YOK', al: 'right' });
+    y = 13;
+  }
+  const kompakt = genisMi && lbl.barkod;
+  const LBL_X = M, VAL_X = 17.5, VAL_W = SE_W - M - VAL_X;
+  const satir = function(etiket, deger, pt, kalin) {
+    const p2 = seTekSatir(deger, pt, kalin, VAL_W);
+    P.push({ t: 'text', x: LBL_X, y: y, pt: 6.3, b: false, txt: etiket, al: 'left', gri: true });
+    P.push({ t: 'text', x: VAL_X, y: y, pt: p2, b: kalin, txt: deger, al: 'left' });
+  };
+  satir('Ürün Kodu :', lbl.kod, kompakt ? 7.8 : 9, true); y += kompakt ? 3.4 : 4.4;
+  // Ürün adı: etiket + en fazla 2 satır
+  const adSatir = seSigdir(lbl.ad, kompakt ? 6.4 : 7.6, false, VAL_W, 2);
+  P.push({ t: 'text', x: LBL_X, y: y, pt: 6.3, b: false, txt: 'Ürün Adı :', al: 'left', gri: true });
+  adSatir.forEach(function(s, i){ P.push({ t: 'text', x: VAL_X, y: y + i * (kompakt ? 2.6 : 3.3), pt: kompakt ? 6.4 : 7.6, b: false, txt: s, al: 'left' }); });
+  y += (adSatir.length - 1) * (kompakt ? 2.6 : 3.3) + (kompakt ? 3.2 : 4.6);
+  // Alt bölüm: Ambar / Brm / Raf
+  const altY = SE_H - M - 0.4;
+  if (kompakt) {
+    const yy = Math.max(y, 33.2);
+    P.push({ t: 'text', x: LBL_X, y: yy, pt: 6.3, b: false, txt: 'Ambar :', al: 'left', gri: true });
+    P.push({ t: 'text', x: VAL_X, y: yy, pt: seTekSatir(lbl.depo || '—', 7.2, true, 17), b: true, txt: lbl.depo || '—', al: 'left' });
+    P.push({ t: 'text', x: 36, y: yy, pt: 6.3, b: false, txt: 'Brm :', al: 'left', gri: true });
+    P.push({ t: 'text', x: 43, y: yy, pt: 7.2, b: true, txt: lbl.birim || '—', al: 'left' });
+    P.push({ t: 'text', x: LBL_X, y: altY, pt: 6.3, b: false, txt: 'Raf :', al: 'left', gri: true });
+    P.push({ t: 'text', x: VAL_X, y: altY, pt: seTekSatir(lbl.raf || '—', 8.5, true, VAL_W), b: true, txt: lbl.raf || '—', al: 'left' });
+  } else {
+    const yy = Math.max(y, 29.2);
+    P.push({ t: 'text', x: LBL_X, y: yy, pt: 6.3, b: false, txt: 'Ambar :', al: 'left', gri: true });
+    P.push({ t: 'text', x: VAL_X, y: yy, pt: seTekSatir(lbl.depo || '—', 8, true, 17), b: true, txt: lbl.depo || '—', al: 'left' });
+    P.push({ t: 'text', x: 36, y: yy, pt: 6.3, b: false, txt: 'Brm :', al: 'left', gri: true });
+    P.push({ t: 'text', x: 43, y: yy, pt: 8, b: true, txt: lbl.birim || '—', al: 'left' });
+    P.push({ t: 'text', x: LBL_X, y: altY - 0.6, pt: 6.3, b: false, txt: 'Raf :', al: 'left', gri: true });
+    P.push({ t: 'text', x: VAL_X, y: altY - 0.6, pt: seTekSatir(lbl.raf || '—', 11, true, VAL_W), b: true, txt: lbl.raf || '—', al: 'left' });
+  }
+  return P;
+}
+function seCizPdf(doc, lbl) {
+  seYerlesim(lbl).forEach(function(o) {
+    if (o.t === 'img') { try { doc.addImage(LOGO_B64, 'PNG', o.x, o.y, o.w, o.h); } catch (e) {} }
+    else if (o.t === 'bars') bkPdfCiz(doc, o.x, o.y, o.w, o.h, o.deger);
+    else if (o.t === 'text') {
+      doc.setFont('Poppins', o.b ? 'bold' : 'normal'); doc.setFontSize(o.pt);
+      if (o.gri) doc.setTextColor(60, 60, 60); else doc.setTextColor(0, 0, 0);
+      doc.text(String(o.txt), o.x, o.y, { align: o.al });
+    }
+  });
+}
+// Ekran önizlemesi: 1 mm = 6 px (360 × 240 px)
+function seOnizlemeSvg(lbl) {
+  const esc2 = function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  let g = '';
+  seYerlesim(lbl).forEach(function(o) {
+    if (o.t === 'img') g += '<image href="' + LOGO_B64 + '" x="' + o.x + '" y="' + o.y + '" width="' + o.w + '" height="' + o.h + '"/>';
+    else if (o.t === 'bars') {
+      const b = bkModuller(o.deger), mw = o.w / b.mod.length;
+      bkCubuklar(b.mod).forEach(function(c){ g += '<rect x="' + (o.x + c[0] * mw).toFixed(3) + '" y="' + o.y + '" width="' + (c[1] * mw).toFixed(3) + '" height="' + o.h + '" fill="#000"/>'; });
+    } else if (o.t === 'text') {
+      g += '<text x="' + o.x + '" y="' + o.y + '" font-size="' + (o.pt * 0.3528).toFixed(3) + '" font-weight="' + (o.b ? 700 : 400) + '" font-family="Poppins,Arial,sans-serif" fill="' + (o.gri ? '#3c3c3c' : '#000') + '" text-anchor="' + (o.al === 'center' ? 'middle' : o.al === 'right' ? 'end' : 'start') + '">' + esc2(o.txt) + '</text>';
+    }
+  });
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + SE_W + ' ' + SE_H + '" width="' + (SE_W * 6) + '" height="' + (SE_H * 6) + '" style="background:#fff;border:1px solid #cbd2e1;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:100%;height:auto"><rect width="' + SE_W + '" height="' + SE_H + '" fill="#fff"/>' + g + '</svg>';
+}
+
+// ── Veri: kart → etiket bilgisi ────────────────────────────────────────────
+function seDepoSecenekleri(kart) {
+  const ad = Object.keys(kart.depolar || {});
+  ad.sort(function(a, b){ return Number((kart.depolar[b] || {}).miktar || 0) - Number((kart.depolar[a] || {}).miktar || 0); });
+  return ad;
+}
+function seRafMetni(kart, depoAd) {
+  const d = (kart.depolar || {})[depoAd]; if (!d) return '';
+  return [d.raf, d.raf2, d.raf3].filter(Boolean).join(' / ');
+}
+function seLbl(it) {
+  return { kod: it.kart.stokKodu, ad: it.kart.malzeme, depo: it.depoAd || '', birim: it.kart.birim || '', raf: seRafMetni(it.kart, it.depoAd), barkod: it.barkod || '' };
+}
+async function seEkle(kart) {
+  if (SE.items.some(function(i){ return i.kart.id === kart.id; })) { toast(i18nT('Bu kart listede zaten var.'), true); return; }
+  let barkod = '';
+  try { const o = await bkApi({ action: 'kart_ozet', kart_id: kart.id }); const b = (o.barkodlar || []); barkod = (b.find(function(x){ return x.ana; }) || b[0] || {}).barkod || ''; } catch (e) {}
+  const depolar = seDepoSecenekleri(kart);
+  SE.items.push({ kart: kart, depoAd: depolar[0] || '', adet: 1, barkod: barkod });
+  seListeCiz();
+}
+function seListeCiz() {
+  const kutu = $('seListe');
+  const toplam = SE.items.reduce(function(t, i){ return t + (Number(i.adet) || 0); }, 0);
+  $('seSayi').textContent = SE.items.length ? SE.items.length + ' kart · ' + toplam + ' etiket' : '';
+  $('seIslemler').style.display = SE.items.length ? 'flex' : 'none';
+  if (!SE.items.length) { kutu.innerHTML = '<div class="empty">Henüz kart eklenmedi. Yukarıdan arayıp ekleyin.</div>'; $('seOnizleme').innerHTML = ''; return; }
+  kutu.innerHTML = SE.items.map(function(it, i) {
+    const depolar = seDepoSecenekleri(it.kart);
+    return '<div class="itemrow" style="flex-direction:column;align-items:stretch;gap:8px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><div class="nm">' + esc(it.kart.malzeme) + '</div><div class="meta">' + esc(it.kart.stokKodu) + ' · ' + (it.barkod ? 'barkod: <b class="mono">' + esc(it.barkod) + '</b>' : '<span style="color:var(--warn)">barkod tanımlı değil — yazdırırken sistem barkodu üretilir</span>') + '</div></div>' +
+      '<button class="btn btn-ghost btn-sm" data-se="sil" data-i="' + i + '" style="color:var(--danger)">✕</button></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">' +
+      '<div class="field" style="margin:0;min-width:160px;flex:1"><label style="font-size:12px">Ambar / Raf</label><select data-se="depo" data-i="' + i + '">' + (depolar.length ? depolar.map(function(d){ return '<option value="' + esc(d) + '"' + (d === it.depoAd ? ' selected' : '') + '>' + esc(d) + (seRafMetni(it.kart, d) ? ' — ' + esc(seRafMetni(it.kart, d)) : ' — raf yok') + '</option>'; }).join('') : '<option value="">(depo kaydı yok)</option>') + '</select></div>' +
+      '<div class="field" style="margin:0;width:100px"><label style="font-size:12px">Etiket adedi</label><input type="number" min="1" max="500" value="' + it.adet + '" data-se="adet" data-i="' + i + '"></div></div></div>';
+  }).join('');
+  seOnizlemeCiz();
+}
+function seOnizlemeCiz() {
+  if (typeof jspdf === 'undefined') { $('seOnizleme').innerHTML = '<div class="empty">PDF bileşeni (jsPDF) yüklenemedi; önizleme için internet bağlantısı gerekir.</div>'; return; }
+  $('seOnizleme').innerHTML = SE.items.map(function(it) {
+    return '<div style="display:inline-block;margin:0 14px 14px 0;vertical-align:top"><div style="font-size:12px;color:var(--muted);margin-bottom:4px">' + esc(it.kart.stokKodu) + ' · ×' + (Number(it.adet) || 1) + '</div>' + seOnizlemeSvg(seLbl(it)) + '</div>';
+  }).join('');
+}
+$('seListe').addEventListener('click', function(e) {
+  const b = e.target.closest('[data-se="sil"]'); if (!b) return;
+  SE.items.splice(Number(b.dataset.i), 1); seListeCiz();
+});
+$('seListe').addEventListener('change', function(e) {
+  const el = e.target.closest('[data-se]'); if (!el) return;
+  const it = SE.items[Number(el.dataset.i)]; if (!it) return;
+  if (el.dataset.se === 'depo') it.depoAd = el.value;
+  else if (el.dataset.se === 'adet') { it.adet = Math.max(1, Math.min(500, Math.floor(Number(el.value)) || 1)); el.value = it.adet; }
+  seListeCiz();
+});
+
+// ── Arama ve ekleme ────────────────────────────────────────────────────────
+let seTimer = null;
+$('seAra').addEventListener('input', function() {
+  clearTimeout(seTimer);
+  const q = $('seAra').value.trim();
+  if (!q) { $('seAramaSonuc').innerHTML = ''; SE.bulunan = []; return; }
+  seTimer = setTimeout(async function() {
+    $('seAramaSonuc').innerHTML = '<div class="spin"></div>';
+    try {
+      const q2 = await bkAramaDonustur(q);
+      const r = await api('get-cards?q=' + encodeURIComponent(q2) + '&pageSize=30');
+      SE.bulunan = r.items || [];
+      $('seAramaSonuc').innerHTML = SE.bulunan.length
+        ? '<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px"><label style="font-size:13px;cursor:pointer;display:flex;gap:6px;align-items:center"><input type="checkbox" id="seHepsi"> Tümünü işaretle</label><button class="btn btn-navy btn-sm" id="seSecilenleriEkle">➕ İşaretlileri listeye ekle</button></div>' +
+          SE.bulunan.map(function(k, i){ return '<div class="itemrow"><label style="display:flex;gap:10px;align-items:center;cursor:pointer;flex:1"><input type="checkbox" class="seSec" data-i="' + i + '" style="width:17px;height:17px"><div><div class="nm">' + esc(k.malzeme) + '</div><div class="meta">' + esc(k.stokKodu) + ' · ' + esc(k.kategori || '') + ' · ' + esc(k.birim || '') + '</div></div></label><button class="btn btn-ghost btn-sm" data-se="ekle1" data-i="' + i + '">➕ Ekle</button></div>'; }).join('')
+        : '<div class="empty">Sonuç bulunamadı.</div>';
+    } catch (e) { $('seAramaSonuc').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }
+  }, 350);
+});
+$('seAramaSonuc').addEventListener('click', async function(e) {
+  const t = e.target;
+  if (t.id === 'seHepsi') { $('seAramaSonuc').querySelectorAll('.seSec').forEach(function(c){ c.checked = t.checked; }); return; }
+  if (t.id === 'seSecilenleriEkle') {
+    const sec = Array.from($('seAramaSonuc').querySelectorAll('.seSec:checked')).map(function(c){ return SE.bulunan[Number(c.dataset.i)]; });
+    if (!sec.length) { toast(i18nT('Önce kart işaretleyin.'), true); return; }
+    for (const k of sec) { await seEkle(k); }
+    toast(sec.length + ' ' + i18nT('kart eklendi.'));
+    return;
+  }
+  const b = t.closest('[data-se="ekle1"]'); if (b) await seEkle(SE.bulunan[Number(b.dataset.i)]);
+});
+$('seKodlarEkleBtn').addEventListener('click', async function() {
+  const kodlar = $('seKodlar').value.split(/[\s,;]+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if (!kodlar.length) { toast(i18nT('En az bir stok kodu girin.'), true); return; }
+  this.disabled = true; let ok = 0; const yok = [];
+  try {
+    for (const kod of kodlar) {
+      try {
+        let k = await api('get-cards?stok_kodu=' + encodeURIComponent(kod));
+        if (!k) { const c = await bkCoz(kod); if (c && c.kart) k = await api('get-cards?stok_kodu=' + encodeURIComponent(c.kart.stokKodu)); }
+        if (k) { await seEkle(k); ok++; } else yok.push(kod);
+      } catch (e) { yok.push(kod); }
+    }
+  } finally { this.disabled = false; }
+  $('seKodlar').value = yok.join('\n');
+  toast(ok + ' ' + i18nT('kart eklendi.') + (yok.length ? ' ' + yok.length + ' ' + i18nT('kod bulunamadı.') : ''), yok.length > 0);
+});
+$('seTemizleBtn').addEventListener('click', function() { SE.items = []; seListeCiz(); });
+
+// ── PDF üretimi (her etiket = 1 sayfa, 60 × 40 mm, ölçeklemesiz) ──────────
+async function seBarkodlariTamamla() {
+  const eksik = SE.items.filter(function(i){ return !i.barkod; });
+  if (!eksik.length) return;
+  if (!$('seOtoBarkod').checked) throw new Error(i18nT('Barkodu olmayan kart var. Otomatik barkod üretimini açın veya karta barkod tanımlayın.'));
+  for (const it of eksik) {
+    const r = await bkApi({ action: 'uret', kart_id: it.kart.id });
+    it.barkod = r.barkod.barkod;
+  }
+  seListeCiz();
+  toast(eksik.length + ' ' + i18nT('karta sistem barkodu üretilip bağlandı.'));
+}
+async function sePdfOlustur() {
+  if (!SE.items.length) throw new Error(i18nT('Önce etiket listesine kart ekleyin.'));
+  if (typeof jspdf === 'undefined') throw new Error(i18nT('PDF bileşeni (jsPDF) yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.'));
+  await seBarkodlariTamamla();
+  const doc = new jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: [SE_W, SE_H], compress: true });
+  pdfFontHazirla(doc);
+  let ilk = true;
+  SE.items.forEach(function(it) {
+    const lbl = seLbl(it), n = Math.max(1, Math.min(500, Number(it.adet) || 1));
+    for (let k = 0; k < n; k++) { if (!ilk) doc.addPage([SE_W, SE_H], 'landscape'); ilk = false; seCizPdf(doc, lbl); }
+  });
+  return doc;
+}
+$('sePdfBtn').addEventListener('click', async function() {
+  this.disabled = true;
+  try { const doc = await sePdfOlustur(); pdfKaydet(doc, 'IRIS_WMS_Stok_Etiketleri_60x40_' + new Date().toISOString().slice(0, 10) + '.pdf'); }
+  catch (e) { toast(e.message, true); } finally { this.disabled = false; }
+});
+$('seYazdirBtn').addEventListener('click', async function() {
+  this.disabled = true;
+  try {
+    const doc = await sePdfOlustur();
+    const blob = doc.output('blob');
+    const yerel = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if (yerel) { dosyaKaydetVeyaPaylas(blob, 'IRIS_WMS_Stok_Etiketleri_60x40.pdf'); return; }
+    const url = URL.createObjectURL(blob);
+    const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; f.src = url;
+    f.onload = function() { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.open(url, '_blank'); } setTimeout(function(){ try { document.body.removeChild(f); URL.revokeObjectURL(url); } catch (x) {} }, 60000); };
+    document.body.appendChild(f);
+    toast(i18nT('Yazdırma penceresinde: kağıt 60×40 mm, ölçek %100 (Gerçek boyut), kenar boşluğu yok seçin.'));
+  } catch (e) { toast(e.message, true); } finally { this.disabled = false; }
+});
+
 // ── Raf Etiketi (QR) Yazdırma ─────────────────────────────────────────────
 $('rfEtiketOlusturBtn').addEventListener('click', async function() {
   const kodlar = $('rfEtiketKodlar').value.split(/[\n,]+/).map(function(s){ return s.trim(); }).filter(Boolean);
@@ -6191,14 +6469,14 @@ async function loadUsers() {
 }
 
 // ── Erisim Yetkileri Paneli (yalnizca Ana Yonetici) ─────────────────────
-const IZIN_VIEW_ETIKET = { pano:'KPI & Pano', ara:'Stok Kartları', karekod:'Karekod / Raf', kritik:'Kritik Stok', raf:'Raf Yönetimi',
+const IZIN_VIEW_ETIKET = { pano:'KPI & Pano', ara:'Stok Kartları', karekod:'Karekod / Raf', etiket:'Stok Etiketi', kritik:'Kritik Stok', raf:'Raf Yönetimi',
   hareket:'Giriş / Çıkış', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye', stokzimmet:'Malzeme Zimmetle',
   demirbas:'Demirbaşlar', zimmetler:'Zimmet Kayıtları', zimmetraporlar:'Zimmet Raporları', zimmetkontrol:'Zimmet Kontrol', hasarkesinti:'Hasar & Kesinti', kullanicilar:'Kullanıcılar',
   ayarlar:'Ayarlar', talep:'Depo Malzeme Talebi', sayim:'Sayım', hizli:'Hızlı Çıkış', raporlar:'Raporlar', araclar:'Araçlar',
   duzeltme:'Kayıt Düzeltme', veriindirme:'Veri İndirme', denetim:'Sistem Kayıtları', satinalma:'Satın Alma Talepleri', yenikart:'Yeni Stok Kartı' };
 // Ekranlar mantiksal kategorilere ayrildi - panel daha duzenli/anlasilir olsun diye.
 const IZIN_KATEGORILER = [
-  { baslik: '📦 Stok İşlemleri', viewler: ['ara','karekod','kritik','raf','hareket','toplu','irsaliye','yenikart','hizli'] },
+  { baslik: '📦 Stok İşlemleri', viewler: ['ara','karekod','etiket','kritik','raf','hareket','toplu','irsaliye','yenikart','hizli'] },
   { baslik: '👤 Zimmet', viewler: ['stokzimmet','zimmetler','zimmetraporlar','zimmetkontrol','demirbas'] },
   { baslik: '🚧 Hasar & Kesinti', viewler: ['hasarkesinti'] },
   { baslik: '📋 Talep & Satın Alma', viewler: ['talep','satinalma','sayim'] },
