@@ -681,6 +681,78 @@ body.kp-acik{overflow:hidden}
 .pn-hz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:68px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;padding:10px 6px}
 .pn-hz:hover{border-color:var(--primary);color:var(--primary)}.pn-hz .ic{width:22px;height:22px}
 .pn-hz:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+/* ===== 16. STOK HAREKETLERİ · KART PENCERESİ SEKMELERİ · SÜZGEÇ ÇİPLERİ · ANA SAYFA DEPO KARTLARI (V02.23) ===== */
+#view-stokhareket{--c:var(--ok)}
+#view-stokhareket[data-shmod="cik"]{--c:var(--danger)}
+#view-stokhareket[data-shmod="trf"]{--c:var(--primary)}
+.sh-yardim{font-size:13px;color:var(--muted);margin:-6px 0 12px}
+.sh-opt{color:var(--muted);font-weight:400}.sh-zorunlu{color:var(--danger)}
+.sh-mod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px}
+.sh-mod button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font:inherit;font-size:15px;font-weight:700;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.sh-mod button .ic{width:21px;height:21px}
+.sh-mod button.gir{--b:var(--ok)}.sh-mod button.cik{--b:var(--danger)}.sh-mod button.trf{--b:var(--primary)}
+.sh-mod button .ic{color:var(--b)}
+.sh-mod button:hover{border-color:var(--b)}
+.sh-mod button[aria-pressed="true"]{background:var(--b);border-color:var(--b);color:#fff}
+.sh-mod button[aria-pressed="true"] .ic{color:#fff}
+.sh-mod button:focus-visible,.sh-chip:focus-visible,.ara-chip:focus-visible,.pn-dk:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#shAraSonuc{position:absolute;top:100%;left:0;right:52px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.14);z-index:30;max-height:320px;overflow-y:auto}
+.sh-bul{cursor:pointer;padding:8px 12px;align-items:center;gap:10px}.sh-bul:hover,.sh-bul:focus{background:var(--cyan-50,#ecf6fb)}
+.sh-ekle{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.sh-ekle .ic{width:16px;height:16px}
+.sh-son{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;align-items:center}.sh-son:empty{display:none}
+.sh-lbl{font-size:12px;color:var(--muted);font-weight:600}
+.sh-chip{font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}.sh-chip:hover{border-color:var(--c);color:var(--c)}
+.sh-satir{display:grid;grid-template-columns:minmax(150px,1.5fr) minmax(120px,1fr) minmax(150px,1.2fr) 64px 150px 34px;gap:10px;align-items:end;padding:10px 12px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;background:var(--surface);margin-bottom:8px}
+.sh-satir.hata{border-color:var(--danger);background:rgba(220,38,38,.06)}
+.sh-ad{display:flex;flex-direction:column;min-width:0;align-self:center}.sh-ad b{font-size:14.5px;overflow-wrap:anywhere}.sh-ad small{color:var(--muted);font-size:12px}
+.sh-h{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);font-weight:600;min-width:0}
+.sh-h select,.sh-h input{width:100%;min-width:0;margin:0}
+.sh-rafkap{display:flex;gap:4px}.sh-rafkap .sh-tara{flex:none;padding:0 8px}.sh-tara .ic{width:17px;height:17px}
+.sh-step{display:flex;gap:4px;align-items:stretch}.sh-step button{flex:none;width:32px;padding:0;font-weight:800;font-size:16px}.sh-step input{text-align:center;padding-left:4px;padding-right:4px}
+.sh-mev{font-size:15px;color:var(--ink);padding:7px 0}
+.sh-sil{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--danger);font-size:15px;cursor:pointer}.sh-sil:hover{background:var(--danger);color:#fff}
+.sh-bos{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 12px;border:2px dashed var(--line);border-radius:12px}.sh-bos .ic{width:30px;height:30px;color:var(--c)}
+.sh-ozet{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px;font-size:13.5px;color:var(--muted)}.sh-ozet b{color:var(--ink)}
+.sh-kaydet{min-height:50px;font-size:16px;font-weight:700;color:#fff;border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--c)}
+.sh-kaydet.gir{background:var(--ok)}.sh-kaydet.cik{background:var(--danger)}.sh-kaydet.trf{background:var(--primary)}
+.sh-kaydet .ic{width:20px;height:20px}.sh-kaydet:disabled{opacity:.6;cursor:wait}.sh-kaydet .kbd{background:rgba(255,255,255,.22);color:#fff;border-color:transparent}
+.sh-ot{border-left:4px solid var(--ok)}.sh-ot.cik{border-left-color:var(--danger)}.sh-ot.trf{border-left-color:var(--primary)}
+.sh-ot .nm .ic{width:15px;height:15px;vertical-align:-2px}.sh-ot.gir .nm .ic{color:var(--ok)}.sh-ot.cik .nm .ic{color:var(--danger)}.sh-ot.trf .nm .ic{color:var(--primary)}
+@media (max-width:900px){.sh-satir{grid-template-columns:1fr 1fr}.sh-ad{grid-column:1/-1}.sh-sil{grid-column:2;justify-self:end;align-self:center;width:44px}#shAraSonuc{right:0}}
+@media (max-width:560px){.sh-mod button{font-size:14px;gap:5px;min-height:46px}.sh-mod button .ic{width:18px;height:18px}}
+/* Stok Kartları süzgeç çipleri */
+.ara-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ara-chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;padding:6px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.ara-chip .ic{width:15px;height:15px;color:var(--c)}.ara-chip:hover{border-color:var(--c)}
+.ara-chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}.ara-chip[aria-pressed="true"] .ic{color:#fff}
+.ara-chip.c-all{--c:var(--navy,#1e3a5f)}.ara-chip.c-kritik{--c:var(--warn)}.ara-chip.c-yok{--c:var(--danger)}.ara-chip.c-zimm{--c:var(--primary)}.ara-chip.c-bark{--c:#7c3aed}
+.ara-bk{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:#7c3aed}.ara-bk .ic{width:13px;height:13px}
+/* Kart penceresi: stok kutucukları, etiket önizleme, satır içi işlem */
+.kp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:14px}
+.kp-tile{border:1px solid var(--line);border-top:4px solid var(--c,var(--primary));border-radius:12px;padding:10px 12px;background:var(--surface)}
+.kp-tile small{display:block;color:var(--muted);font-size:12px;font-weight:600}.kp-tile b{font-size:22px;color:var(--ink)}
+.kp-tile.t-top{--c:var(--primary)}.kp-tile.t-depo{--c:var(--ok)}.kp-tile.t-min{--c:var(--warn)}.kp-tile.t-az b{color:var(--danger)}
+.kp-etiket{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.kp-etiket svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.kp-liste .itemrow{align-items:center}.kp-ikon{width:16px;height:16px;vertical-align:-3px}
+.kp-isform .sh-mod{grid-template-columns:repeat(2,1fr)}
+.kp-isform{--c:var(--ok)}.kp-isform[data-m="cik"]{--c:var(--danger)}
+/* Ana Sayfa: depo kartları + uyarılar */
+.pn-depolar{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 14px}
+.pn-dk{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:14px;background:var(--surface);padding:12px 14px;cursor:pointer;color:var(--ink)}
+.pn-dk:hover{border-color:var(--primary)}.pn-dk[aria-pressed="true"]{box-shadow:0 0 0 2px var(--primary)}
+.pn-dk .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.pn-dk .h .ic{width:18px;height:18px;color:var(--primary)}
+.pn-dk .v{font-size:26px;font-weight:800;line-height:1.1}.pn-dk .v small{font-size:12px;font-weight:600;color:var(--muted)}
+.pn-dk .g{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700}
+.pn-dk .g .gi{color:var(--ok)}.pn-dk .g .co{color:var(--danger)}.pn-dk .g .ic{width:14px;height:14px;vertical-align:-2px}
+.pn-uyarilar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pn-uy{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1.5px solid var(--c);background:var(--surface);color:var(--c);cursor:pointer}
+.pn-uy .ic{width:16px;height:16px}.pn-uy:hover{background:var(--c);color:#fff}
+.pn-uy.u-yok{--c:var(--danger)}.pn-uy.u-kritik{--c:var(--warn)}.pn-uy.u-talep{--c:var(--primary)}.pn-uy.u-bark{--c:#7c3aed}.pn-uy.u-raf{--c:#0e7490}.pn-uy.u-sayim{--c:#b45309}
+.pn-uy-ok{font-size:13px;color:var(--ok);font-weight:700}
+.pn-hz.hz-gir .ic{color:var(--ok)}.pn-hz.hz-cik .ic{color:var(--danger)}.pn-hz.hz-trf .ic{color:var(--primary)}
+
+.kp-hz{display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;border:0;flex:1 1 30%;min-width:0;padding:7px 4px;font-size:12.5px}.kp-hz .ic{width:15px;height:15px}
+.kp-hz.gir{background:var(--ok)}.kp-hz.cik{background:var(--danger)}.kp-hz.trf{background:var(--primary)}.kp-hizli{flex-wrap:wrap}
 /* ===== 12. KLAVYE KISAYOLLARI (V02.06): yardim penceresi, secili satir, ust cubuk dugmesi ===== */
 .ks-ort{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,13,26,.58);backdrop-filter:blur(2px)}
 .ks-kutu{width:min(980px,100%);max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 20px 20px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
@@ -954,7 +1026,7 @@ body.sz-acik .sz-backdrop{display:block}
         <div class="navitems">
           <a data-view="pano" class="active"><svg class="ic"><use href="#i-dash"/></svg><span class="lbl">Ana Sayfa</span></a>
           <a data-view="ara" data-uyeler="etiket,yenikart"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">Stok Kartları</span></a>
-          <a data-view="hareket" class="depoOnly" data-uyeler="hizli,toplu"><svg class="ic"><use href="#i-arrows"/></svg><span class="lbl">Stok Hareketleri</span></a>
+          <a data-view="stokhareket" class="depoOnly" data-uyeler="hareket,hizli,toplu"><svg class="ic"><use href="#i-arrows"/></svg><span class="lbl">Stok Hareketleri</span></a>
           <a data-view="karekod" data-uyeler="raf"><svg class="ic"><use href="#i-scan"/></svg><span class="lbl">Raf &amp; Lokasyon</span></a>
           <a data-view="irsaliye" class="depoOnly" data-uyeler="sayim"><svg class="ic"><use href="#i-truck"/></svg><span class="lbl">Transfer &amp; Sayım</span></a>
           <a data-view="talep" data-uyeler="satinalma"><svg class="ic"><use href="#i-clip"/></svg><span class="lbl">Talepler</span><span class="badge" id="navTalepRozet" hidden></span></a>
@@ -1051,13 +1123,16 @@ body.sz-acik .sz-backdrop{display:block}
         <p class="pn-note" id="pnNote" hidden>Depo süzgeci, o depoda stoğu bulunan kartları gösterir; durum, kartın toplam stoğuna göre belirlenir. Alttaki listeler tüm depoları kapsar.</p>
 
         <div class="pn-hizli" id="pnHizli" role="group" aria-label="Hızlı erişim">
-          <button type="button" class="pn-hz depoOnly" data-nav="hareket" data-hz-mod="GİRİŞ"><svg class="ic"><use href="#i-arrows"/></svg><span>Giriş</span></button>
-          <button type="button" class="pn-hz depoOnly" data-nav="hareket" data-hz-mod="ÇIKIŞ"><svg class="ic"><use href="#i-bolt"/></svg><span>Çıkış</span></button>
+          <button type="button" class="pn-hz hz-gir depoOnly" data-nav="stokhareket" data-hz-mod="GİRİŞ"><svg class="ic"><use href="#i-in"/></svg><span>Giriş</span></button>
+          <button type="button" class="pn-hz hz-cik depoOnly" data-nav="stokhareket" data-hz-mod="ÇIKIŞ"><svg class="ic"><use href="#i-out"/></svg><span>Çıkış</span></button>
+          <button type="button" class="pn-hz hz-trf depoOnly" data-nav="stokhareket" data-hz-mod="TRANSFER"><svg class="ic"><use href="#i-arrows"/></svg><span>Transfer</span></button>
           <button type="button" class="pn-hz" data-nav="ara"><svg class="ic"><use href="#i-package"/></svg><span>Kart Ara</span></button>
           <button type="button" class="pn-hz" data-nav="karekod"><svg class="ic"><use href="#i-scan"/></svg><span>Raf / QR</span></button>
           <button type="button" class="pn-hz depoOnly" data-nav="stokzimmet"><svg class="ic"><use href="#i-user"/></svg><span>Zimmet Ver</span></button>
           <button type="button" class="pn-hz" data-nav="talep"><svg class="ic"><use href="#i-clip"/></svg><span>Talep</span></button>
         </div>
+        <div class="pn-depolar" id="pnDepolar"></div>
+        <div class="pn-uyarilar" id="pnUyarilar" role="status"></div>
         <div class="pn-kpis" id="kpiGrid"></div>
 
         <div class="card" id="kpiAcilirPanel" style="display:none">
@@ -1144,6 +1219,7 @@ body.sz-acik .sz-backdrop{display:block}
       <section class="view" id="view-ara">
         <div>
           <div class="card">
+            <div class="ara-chips" id="araChips" role="group" aria-label="Hızlı filtre"></div>
             <div class="grid3ara" style="margin-bottom:12px">
               <div class="field" style="margin-bottom:0"><input id="araQ" placeholder="Malzeme adı veya stok kodu…"></div>
               <div class="field" style="margin-bottom:0"><select id="araKategori"><option value="">Tüm kategoriler</option></select></div>
@@ -1252,6 +1328,40 @@ body.sz-acik .sz-backdrop{display:block}
       <div class="form-izgara" id="formlarListe"></div>
     </section>
 
+<section class="view" id="view-stokhareket" data-shmod="gir">
+        <div class="card sh">
+          <h3><svg class="ic" style="width:22px;height:22px;vertical-align:-4px"><use href="#i-arrows"/></svg> Stok Hareketleri</h3>
+          <p class="sh-yardim">Tek ekranda istediğiniz kadar malzeme ekleyin. Malzeme seçilince depo ve raf otomatik gelir; gerekirse satırda değiştirin.</p>
+          <div class="sh-mod" id="shMod" role="group" aria-label="İşlem türü">
+            <button type="button" class="gir" data-shmod="GİRİŞ" aria-pressed="true"><svg class="ic"><use href="#i-in"/></svg>Giriş</button>
+            <button type="button" class="cik" data-shmod="ÇIKIŞ" aria-pressed="false"><svg class="ic"><use href="#i-out"/></svg>Çıkış</button>
+            <button type="button" class="trf" data-shmod="TRANSFER" aria-pressed="false"><svg class="ic"><use href="#i-arrows"/></svg>Transfer</button>
+          </div>
+          <div class="field sh-ara" style="position:relative;display:flex;gap:8px;margin-bottom:0">
+            <input id="shAra" placeholder="Malzeme kodu, adı veya barkod okutun…" style="flex:1" autocomplete="off" aria-label="Malzeme ara">
+            <button type="button" class="btn btn-ghost" id="shAraTara" aria-label="Barkod okut"><svg class="ic"><use href="#i-scan"/></svg></button>
+            <div id="shAraSonuc" role="listbox" style="display:none"></div>
+          </div>
+          <div class="sh-son" id="shSon"></div>
+          <div id="shSatirlar"></div>
+          <div class="sh-ozet" id="shOzet"></div>
+          <div class="grid2">
+            <div class="field" id="shHedefKap" hidden><label>Hedef depo</label><select id="shHedef"></select></div>
+            <div class="field"><label id="shMasrafEtiket">Masraf Merkezi <span class="sh-zorunlu">*</span></label><select id="shMasraf"></select></div>
+            <div class="field"><label>Teslim Alan <span class="sh-opt">(opsiyonel)</span></label><select id="shTeslim"><option value="">Seçin…</option></select></div>
+            <div class="field"><label>Talep Fiş No <span class="sh-opt">(opsiyonel)</span></label><input id="shFis" placeholder="örn. TF-2026-014"></div>
+          </div>
+          <div class="field"><label>Açıklama <span class="sh-opt">(opsiyonel)</span></label><input id="shAcik" placeholder="Not (opsiyonel)"></div>
+          <button type="button" class="btn btn-block sh-kaydet gir" id="shKaydetBtn">Girişi Kaydet</button>
+        </div>
+        <div class="card">
+          <h3>Bu oturumda</h3>
+          <div id="shOturum" class="sh-oturum"></div>
+          <p class="sh-yardim" style="margin:10px 0 0">Resmi form çıktısı, geçmiş fişler ve talepten karşılama için <a href="#" data-hubgit="hareket">Fiş ve Form (Ayrıntılı)</a> sekmesini kullanın.</p>
+        </div>
+      </section>
+
+      
 <section class="view" id="view-hareket">
         <div class="card">
           <h3>📋 Malzeme Giriş / Çıkış Fişi</h3>
@@ -2417,12 +2527,14 @@ const state = {
 };
 // izinler artik { "ekran": ["view","create","approve","delete"], ... } yapisinda. null = kisitlama yok (tam erisim).
 function izinVarMi(viewName) {
+  if (viewName === 'stokhareket') viewName = 'hareket';
   if (!state.izinler) return true;
   return !!(state.izinler[viewName] && state.izinler[viewName].includes('view'));
 }
 // Belirli bir ekranda belirli bir EYLEMIN (create/approve/delete) yapilip yapilamayacagini kontrol eder.
 // Kisitlama yoksa (izinler=null) her zaman true. Ekrana zaten erisimi yoksa da false doner.
 function eylemIzniVarMi(viewName, eylem) {
+  if (viewName === 'stokhareket') viewName = 'hareket';
   if (!state.izinler) return true;
   const ekranIzni = state.izinler[viewName];
   return !!(ekranIzni && ekranIzni.includes(eylem));
@@ -2946,6 +3058,8 @@ async function boot() {
 // Hem statik HTML hem de JS ile sonradan olusturulan (innerHTML) icerik icin calisir.
 const I18N_STATIC = {"Ad Soyad": "Full Name", "Aktif": "Active", "Anahtarı Kaldır": "Remove Key", "Ara": "Search", "Araç Plakası": "Vehicle Plate", "Ayarları Kaydet": "Save Settings", "Az": "Low", "Açıklama": "Description", "Bakıma Al": "Send to Maintenance", "Bakımda": "In Maintenance", "Baslangic": "Start", "Başlangıç": "Start", "Beklemede": "Pending", "Beklemede / Pending": "Pending", "Birim": "Unit", "Birimler": "Units", "Bitiş": "End", "Boş Min/Max Değerlerini Doldur (5 / 50)": "Fill Empty Min/Max Values (5 / 50)", "Departman": "Department", "Departman Kullanıcısı": "Department User", "Departman Onayladı": "Department Approved", "Departmanlar": "Departments", "Depo": "Warehouse", "Depo Bazlı Toplam Stok": "Total Stock by Warehouse", "Depo Kullanıcısı": "Warehouse User", "Depo Malzeme Talepleri": "Warehouse Material Requests", "Depo Stok Durumu": "Warehouse Stock Status", "Depoda": "In Warehouse", "Depolar": "Warehouses", "Depolar Arası Transfer": "Inter-Warehouse Transfer", "Depoya Al": "Receive to Warehouse", "Durum": "Status", "EN": "EN", "Ekle": "Add", "Eksik": "Missing", "Eksiksiz": "Complete", "En Çok Ürün İçeren Kategoriler": "Categories with Most Items", "Fazla": "Excess", "Fiyat": "Price", "Fişi Kaydet": "Save Receipt", "Geri Al": "Undo", "Getir": "Fetch", "Giriş": "In", "Giriş / Çıkış Hareketleri": "In / Out Movements", "Giriş Hareketleri": "In Movements", "Giriş Yap": "Log In", "Hareket Tipi": "Movement Type", "Hareket tipi": "Movement type", "Hareketler": "Movements", "Hasarlı": "Damaged", "Hazırlanıyor": "Preparing", "Hedef Depo": "Destination Warehouse", "Hedef Raf": "Destination Shelf", "Hurda": "Scrap", "Hurdaya Çıkar": "Scrap It", "JSON Yedeğini İndir": "Download JSON Backup", "Kapandı": "Closed", "Kart Rafını Değiştir / Ata": "Change / Assign Card Shelf", "Kartı Oluştur": "Create Card", "Karşılandı": "Fulfilled", "Kategori": "Category", "Kategoriler": "Categories", "Kaydet": "Save", "Kaydet ve Devam Et": "Save and Continue", "Kaynak Depo": "Source Warehouse", "Kayıp": "Lost", "Kayıp Bildir": "Report Lost", "Kayıt Türü": "Record Type", "Kontrol Et": "Check", "Kritik": "Critical", "Kritik Stok": "Critical Stock", "Kullanıcı Adı": "Username", "Kullanıcı Ekle": "Add User", "Kullanıcı adı": "Username", "Kuyruğu Temizle": "Clear Queue", "Kısmen Onaylandı": "Partially Approved", "Kısmen Teslim Alındı": "Partially Received", "Liste": "List", "Liste Yönetimi": "List Management", "Listele": "List", "Malzeme Adı": "Material Name", "Masraf Merkezi": "Cost Center", "Masraf Merkezi Harcama": "Cost Center Spending", "Masraf Merkezleri": "Cost Centers", "Masraf merkezi": "Cost center", "Miktar": "Quantity", "Onaylandı": "Approved", "Otomatik Ata": "Auto Assign", "PIN": "PIN", "PIN (4 haneli)": "PIN (4 digits)", "Pano": "Dashboard", "Personel (listeden)": "Personnel (from list)", "Raf Doluluk": "Shelf Occupancy", "Raf Kodları": "Shelf Codes", "Rafa Ata / Taşı": "Assign / Move to Shelf", "Rafa Göre Ara": "Search by Shelf", "Raflar": "Shelves", "Rapor Merkezi": "Report Center", "Rapor Türü": "Report Type", "Raporu Getir": "Fetch Report", "Reddedildi": "Rejected", "Resend API Anahtarı": "Resend API Key", "Rol": "Role", "Satın Alma Talepleri": "Purchase Requests", "Sayım Farkları": "Count Discrepancies", "Sayım Kayıtları": "Count Records", "Sayım Kayıtları (yalnızca henüz onaylanmamış)": "Count Records (only not yet approved)", "Sayım Listesi Getir": "Fetch Count List", "Sayımlar": "Counts", "Sayımı Kaydet": "Save Count", "Seçilenleri Stoğa İşle": "Apply Selected to Stock", "Seçin…": "Select…", "Sipariş Verildi": "Ordered", "Son 30 Gün — Giriş / Çıkış Hareket Trendi": "Last 30 Days — In/Out Movement Trend", "Son Hareketler": "Recent Movements", "Sonraki →": "Next →", "Stok Durumu Dağılımı": "Stock Status Distribution", "Stok Düzeltmeleri": "Stock Corrections", "Stok Kodları": "Stock Codes", "Stok Kodu": "Stock Code", "Stok Yok": "No Stock", "TR": "TR", "Talebi Oluştur": "Create Request", "Talep ekranına git →": "Go to request screen →", "Talepler": "Requests", "Tamamlandı": "Completed", "Tamamlandı / Completed": "Completed", "Tara": "Scan", "Taşıyıcı Firma": "Carrier Company", "Tedarikçiler": "Suppliers", "Teslim Alan Personel": "Receiving Personnel", "Toplu Giriş / Çıkış": "Bulk In / Out", "Toplu İşlemi Çalıştır": "Run Bulk Operation", "Transfer Et": "Transfer", "Transfer Hareketleri": "Transfer Movements", "Transfer Kalemleri": "Transfer Items", "Transferde": "In Transfer", "Transferi Kaydet (Tek İrsaliye)": "Save Transfer (Single Waybill)", "Transferler": "Transfers", "Tükenme Tahmini": "Depletion Forecast", "Tüm Kartların Durumunu Yeniden Hesapla": "Recalculate All Card Statuses", "Tüm depolar": "All warehouses", "Tüm durumlar": "All statuses", "Tüm kategoriler": "All categories", "Tüm listeyi gör →": "View full list →", "Tüm tablolar": "All tables", "Tümü": "All", "Veri Tipi": "Data Type", "Yeni Kullanıcı Ekle": "Add New User", "Yeni Lokasyon": "New Location", "Yeni Raf Ekle": "Add New Shelf", "Yeni Talep": "New Request", "Yenile": "Refresh", "Yeterli": "Sufficient", "Yönetici": "Admin", "Zimmeti Ver": "Assign Custody", "Zimmetler": "Custody Records", "Zimmetli": "In Custody", "veya serbest isim": "or free-text name", "Çıkış": "Out", "Çıkış Hareketleri": "Out Movements", "Çıkış Miktarı": "Exit Quantity", "Önerilen Miktar": "Suggested Quantity", "Ürün Detay (Tam Geçmiş)": "Item Detail (Full History)", "İade Durumu": "Return Status", "İade Edildi": "Returned", "İadeyi Al": "Process Return", "İptal": "Cancel", "İptal / Cancelled": "Cancelled", "İptal Edildi": "Cancelled", "Şimdi Dene": "Try Now", "Şoför Adı": "Driver Name", "← Önceki": "← Previous", "↔️ Hareketler (Giriş / Çıkış)": "↔️ Movements (In / Out)", "↻ Tekrar Dene": "↻ Retry", "↻ Yenile": "↻ Refresh", "⌨️ Kod okunmuyor — elle yazacağım": "⌨️ Code won't scan — I'll type manually", "⚙️ Bu depoda boş rafları otomatik ata": "⚙️ Auto-assign empty shelves in this warehouse", "⚠️ Stoğu SADECE Hareketlerden Yeniden İnşa Et": "⚠️ Rebuild Stock ONLY from Movements", "⚡ En Aktif Ürünler (son 30 gün)": "⚡ Most Active Items (last 30 days)", "⚡ Hızlı Çıkış": "⚡ Quick Exit", "✓ Bu Kodu Kullan": "✓ Use This Code", "✕ Kapat": "✕ Close", "✕ Seçimi Kaldır": "✕ Clear Selection", "➕ Malzemeyi Listeye Ekle": "➕ Add Item to List", "➕ Yeni Demirbaş": "➕ New Asset", "➕ Yeni Kart": "➕ New Card", "➕ Yeni Satın Alma Talebi": "➕ New Purchase Request", "🏷️ Demirbaşlar": "🏷️ Assets", "🏷️ Etiket / QR Yazdır": "🏷️ Print Label / QR", "🏷️ Raf Etiketi (QR + Barkod) Yazdır": "🏷️ Print Shelf Label (QR)", "👤 Malzeme Zimmetle": "👤 Assign Material Custody", "👥 Personel Performans": "👥 Personnel Performance", "💎 ABC Analizi (değer bazlı sınıflandırma)": "💎 ABC Analysis (value-based classification)", "💤 Ölü Stok (90+ gün hareketsiz)": "💤 Dead Stock (90+ days inactive)", "💾 Yedekleme / Dışa Aktarma": "💾 Backup / Export", "📄 Etiketleri Oluştur (PDF)": "📄 Generate Labels (PDF)", "📄 PDF": "📄 PDF", "📄 PDF İndir": "📄 Download PDF", "📄 Raf Etiketlerini Oluştur (PDF)": "📄 Generate Shelf Labels (PDF)", "📇 Zimmetler": "📇 Custody Records", "📊 Excel": "📊 Excel", "📊 Excel İndir (.xlsx)": "📊 Download Excel (.xlsx)", "📋 Malzeme Giriş / Çıkış Fişi": "📋 Material In / Out Receipt", "📋 Talep Fişleri": "📋 Request Slips", "📥 Veri İndirme": "📥 Data Export", "📦 Sadece Stoklu (Stok Yok Hariç)": "📦 In Stock Only (Excl. No Stock)", "📦 Stok Kartları": "📦 Stock Cards", "📦 Stok Kartlarından Zimmetlenebilir Malzemeler": "📦 Assignable Items from Stock Cards", "📧 Kritik Stok E-posta Bildirimi": "📧 Critical Stock Email Alert", "📨 Şimdi Test Gönder": "📨 Send Test Now", "📸 Görüntüyü Yakala ve Tara": "📸 Capture and Scan Image", "🔀 Depo Karşılaştırma (tüm depolar yan yana)": "🔀 Warehouse Comparison (all warehouses side by side)", "🔍 Kayıtları Getir": "🔍 Fetch Records", "🔢 Barkod/QR Yok — Üzerindeki Numarayı Oku": "🔢 No Barcode/QR — Read the Printed Number", "🔧 Kayıt Düzeltme": "🔧 Record Correction", "🔧 Veri Bütünlüğü Araçları": "🔧 Data Integrity Tools", "🕓 Geçmiş": "🕓 History", "🗑 Demirbaşı Sil": "🗑 Delete Asset", "🗑 Zimmeti Kalıcı Sil": "🗑 Permanently Delete Custody", "🗑️ Sil": "🗑️ Delete", "🚚 Transferler (İrsaliye)": "🚚 Transfers (Waybill)", "🚪 Çıkış Yap": "🚪 Log Out", "🤖 AI Kategori Önerisi Ayarları": "🤖 AI Category Suggestion Settings", "Ad ve kullanıcı adı girin.": "Enter name and username.", "Aktif zimmet kaydı bulunamadı.": "No active custody record found.", "Anahtar girin.": "Enter a key.", "Bildirim ayarları kaydedildi.": "Notification settings saved.", "Bildirimi açmak için en az bir e-posta adresi girin.": "Enter at least one email address to enable notifications.", "Bir numara girin.": "Enter a number.", "Bu filtrelerde kayıt bulunamadı.": "No records found for these filters.", "Demirbaş kalıcı olarak silindi.": "Asset permanently deleted.", "Depo seçin.": "Select a warehouse.", "Depo ve hedef raf gerekli.": "Warehouse and destination shelf are required.", "Değer girin.": "Enter a value.", "Eklendi.": "Added.", "En az bir geçerli satır girin.": "Enter at least one valid row.", "En az bir malzeme ekleyin.": "Add at least one item.", "En az bir raf kodu girin.": "Enter at least one shelf code.", "En az bir stok kodu girin.": "Enter at least one stock code.", "Excel kütüphanesi yüklenemedi. Uygulamayı yeniden başlatıp tekrar deneyin.": "Excel library failed to load. Restart the app and try again.", "Fiş PDF olarak indirildi.": "Receipt downloaded as PDF.", "Geçerli bir miktar girin.": "Enter a valid quantity.", "Geçerli bir stok kodu girin.": "Enter a valid stock code.", "Geçerli iade miktarı girin.": "Enter a valid return quantity.", "Geçerli miktar girin.": "Enter a valid quantity.", "Hangi depodan verileceğini seçin.": "Select which warehouse to issue from.", "Hiç sayım girilmedi.": "No count entries were made.", "Kaldırıldı.": "Removed.", "Kalem iptal edildi.": "Item cancelled.", "Kamera hazır değil.": "Camera not ready.", "Kart silindi.": "Card deleted.", "Kategori seçin — kod bu kategoriye göre otomatik üretilir.": "Select a category — the code is auto-generated based on it.", "Kaydedildi.": "Saved.", "Kaynak ve hedef aynı olamaz.": "Source and destination cannot be the same.", "Kaynak ve hedef depo seçin.": "Select source and destination warehouse.", "Kayıt geri alındı.": "Record reversed.", "Kayıt güncellendi.": "Record updated.", "Kullanıcı eklendi.": "User added.", "Kuyruk temizlendi.": "Queue cleared.", "Malzeme adı gerekli.": "Material name is required.", "Malzeme adı girin.": "Enter material name.", "Masraf merkezi seçin.": "Select a cost center.", "Onaylanacak miktar 0'dan büyük olmalı.": "Quantity to approve must be greater than 0.", "Oturum geçersiz, tekrar giriş yapın.": "Session invalid, please log in again.", "PIN güncellendi.": "PIN updated.", "PIN tam olarak 4 haneli rakam olmalı.": "PIN must be exactly 4 digits.", "Personel seçin veya isim yazın.": "Select personnel or type a name.", "Raf eklendi.": "Shelf added.", "Raf güncellendi.": "Shelf updated.", "Raf kodu girin.": "Enter a shelf code.", "Sayım listesi Excel olarak indirildi.": "Count list downloaded as Excel.", "Sayım listesi PDF olarak indirildi.": "Count list downloaded as PDF.", "Silindi.": "Deleted.", "Sipariş verildi olarak işaretlendi.": "Marked as ordered.", "Stok kodu girin.": "Enter a stock code.", "Talep grubu iptal edildi.": "Request group cancelled.", "Talep grubu onaylandı.": "Request group approved.", "Talep onaylandı.": "Request approved.", "Transfer edildi.": "Transferred.", "Uygulanacak kayıt seçin.": "Select a record to apply.", "Yedek indirildi.": "Backup downloaded.", "Yeni lokasyon seçin.": "Select a new location.", "Zimmet kaydı kalıcı olarak silindi.": "Custody record permanently deleted.", "Zimmet kaydı silindi.": "Custody record deleted.", "Önce arayıp bir malzeme seçin.": "Search and select a material first.", "Önce bir demirbaş seçin.": "Select an asset first.", "Önce bir rapor getirin.": "Fetch a report first.", "Önce kartı kaydedin, sonra raf atayabilirsiniz.": "Save the card first, then you can assign a shelf.", "Önce kayıtları getirin.": "Fetch the records first.", "Önce listeyi getirin.": "Fetch the list first.", "Önce malzeme seçin.": "Select a material first.", "İnternet bağlantısı geri geldi, senkronize ediliyor…": "Internet connection restored, syncing…", "İşlem tamam.": "Done.", "✅ Tüm bekleyen işlemler senkronize edildi.": "✅ All pending operations synced.", "📡 İnternet yok — çıkış kuyruğa alındı, bağlantı gelince gönderilecek.": "📡 No internet — exit queued, will send once connected.", "Demirbaş oluşturuldu: ": "Asset created: ", "Dosya kaydedilemedi: ": "File could not be saved: ", "Durum güncellendi: ": "Status updated: ", "Excel oluşturulamadı: ": "Excel could not be created: ", "Fiş #": "Receipt #", "Gönderilmedi: ": "Not sent: ", "Kart güncellendi: ": "Card updated: ", "Kart oluşturuldu: ": "Card created: ", "Kayıt silindi.": "Record deleted.", "Kod bulunamadı: ": "Code not found: ", "Kod kullanıldı: ": "Code used: ", "Kod okundu: ": "Code scanned: ", "Talep kalıcı olarak silindi.": "Request permanently deleted.", "Transfer #": "Transfer #", "İade alındı: ": "Return received: ", "İrsaliye #": "Waybill #", "⚠️ ": "⚠️ ", "⚠️ Hasar Form No: #": "⚠️ Damage Form No: #", "✅ Depoya işlendi — yeni durum: ": "✅ Processed to warehouse — new status: ", "✅ Test e-postası gönderildi (": "✅ Test email sent (", "✅ İade alındı: ": "✅ Return received: ", "📁 \"": "📁 \"", "📋 Fiş No: #": "📋 Receipt No: #", "📋 Form No: ": "📋 Form No: ", "📋 Form No: #": "📋 Form No: #", "📋 Talep Grubu #": "📋 Request Group #", "📋 Zimmet #": "📋 Custody #", "📋 Zimmet Form No: #": "📋 Custody Form No: #", "🛒 Satın alma talebi oluşturuldu: ": "🛒 Purchase request created: ", "Bu kalem iptal edilecek. Emin misiniz?": "This item will be cancelled. Are you sure?", "Bu kartı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.": "Are you sure you want to delete this card? This action cannot be undone.", "Bu talep grubundaki TÜM kalemler iptal edilecek. Emin misiniz?": "ALL items in this request group will be cancelled. Are you sure?", "Bu talep grubundaki TÜM kalemler reddedilecek. Emin misiniz?": "ALL items in this request group will be rejected. Are you sure?", "Bu talep iptal edilecek. Emin misiniz?": "This request will be cancelled. Are you sure?", "Bu talep kaydı KALICI olarak silinecek. Karşılanmışsa (stok düşülmüşse) ilgili hareket de otomatik geri alınır. Bu bir deneme/test kaydıysa devam edin; gerçek geçmiş verisiyse önce \"İptal Et\" kullanmayı düşünün. Emin misiniz?": "This request record will be PERMANENTLY deleted. If it was fulfilled (stock deducted), the related movement will be automatically reversed. Continue if this is a trial/test record; if it's real historical data, consider using \"Cancel\" first. Are you sure?", "Bu zimmet kaydı KALICI olarak silinecek (demirbaş \"Depoda\" durumuna alınacak, ama zimmet geçmişinden tamamen kaybolacak). İade işlemi yerine bunu yalnızca yanlış girilen zimmetler için kullanın. Emin misiniz?": "This custody record will be PERMANENTLY deleted (the asset will be set to \"In Warehouse\", but it will completely disappear from custody history). Use this only for incorrectly entered custody records, instead of a return. Are you sure?", "DİKKAT: Bu işlem tüm stok miktarlarını SİLİP, SADECE geçmiş hareket/transfer kayıtlarından yeniden hesaplayacak. Manuel düzeltmeler veya eksik hareket kaydı varsa veri kayması olabilir. Devam edilsin mi?": "WARNING: This will DELETE all stock quantities and recalculate them ONLY from historical movement/transfer records. If there are manual corrections or missing movement records, data drift may occur. Continue?", "Emin misiniz? Bu işlem geri alınamaz.": "Are you sure? This action cannot be undone.", "Gemini API anahtarı kaldırılsın mı?": "Remove the Gemini API key?", "Min/Max boş olan tüm kartlara 5/50 varsayılanı atanacak. Devam edilsin mi?": "All cards with empty Min/Max will be assigned the 5/50 default. Continue?", " bekleyen işlem kuyruktan tamamen silinecek ve gönderilmeyecek. Bu işlemleri kaybetmek istediğinize emin misiniz?": " pending operation(s) will be permanently removed from the queue and will not be sent. Are you sure you want to lose these operations?", " için ": " for ", " birimlik satın alma talebi oluşturulsun mu? (30 günlük ortalama tüketime göre önerildi)": " unit(s) purchase request be created? (suggested based on 30-day average consumption)", " (": " (", ", ": ", ", " kalem) TAMAMEN silinecek ve stok geri alınacak. Bu işlem geri alınamaz. Emin misiniz?": " item(s)) will be COMPLETELY deleted and stock will be reversed. This action cannot be undone. Are you sure?", ") KALICI olarak silinecek. Bu işlem geri alınamaz — zimmet geçmişi ve hasar kayıtları da silinir. Emin misiniz?": ") will be PERMANENTLY deleted. This action cannot be undone — custody history and damage records will also be deleted. Are you sure?", "Durum \"": "Status \"", "\" olarak değiştirilecek. Onaylıyor musunuz?": "\" will be changed. Do you confirm?", "Bu zimmet kaydı silinecek": "This custody record will be deleted", " ve stok geri eklenecektir": " and stock will be added back", " ve demirbaş \"Depoda\" durumuna geri alınacaktır": " and the asset will be reset to \"In Warehouse\" status", ". Emin misiniz?": ". Are you sure?", "Bu kayıt kalıcı olarak silinecek": "This record will be permanently deleted", " ve ilgili stok miktarı otomatik olarak geri güncellenecektir": " and the related stock quantity will be automatically reversed", " — eğer bu talep karşılanmışsa (stok düşülmüşse), o hareket kaydı da otomatik olarak geri alınacaktır": " — if this request was fulfilled (stock deducted), that movement will also be automatically reversed", " (yalnızca hiç teslimatı olmayan talepler silinebilir)": " (only requests with no deliveries can be deleted)", "\" (@": "\" (@", ") kullanıcısını KALICI olarak silmek istediğinize emin misiniz?\n\nBu kullanıcı geçmişte bir işlem yapmışsa (hareket, transfer, sayım, zimmet vb.) sistem silmeyi reddedecek ve bunun yerine \"Pasif Yap\" kullanmanızı önerecektir.": ") user? Are you sure?\n\nIf this user has performed any action in the past (movement, transfer, count, custody, etc.), the system will refuse to delete and will suggest using \"Deactivate\" instead.", "\" silinsin mi?": "\" be deleted?", " sayım farkı stoğa işlenecek. Onaylıyor musunuz?": " count discrepancy(ies) will be applied to stock. Do you confirm?", "Onaylıyor musunuz?": "Do you confirm?", "Depo: ": "Warehouse: ", "Fiş No: #": "Receipt No: #", "IRIS WMS · Sayfa ": "IRIS WMS · Page ", "RAF KODU": "SHELF CODE", "SAYIM LİSTESİ": "COUNT LIST", "SEVK İRSALİYESİ": "DELIVERY WAYBILL", "Sayfa ": "Page ", "Transfer kaydına erişim": "Access transfer record", "Aktif malzeme zimmeti yok.": "No active material custody.", "Aktif zimmet yok.": "No active custody.", "Aramaya başlamak için yukarı yazın.": "Type above to start searching.", "Bekleyen fark yok ✅": "No pending discrepancies ✅", "Bekleyen talep yok ✅": "No pending requests ✅", "Bu rafta malzeme bulunamadı.": "No material found on this shelf.", "Eşleşen raf yok.": "No matching shelf.", "Hareket yok.": "No movements.", "Hasar formu yok ✅": "No damage forms ✅", "Henüz belge yok.": "No documents yet.", "Henüz fiş oluşturulmadı.": "No receipts created yet.", "Henüz malzeme eklenmedi.": "No materials added yet.", "Henüz teslimat yok.": "No deliveries yet.", "Henüz transfer yok.": "No transfers yet.", "Kayıp/hasarlı demirbaş yok ✅": "No lost/damaged assets ✅", "Kayıt yok.": "No records.", "Kritik stokta malzeme yok ✅": "No items in critical stock ✅", "Kullanıcı yok.": "No users.", "Liste boş.": "List is empty.", "Mükerrer/benzer malzeme bulunamadı ✅": "No duplicate/similar material found ✅", "Son 30 günde hareket yok.": "No movements in the last 30 days.", "Sonuç bulunamadı.": "No results found.", "Talep yok.": "No requests.", "Tükenmeye yakın malzeme yok ✅": "No items nearing depletion ✅", "Demirbaşı Oluştur": "Create Asset", "Depo Olarak Onayla": "Approve as Warehouse", "Sipariş Ver": "Place Order", "Sipariş Verildi Olarak Kaydet": "Mark as Ordered", "Teslim Alındı Olarak Kaydet ve Depoya İşle": "Mark as Received and Process to Warehouse", "Tümünü Onayla": "Approve All", "Tümünü Reddet": "Reject All", "Tümünü İptal Et": "Cancel All", "İadeyi Kaydet": "Save Return", "✓ Departman Olarak Onayla": "✓ Approve as Department", "✕ İptal Et": "✕ Cancel", "📄 PDF Aç": "📄 Open PDF", "🗄️ Kapat": "🗄️ Close", "🗑️ Kalıcı Sil": "🗑️ Permanently Delete", "🛒 Talep Oluştur": "🛒 Create Request", "Yeni 4 haneli PIN girin:": "Enter new 4-digit PIN:", " gün": " days", "günlük tüketim: ": "daily consumption: ", "Bu sistem ": "This system ", " tarafından kurulmuştur  ·  ": " was set up by  ·  ", "Sistem kurucusu:": "System founder:", "Toplam Stok": "Total Stock", "Kart Sayısı": "Card Count", "\"Getir\"e basın.": "Press \"Fetch\".", "\"Kontrol Et\"e basın.": "Press \"Check\".", "\"Yenile\"ye basın.": "Press \"Refresh\".", "(opsiyonel — boş bırakılırsa Resend'in test adresi kullanılır)": "(optional — if left empty, Resend's test address is used)", "(opsiyonel — irsaliye belgesinde gösterilir)": "(optional — shown on the waybill document)", "(opsiyonel)": "(optional)", "(otomatik)": "(automatic)", "(virgülle ayırın)": "(separate with commas)", "Arama yapın.": "Search.", "Belge Arşivi": "Document Archive", "Bir demirbaş seçin veya yukarıya kod yazın.": "Select an asset or type a code above.", "Bu araçlar veri sorunlarını onarmak içindir — normal kullanımda gerekmez.": "These tools are for repairing data issues — not needed in normal use.", "Bu kartı düzenleme yetkiniz yok, sadece görüntüleyebilirsiniz.": "You do not have permission to edit this card, you can only view it.", "Bu malzemenin hangi depoda ne kadar stoğu olduğu ve raf konumu.": "Which warehouse holds how much stock of this item, and its shelf location.", "Depo/masraf merkezi bir kez seçilir, art arda kod yazıp kaydedersiniz.": "Warehouse/cost center is selected once; you then enter codes and save repeatedly.", "Fiş Satırları": "Receipt Lines", "Genel": "General", "Geçmiş": "History", "IRIS WMS · Pemba &amp; Unguja": "IRIS WMS · Pemba &amp; Unguja", "Kamera başlatılıyor…": "Starting camera…", "Kartlar, stok/depo, hareketler, transferler ve taleplerin tamamını tek bir JSON dosyası olarak indirir.": "Downloads all cards, stock/warehouse, movements, transfers and requests as a single JSON file.", "Kaydedince otomatik olarak BÜYÜK HARFE çevrilir ve Türkçe karakterler (ğ,ş,ı,ö,ü,ç) İngilizce karşılığına dönüştürülür.": "Automatically converted to UPPERCASE on save, and Turkish characters (ğ,ş,ı,ö,ü,ç) are converted to their English equivalents.", "Kullanıcıların girdiği sayım farkları burada onaylanana kadar stoğa işlenmez.": "Count discrepancies entered by users are not applied to stock until approved here.", "Malzeme Ekle": "Add Item", "Mehmet Emin Vural · m.vural@irisas.com.tr": "Mehmet Emin Vural · m.vural@irisas.com.tr", "Okunan numara (gerekirse düzeltin):": "Scanned number (correct if needed):", "Raf kodlarını (her satıra bir tane) girin — sistemin kendi ürettiği, taramaya garantili uyumlu QR etiketleri PDF olarak indirilir.": "Enter shelf codes (one per line) — the system generates scan-guaranteed-compatible QR labels as a downloadable PDF.", "Raf kodunu yazın (örn. B-03-02) — o raftaki tüm malzemeler listelenir.": "Type the shelf code (e.g. B-03-02) — all items on that shelf will be listed.", "Resend.com": "Resend.com", "Sayılan miktarları girip kaydedin — stok, yönetici onayından sonra düzeltilir. Veya listeyi yazdırıp sahada elle doldurun.": "Enter the counted quantities and save — stock is corrected after manager approval. Or print the list and fill it in by hand on site.", "Sayım": "Count", "Sistem": "System", "Soldan bir malzeme arayıp seçin.": "Search and select a material on the left.", "Son Transferler": "Recent Transfers", "Sonuç": "Result", "Stok": "Stock", "Stok kodlarını (her satıra bir tane) girin — her biri için 60×40 mm stok etiketi (IRIS Kodu, ürün adı, ambar, birim, raf, barkod) PDF olarak oluşturulur. Önizleme ve adet için “Stok Etiketi” ekranını kullanın.": "Enter stock codes (one per line) — creates a printable label sheet (PDF) with a QR code for each.", "Talep Listesi": "Request List", "Tek fiş içine istediğiniz kadar malzeme ekleyin. Kaydedince tüm satırlar tek bir Fiş No altında toplu işlenir.": "Add as many items as you like to a single receipt. When saved, all lines are processed together under one Receipt No.", "Tek talep içine birden fazla malzeme ekleyin. Departman, depo ve açıklama tüm talep için ortaktır.": "Add multiple items to a single request. Department, warehouse and description are shared for the whole request.", "Tek talep içine birden fazla malzeme ekleyin. Tedarikçi, depo ve notlar tüm talep için ortaktır.": "Add multiple items to a single request. Supplier, warehouse and notes are shared for the whole request.", "Tek transfer / tek irsaliye içine birden fazla malzeme ekleyin. Depo ve durum bilgisi tüm belge için ortaktır.": "Add multiple items to a single transfer / waybill. Warehouse and status are shared for the whole document.", "Toplam Değer (TZS)": "Total Value (TZS)", "Toplam Kart": "Total Cards", "Veri girişi sırasında yapılan hataları düzeltin veya kaydı tamamen silin. Silme/düzeltme işlemleri ilgili stok miktarlarını otomatik olarak doğru şekilde günceller.": "Correct data-entry mistakes or delete a record entirely. Delete/correct actions automatically update related stock quantities correctly.", "Warehouse Management System (WMS) — Pemba &amp; Unguja": "Warehouse Management System (WMS) — Pemba &amp; Unguja", "Yazım farkı/benzer isimli olası mükerrer kartları bulur — hiçbir şeyi silmez, sadece raporlar.": "Finds possible duplicate cards with spelling differences/similar names — deletes nothing, only reports.", "Yeni Stok Kartı": "New Stock Card", "Yeni kart eklerken önce benzer kayıtlardan, bulunamazsa (varsa) Google Gemini'den kategori önerilir. Anahtar olmadan da sistem sorunsuz çalışır.": "When adding a new card, a category is first suggested from similar records, or from Google Gemini (if configured) if none is found. The system works fine without a key too.", "Yönetici tarafından yapılan tüm düzeltme ve silme işlemlerinin kalıcı kaydı. Hiçbir kayıt silinmez.": "A permanent log of all corrections and deletions made by administrators. No record is ever deleted.", "Yükleniyor…": "Uploading…", "Zimmet": "Custody", "Zimmet Ver": "Assign Custody", "m.vural@irisas.com.tr": "m.vural@irisas.com.tr", "İrsaliye Malzeme Listesi": "Waybill Item List", "İşlemler": "Operations", "— işaretlenirse personele zimmet verilebilir (ör. laptop, matkap, ayakkabı). Sarf malzemeleri (çimento, mazot) işaretlenmez.": "— if checked, this can be assigned to personnel (e.g. laptop, drill, boots). Consumables (cement, diesel) should not be checked.", "↔️ Giriş / Çıkış": "↔️ Stock In / Out", "↩️ Zimmet İade Al": "↩️ Process Custody Return", "⚙️ Ayarlar": "⚙️ Settings", "⚙️ Durum Değiştir": "⚙️ Change Status", "⚠️ Kritik Stok": "⚠️ Critical Stock", "⚡ Hızlı İşlem": "⚡ Quick Action", "⚡ Zimmet İşlemi": "⚡ Custody Action", "🏷️ Raf Yönetimi": "🏷️ Shelf Management", "👤 Kullanıcılar": "👤 Users", "👤 Malzeme Zimmet": "👤 Material Custody", "👤 Zimmet Ver": "👤 Assign Custody", "📇 Zimmet Kayıtları": "📇 Custody Records", "📈 Raporlar": "📈 Reports", "📊 KPI &amp; Pano": "📊 KPI &amp; Dashboard", "📊 Zimmet Raporları": "📊 Custody Reports", "📋 Depo Malzeme Talebi": "📋 Warehouse Material Request", "📍 Lokasyon Transferi": "📍 Location Transfer", "📑 Toplu Giriş / Çıkış": "📑 Bulk In / Out", "📡 İnternet yok — işlemler kuyrukta bekliyor": "📡 No internet — operations are queued", "📦 Depo Dağılımı": "📦 Warehouse Distribution", "🔎 Karekod / Raf": "🔎 Barcode / Shelf", "🗂️ Sistem Kayıtları": "🗂️ Audit Log", "🚚 Toplu Transfer / İrsaliye": "🚚 Batch Transfer / Waybill", "🛒 Satın Alma Talepleri": "🛒 Purchase Requests", "🛠️ Araçlar": "🛠️ Tools", "🧮 Sayım": "🧮 Count", "AYARLAR / LİSTE YÖNETİMİ": "SETTINGS / LIST MANAGEMENT", "Aktif Malzeme Zimmetleri": "Active Material Custody", "Başlangıç Tarihi": "Start Date", "Bildirim Alacak E-posta(lar)": "Email(s) to Notify", "Bitiş Tarihi": "End Date", "Bu kalemler ayrı demirbaş kaydı değildir — Stok Kartları'nda \"Zimmetlenebilir\" işaretli malzemelerdir. Zimmet verme/iade işlemleri": "These items are not separate asset records — they are materials marked \"Assignable\" in Stock Cards. Custody assignment/return actions", "Ek Masraf Merkezi": "Additional Cost Center", "Ek masraf merkezi": "Additional cost center", "Genel Açıklama": "General Description", "Giriş Fişi": "In Receipt", "Çıkış Fişi": "Out Receipt", "Gönderen Adresi": "Sender Address", "Günlük otomatik bildirimi etkinleştir": "Enable daily automatic notification", "Hangi Depodan?": "From Which Warehouse?", "Her gün otomatik olarak (saat ~08:00-09:00, Pemba/Unguja saatiyle) \"Kritik\" ve \"Stok Yok\" durumundaki malzemeleri listeleyen bir e-posta gönderilir. Hiç kritik/stok yok malzeme yoksa e-posta gönderilmez. E-posta gönderimi için ücretsiz bir": "Every day automatically (around 08:00-09:00, Pemba/Unguja time), an email is sent listing items in \"Critical\" and \"No Stock\" status. If there are none, no email is sent. Sending email requires a free", "Her satıra": "On each line", "IRIS WMS · Pemba & Unguja": "IRIS WMS · Pemba & Unguja", "IRIS Warehouse Management System (WMS)": "IRIS Warehouse Management System (WMS)", "KAYIT DÜZELTME (yalnızca yönetici)": "RECORD CORRECTION (admin only)", "KULLANICILAR": "USERS", "Kritik Stok Listesi": "Critical Stock List", "Kullanıcı Listesi": "User List", "Liste İçeriği": "List Contents", "MALZEME GİRİŞ / ÇIKIŞ FİŞİ": "MATERIAL IN / OUT RECEIPT", "Malzeme Zimmet": "Material Custody", "Max Stok": "Max Stock", "Mevcut Raflar": "Existing Shelves", "Min Stok": "Min Stock", "Muhasebe Kodu": "Accounting Code", "Nakliye Bilgileri": "Shipping Information", "Notlar": "Notes", "Otomatik yenile (30sn)": "Auto-refresh (30s)", "Personel": "Personnel", "Raf": "Shelf", "SATIN ALMA TALEPLERİ": "PURCHASE REQUESTS", "Satır Açıklaması": "Line Description", "Satırlar — örn:": "Rows — e.g.:", "Sevk İrsaliyeleri (Delivery Notes)": "Waybills (Delivery Notes)", "Sistemdeki verileri filtreleyerek Excel veya PDF olarak dışa aktarın. Örneğin: sadece Pemba deposundaki stoklu ürünler, belirli bir tarih aralığındaki hareketler, veya belirli durumdaki talepler/zimmetler.": "Export system data as Excel or PDF by filtering it. For example: only in-stock items in the Pemba warehouse, movements within a specific date range, or requests/custody records with a specific status.", "Son güncelleme:": "Last updated:", "Stok Kodu, Miktar, Raf": "Stock Code, Quantity, Shelf", "SİSTEM KAYITLARI (Denetim Kaydı, yalnızca yönetici)": "AUDIT LOG (admin only)", "TOPLU GİRİŞ / ÇIKIŞ (hızlı yönetici kısayolu)": "BULK IN / OUT (quick admin shortcut)", "Talep Eden Departman": "Requesting Department", "Talep Eden Personel": "Requesting Personnel", "Talep Fiş No": "Request Receipt No", "Tedarikçi": "Supplier", "Teslim Alan": "Received By", "VERİ İNDİRME (Excel/PDF dışa aktarma, yalnızca yönetici)": "DATA EXPORT (Excel/PDF export, admin only)", "Warehouse Management System (WMS) — Pemba & Unguja": "Warehouse Management System (WMS) — Pemba & Unguja", "Yalnızca": "Only", "Yenile'ye basın.": "Press \"Refresh\".", "Zimmet Kayıtları": "Custody Records", "Zimmetlenebilir malzeme": "Assignable material", "ZİMMET: DEMİRBAŞLAR": "CUSTODY: ASSETS", "ZİMMET: KAYITLAR": "CUSTODY: RECORDS", "ZİMMET: MALZEME (STOK-BAZLI)": "CUSTODY: MATERIAL (STOCK-BASED)", "ZİMMET: RAPORLAR": "CUSTODY: REPORTS", "ekranından yapılır; tıklayınca oraya yönlendirilirsiniz.": "screen; clicking will take you there.", "hesabı ve API anahtarı gerekir.": "account and API key.", "işaretli malzemeler burada görünür. Zimmet verildiğinde seçilen depodan stok otomatik düşer; iade alındığında geri eklenir.": "-marked materials appear here. When custody is assigned, stock is automatically deducted from the selected warehouse; it is added back on return.", "yazın (raf opsiyoneldir — girilirse kartın rafı da güncellenir). Virgül, tab veya boşlukla ayırabilirsiniz. Excel'den kopyala-yapıştır yapılabilir.": "(shelf is optional — if entered, the card's shelf is also updated). You can separate with commas, tabs, or spaces. Copy-paste from Excel is supported.", "zimmetlenebilir": "assignable", "İRSALİYE / TOPLU TRANSFER": "WAYBILL / BATCH TRANSFER", "⏳ Bekleyen Sayım Farkları": "⏳ Pending Count Discrepancies", "⚠️ Kayıp / Hasarlı Demirbaşlar": "⚠️ Lost / Damaged Assets", "👤 Personel Bazlı Aktif Zimmetler": "👤 Active Custody by Personnel", "📊 KPI & Pano": "📊 KPI & Dashboard", "📋 Bekleyen Talepler": "📋 Pending Requests", "📋 Hasar Formları": "📋 Damage Forms", "📍 Lokasyon Bazlı Özet": "📍 Summary by Location", "📷 Fotoğraf": "📷 Photo", "📷 QR / Barkod / Stok Kodu Tarayıcı": "📷 QR / Barcode / Stock Code Scanner", "🔎 Mükerrer Malzeme Taraması": "🔎 Duplicate Material Scan", "🔥 Tükenmeye Yakın": "🔥 Nearing Depletion", "🗂️ Geçmiş Fişler": "🗂️ Past Receipts", "🗂️ Sistem Kayıtları (Denetim İzi)": "🗂️ Audit Log (Audit Trail)", "🩺 Sistem Sağlığı": "🩺 System Health", "🔐 Erişim Yetkileri": "🔐 Access Permissions", "Tam erişim (kısıtlama yok)": "Full access (no restriction)", "🔐 Yetkiler": "🔐 Permissions", "👑 Ana Yönetici": "👑 Super Admin", "Bu ekrana erişim yetkiniz yok. Ana Yönetici ile görüşün.": "You do not have access to this screen. Contact the Super Admin.", "Erişim yetkileri güncellendi.": "Access permissions updated.", "📋 Genel Listeler": "📋 General Lists", "👤 Kişiler": "👤 People", "🚗 Araçlar": "🚗 Vehicles", "👤 Yeni Kişi Ekle": "👤 Add New Person", "Bu liste, formlardaki \"Teslim Alan\", \"Talep Eden Personel\" gibi kişi seçimlerinde kullanılır — sistem giriş kullanıcısı (login) değildir.": "This list is used for person selections like \"Received By\" and \"Requesting Personnel\" in forms — it is not a system login user.", "Personel No": "Personnel No", "Görev": "Role/Title", "örn. Ahmet Yılmaz": "e.g. John Smith", "örn. Şoför, Teknisyen": "e.g. Driver, Technician", "➕ Kişi Ekle": "➕ Add Person", "Kişi Listesi": "People List", "🚗 Yeni Araç Ekle": "🚗 Add New Vehicle", "Plaka": "License Plate", "Model": "Model", "örn. Ford Transit": "e.g. Ford Transit", "➕ Araç Ekle": "➕ Add Vehicle", "Araç Listesi": "Vehicle List", "Ad Soyad girin.": "Enter full name.", "Geçerli bir plaka girin.": "Enter a valid license plate.", "Pemba Raf": "Pemba Shelf", "Unguja Raf": "Unguja Shelf", "Pemba_Camp Raf": "Pemba_Camp Shelf", "Unguja_Camp Raf": "Unguja_Camp Shelf", "Seçilen Depodaki Miktar": "Quantity in Selected Warehouse", "Toplam Stok (Tüm Depolar)": "Total Stock (All Warehouses)", "📦 Stok İşlemleri": "📦 Stock Operations", "👤 Zimmet": "👤 Custody", "📋 Talep & Satın Alma": "📋 Requests & Purchasing", "📊 Rapor & Veri": "📊 Reports & Data", "⚙️ Yönetim": "⚙️ Administration", "Görüntüle": "View", "Ekle/Oluştur": "Add/Create", "Onayla": "Approve", "Sil": "Delete", "Tam erişim (kısıtlama yok — tüm ekranlar, tüm eylemler)": "Full access (no restriction — all screens, all actions)", "Her ekran için ayrı ayrı: hangi eylemleri yapabileceğini seçin. \"Görüntüle\" işaretli olmayan bir ekran kullanıcının menüsünde hiç görünmez.": "For each screen separately: choose which actions they can perform. A screen without \"View\" checked won't appear in the user's menu at all.", "Talep oluşturma yetkiniz yok.": "You do not have permission to create requests.", "Onaylama yetkiniz yok.": "You do not have permission to approve.", "İptal/silme yetkiniz yok.": "You do not have permission to cancel/delete.", "Satın alma talebi oluşturma yetkiniz yok.": "You do not have permission to create purchase requests.", "Sayım onaylama yetkiniz yok.": "You do not have permission to approve counts.", "Talep bulunamadı, listeyi yenileyin.": "Request not found, refresh the list.", "Bu talebe bağlı stok kartı bulunamadı.": "No stock card linked to this request was found.", "Malzeme kartı bulunamadı.": "Material card not found.", "Geçmiş bulunamadı.": "No history found.", "Sadece Taleplerim": "My Requests Only", "🔁 Tekrar Talep Et": "🔁 Request Again", "✅ Teslim Aldım": "✅ I Received It", "📦 Toplama Listesi": "📦 Picking List", "Hazırlanmayı bekleyen tüm talepler, raf konumuna göre sıralı — birden fazla talebi tek turda toplayın.": "All requests waiting to be prepared, sorted by shelf location — collect multiple requests in a single round.", "Bekleyen kalem yok ✅": "No pending items ✅", "Rafta okutup doğrulayın (opsiyonel)": "Scan on the shelf to verify (optional)", "✅ Doğrulandı": "✅ Verified", "Bu gruptaki malzemeler bulunamadı.": "No materials found in this group.", "Malzeme Ara (opsiyonel)": "Search Material (optional)", "(kategoriye göre otomatik)": "(automatic based on category)", "Kategori seçilince otomatik gelir": "Fills automatically when category is selected", "Depo & Açılış Miktarı": "Warehouse & Opening Quantity", "(en az bir depo zorunlu)": "(at least one warehouse required)", "Bu kartın hangi depo(lar)da ne kadar açılış stoğuyla başlayacağını girin. Raf bilgisi opsiyoneldir.": "Enter which warehouse(s) this card will start with, and how much opening stock. Shelf info is optional.", "Raf (opsiyonel)": "Shelf (optional)", "Kategori seçimi zorunludur.": "Category selection is required.", "Birim seçimi zorunludur.": "Unit selection is required.", "Min stok seviyesi zorunludur.": "Min stock level is required.", "Max stok seviyesi zorunludur.": "Max stock level is required.", "En az bir depo için 0'dan büyük açılış miktarı girin.": "Enter an opening quantity greater than 0 for at least one warehouse.", "Bu talebin eksik miktarı yeni bir Satınalma Fişine aktarılacak. Emin misiniz?": "The shortfall for this request will be transferred to a new Purchase Request. Are you sure?", "(opsiyonel — yeni malzemenin açılış stoğu biliniyorsa girin)": "(optional — enter if the new material's opening stock is known)", "İşlem Modu": "Operation Mode", "Stok Kartı Aç": "Create Stock Card", "Varsayılan Kategori": "Default Category", "Varsayılan Birim": "Default Unit", "Min Stok (varsayılan)": "Min Stock (default)", "Max Stok (varsayılan)": "Max Stock (default)", "— satırda kategori boşsa bu kullanılır": "— used when the row leaves category blank", "— satırda birim boşsa bu kullanılır": "— used when the row leaves unit blank", "— Kategorisiz —": "— No Category —", "Her satıra Stok Kodu, Açıklama, Kategori, Birim yazın (bu sırayla). Kategori opsiyoneldir — boş bırakılırsa yukarıdaki varsayılan kategori (veya kategorisiz) kullanılır. Excel'den kopyala-yapıştırdığınızda boş kategori hücresi otomatik doğru okunur. Tab veya virgülle de ayırabilirsiniz.": "On each line, enter Stock Code, Description, Category, Unit (in this order). Category is optional — if left blank, the default category above (or none) is used. When pasted from Excel, an empty category cell is read correctly automatically. You can also separate with tabs or commas.", "Giriş, Çıkış veya Stok Kartı Açma modlarından birini seçin. Excel'den kopyala-yapıştır yapılabilir.": "Choose In, Out, or Create Stock Card mode. Copy-paste from Excel is supported.", "kart oluşturuldu": "cards created", "⚠️ Kritik Stoktaki Malzemeler": "⚠️ Critical Stock Items", "🚫 Stoğu Bitmiş Malzemeler": "🚫 Out-of-Stock Items", "📦 Tüm Stok Kartları": "📦 All Stock Cards", "📦 Tüm listeyi Stok Kartları'nda aç →": "📦 Open full list in Stock Cards →", "Malzemeler": "Materials", "kart kalıcı olarak silinecek. Emin misiniz?": "cards will be permanently deleted. Are you sure?", "Geri alınıyor…": "Undoing…", "kart silindi.": "cards deleted.", "kart zaten kullanılmaya başlandığı için atlandı:": "cards were already in use so were skipped:", "(dikkatli değiştirin — bağlı tüm hareket/stok kayıtları otomatik takip eder)": "(edit carefully — all linked movement/stock records track automatically)", "(salt okunur)": "(read-only)", "Bu kartın hareket ve/veya stok geçmişi var, bu yüzden normal şekilde silinemiyor.\n\n": "This card has movement and/or stock history, so it cannot be deleted normally.\n\n", "Yine de SİLMEK istiyorsanız, bu kartın TÜM geçmiş hareket kayıtları ve depo stok satırları da KALICI OLARAK silinecek. Bu işlem GERİ ALINAMAZ.\n\n": "If you still want to DELETE it, ALL of this card's history records and stock rows will also be PERMANENTLY deleted. This action CANNOT BE UNDONE.\n\n", "Geçmişiyle birlikte kalıcı olarak silmek istediğinize emin misiniz?": "Are you sure you want to permanently delete it along with its history?", "Kart, geçmişiyle birlikte kalıcı olarak silindi.": "The card was permanently deleted along with its history.", "Aramak için \"Ara\"ya basın.": "Press \"Search\" to search.", "\"": "\"", "\" için iade alındığını onaylıyor musunuz?": "\" has been returned?", "İade kaydedildi.": "Return recorded.", "En az bir kalem gerekli.": "At least one item is required.", "Önce bir personel seçin.": "Please select a staff member first.", "Her kalem için ekipman açıklaması (TR) gerekli.": "Equipment description (TR) is required for each item.", "Kaydediliyor…": "Saving…", "oluşturuldu (": "created (", " kalem).": " item(s).", "Zimmeti Kaydet": "Save Custody", "Bu personel işten çıkmış, zimmet verilemez.": "This staff member has left the company; custody cannot be assigned.", "Bu belgeyi silmek istediğinize emin misiniz?": "Are you sure you want to delete this document?", "Kayıt #": "Record #", " Düzenle": " Edit", "+ Yeni Hasar/Kesinti Kaydı": "+ New Damage/Deduction Record", "Önce kaydı bir kez kaydedin, sonra belge ekleyebilirsiniz.": "Please save the record once first, then you can add documents.", "Bir dosya seçin.": "Please select a file.", "Belge yüklendi.": "Document uploaded.", "Belge Yükle": "Upload Document", "Bu hasar/kesinti kaydını silmek istediğinize emin misiniz? Bu işlem geri alınamaz.": "Are you sure you want to delete this damage/deduction record? This action cannot be undone.", "Personel adı gerekli.": "Staff name is required.", "Hasar açıklaması gerekli.": "Damage description is required.", "Kayıt oluşturuldu: #": "Record created: #", "Sonuç yok, dilerseniz doğrudan yazıp devam edebilirsiniz.": "No results — you can also type the name directly and continue.", "Toplam": "Total", "Tarih": "Date", "Kayıt": "Record", "Form": "Form", "Belge": "Document", "Kalan": "Remaining", "Süreç": "Process", "Karar": "Decision", "Sayfa": "Page", "Adet": "pcs", "Değer": "Value", "Kod": "Code", "Ad": "Name", "Soyad": "Surname", "Numara": "Number", "No": "No.", "Saat": "Hour", "Dakika": "Minute", "Gün": "Day", "Ay": "Month", "Yıl": "Year", "Not": "Note", "Detay": "Detail", "Pasif": "Inactive", "Silindi": "Deleted", "Eklendi": "Added", "Güncellendi": "Updated", "Oluşturuldu": "Created", "Kişi": "Person", "Grup": "Group", "Marka": "Brand", "Alan": "Field", "Bölüm": "Section", "Tip": "Type", "Tür": "Type", "Konu": "Subject", "Öncelik": "Priority", "Yorum": "Comment", "Ekip": "Team", "İzin": "Permission", "Yetki": "Authorization", "Rapor": "Report", "Özet": "Summary", "Filtre": "Filter", "Lokasyon": "Location", "Adres": "Address", "Telefon": "Phone", "E-posta": "Email", "Şifre": "Password", "Kullanıcı": "User", "Şirket": "Company", "Firma": "Company", "Proje": "Project", "Görevli": "Assigned To", "Bekleniyor": "Pending", "Bekliyor": "Pending", "Yapıldı": "Done", "Gönderildi": "Sent", "Verildi": "Given", "Yapılacak": "To Be Done", "Açık": "Open", "Kapalı": "Closed", "Kapat": "Close", "Aç": "Open", "Düzenle": "Edit", "Güncelle": "Update", "Filtrele": "Filter", "Seç": "Select", "Reddet": "Reject", "Devam": "Continue", "Geri": "Back", "İleri": "Next", "Tutanak Hazırlanıyor": "Preparing Report", "HR'a Gönderildi": "Sent to HR", "HR Cevabı Bekleniyor": "Awaiting HR Response", "Kesinti Kararı Verildi": "Deduction Decision Made", "Kesinti Bekliyor": "Deduction Pending", "Kesinti Yapıldı": "Deduction Completed", "Tamamlandı / Kesinti Yok": "Completed / No Deduction", "Hasar & Kesinti": "Damage & Deduction", "Hasar & Kesinti Özeti": "Damage & Deduction Summary", "Hasar & Kesinti Kayıtları": "Damage & Deduction Records", "+ Yeni Kayıt": "+ New Record", "Tüm Durumlar": "All Statuses", "Tüm Departmanlar": "All Departments", "Genel Bilgiler": "General Information", "Kayıt No": "Record No.", "Personel, araç/makine, açıklama, kayıt no ara…": "Search staff, vehicle/machine, description, record no…", "Departman / Proje": "Department / Project", "Araç / Makine": "Vehicle / Machine", "Hasar Açıklaması": "Damage Description", "Hasar Tutarı": "Damage Amount", "Tutanak & HR Süreci": "Report & HR Process", "Tutanak Durumu": "Report Status", "Örn. Hazırlanıyor / Hazır / İmzalandı": "e.g. Preparing / Ready / Signed", "Mail Gönderim Tarihi": "Email Sent Date", "HR'a Mail Gönderildi mi?": "Was HR emailed?", "HR Cevabı": "HR Response", "Kesinti Süreci": "Deduction Process", "Karar Verilmedi": "Decision Not Made", "Kesinti Yapılacak": "Deduction Will Be Made", "Kesinti Yok": "No Deduction", "Kesinti Tutarı": "Deduction Amount", "Kalan Kesinti Tutarı": "Remaining Deduction Amount", "Kesinti Yapıldı mı?": "Was the deduction made?", "Kesinti Tarihi": "Deduction Date", "Son Durum & Açıklama": "Status & Description", "Son Durum": "Status", "Belgeler (Tutanak / HR Maili / Diğer)": "Documents (Report / HR Email / Other)", "Tutanak": "Report", "HR Maili": "HR Email", "Diğer": "Other", "İşlem Geçmişi": "Activity Log", "Henüz işlem yok.": "No activity yet.", "Toplam Hasar": "Total Damage", "HR'a Gönderilmeyen": "Not Sent to HR", "HR Cevabı Bekleyen": "Awaiting HR Response", "Kesinti Bekleyen": "Deduction Pending", "Kesintisi Yapılan": "Deduction Completed", "Toplam Kesinti Tutarı": "Total Deduction Amount", "Zimmet Kontrol": "Custody Control", "Zimmet Kontrol Özeti": "Custody Control Summary", "+ Yeni Zimmet": "+ New Custody", "Açık (İade Bekliyor)": "Open (Awaiting Return)", "İade Edilmiş": "Returned", "İşten Çıkmış, İadesiz ⚠️": "Left Company, Not Returned ⚠️", "Personel, form no, ekipman, seri no ara…": "Search staff, form no, equipment, serial no…", "Ekipman Açıklaması (TR) *": "Equipment Description (TR) *", "Equipment Description (EN)": "Equipment Description (EN)", "Örn. YELEK": "e.g. VEST", "Örn. VEST": "e.g. VEST", "Marka-Model": "Brand-Model", "Seri No": "Serial No", "+ Kalem Ekle": "+ Add Item", "Personel (Adı-Soyadı veya Personel ID)": "Staff (Full Name or Staff ID)", "En az 2 karakter yazın…": "Type at least 2 characters…", "Demirbaş": "Asset", "Demirbaşı": "Asset", "Çalışıyor": "Working", "İşten Çıkmış": "Left Company", "Personel ID": "Staff ID", "Zimmetlendi": "Assigned", "Hazır": "Ready", "İmzalandı": "Signed", "Onay": "Approval", "Kontrol": "Check", "Hata": "Error", "Uyarı": "Warning", "Başarılı": "Successful", "Başarısız": "Failed", "Süper Yönetici": "Super Admin", "🔒 Aktivite Kaydı": "🔒 Activity Log", "🔒 Aktivite Kaydı Özeti (son 7 gün)": "🔒 Activity Log Summary (last 7 days)", "Bu ekran yalnızca süper yöneticiye görünür. Kullanıcı giriş/çıkış denemeleri ve sistemde yapılan ekleme/güncelleme/silme işlemleri tek bir kronolojik akışta listelenir.": "This screen is visible only to the super admin. User login/logout attempts and system add/update/delete operations are listed in one chronological feed.", "Aktivite Akışı": "Activity Feed", "Kullanıcı adı veya açıklamada ara…": "Search by username or description…", "Sadece Girişler": "Logins Only", "Sadece İşlemler": "Operations Only", "Başarılı Giriş: ": "Successful Logins: ", "Başarısız Giriş: ": "Failed Logins: ", "Toplam İşlem: ": "Total Operations: ", "Bugün Giriş Yapan: ": "Logged In Today: ", " kişi": " people", "Ekleme": "Added", "Güncelleme": "Updated", "Silme": "Deleted", "Oturum Açma": "Login", "Oturum Kapatma": "Logout", "Hatalı Giriş": "Failed Login", "Oturum açtı": "Logged in", "Oturumu kapattı": "Logged out", "Hatalı giriş denemesi": "Failed login attempt", "Oturum Kapatma: ": "Logouts: ", "En yeni ": "Showing the latest ", " kayıt gösteriliyor (toplam ": " records (total ", "). Daha eskisi için arama/filtre kullanın.": "). Use search/filter for older ones.", "Depo Yönetim Sistemi": "Warehouse Management System", "Pemba ve Unguja depolarının stok, transfer, zimmet ve talep işlemleri tek yerde.": "Stock, transfer, custody and request operations for the Pemba and Unguja warehouses in one place.", "Giriş yap": "Sign in", "Kullanıcı adınız ve PIN kodunuzla devam edin.": "Continue with your username and PIN.", "Menüyü daralt": "Collapse menu", "Dil": "Language", "Tema": "Theme", "Koyu": "Dark", "Otomatik": "Auto", "Otomatik, cihazınızın açık/koyu ayarını izler.": "Auto follows your device's light/dark setting.", "Vurgu rengi": "Accent color", "Hızlı işlem": "Quick actions", "Kullanılabilir işlem yok.": "No actions available.", "Menü": "Menu", "Stok giriş veya çıkış fişi": "Stock in or out slip", "Tek malzemeyi hızlıca çıkar": "Issue a single item quickly", "Depodan malzeme talep et": "Request material from the warehouse", "Raf veya QR ile malzeme bul": "Find items by shelf or QR", "Stok kartlarına erişim yetkiniz yok.": "You do not have access to stock cards.", "Günaydın": "Good morning", "İyi günler": "Good afternoon", "İyi akşamlar": "Good evening", "7 gün": "7 days", "30 gün": "30 days", "90 gün": "90 days", "Depo süzgeci, o depoda stoğu bulunan kartları gösterir; durum, kartın toplam stoğuna göre belirlenir. Alttaki listeler tüm depoları kapsar.": "The warehouse filter shows cards that have stock in that warehouse; status is based on the card's total stock. The lists below cover all warehouses.", " kalem kritik seviyede": " items at critical level", " kalemde stok yok": " items with no stock", " onay bekliyor.": " awaiting approval.", "Tüm depolarda": "Across all warehouses", " deposunda": " warehouse:", "tüm stoklar güvenli seviyede.": "all stock is at a safe level.", "Toplam stok kartı": "Total stock cards", "Bu depodaki kalem": "Items in this warehouse", "Kritik seviye": "Critical level", "Stoku olmayan": "Without stock", "Onay bekleyen talep": "Requests awaiting approval", "Hareket, son ": "Movement, last ", "Toplam değer (TZS)": "Total value (TZS)", " adet stok": " units in stock", " oranında": " of total", "tüm depolar": "all warehouses", " giriş, ": " in, ", "stok × birim fiyat": "stock × unit price", "birim fiyatlar girilmemiş": "unit prices not entered", "Raf haritası": "Shelf map", "Yoğunluk": "Density", "Dikkat gerektirenler": "Needs attention", "Çok stok": "High stock", "Boş bölmeler kesik çizgili": "Empty bays are dashed", "Kritik kalem var": "Has critical items", "Az kalem var": "Has low-stock items", "Sorun yok": "No issue", "Sayı, kritik ve az kalem adedi": "Number = count of critical and low items", "Koridor/bölme düzenine uymayan raflar:": "Shelves outside the aisle/bay pattern:", "Koridor ": "Aisle ", ", bölme ": ", bay ", "Karekod / Raf ekranında aç": "Open in Barcode / Shelf", "Bu bölmede malzeme bulunamadı.": "No items found in this bay.", "Raf kodu girilmiş stok bulunamadı.": "No stock with a shelf code was found.", "Koridor ve bölme bazında. Bir rafa dokunun, içeriği görün.": "By aisle and bay. Tap a shelf to see its contents.", "Koridor ve bölme bazında; bir rafa dokunun, içeriği görün.": "By aisle and bay; tap a shelf to see its contents.", " deposu. ": " warehouse. ", "Kat ": "Level ", "Stok durumu": "Stock status", "Bir duruma dokunarak malzemeleri listeleyin.": "Tap a status to list its items.", "Giriş ve çıkış hareketleri": "Stock in and out movements", "toplam giriş": "total in", "toplam çıkış": "total out", ", son ": ", last ", " gün (miktar toplamı)": " days (sum of quantities)", "Son hareketler": "Latest movements", "Depo bazlı toplam stok": "Total stock by warehouse", "En çok ürün içeren kategoriler": "Categories with the most items", "Kart sayısı": "Card count", "En aktif ürünler": "Most active products", "Son 30 gün": "Last 30 days", "Veri yok.": "No data.", "Stok kartı, kod veya raf ara": "Search stock card, code or shelf", "Demirbaşlar": "Assets", "Zimmet Raporları": "Custody Reports", "Aktivite Kaydı": "Activity Log", "Kayıt Düzeltme": "Record Correction", "Veri İndirme": "Data Download", "Sistem Kayıtları": "System Logs", "🛒 Satın al": "🛒 Purchase", "Görünüm ve dil": "Appearance and language", "Camgöbeği": "Cyan", "Mor": "Violet", "Zümrüt": "Emerald", "Kehribar": "Amber", "Depo seçimi": "Warehouse selection", "Dönem": "Period", "Harita katmanı": "Map layer", "Seriler": "Series", "Tema seçimi": "Theme selection", "Alt menü": "Bottom menu", "Bölümler": "Sections", "Ana menü": "Main menu", "Stok durumu dağılımı": "Stock status distribution", "Günlük giriş ve çıkış miktarı": "Daily stock in and out quantity", "Bildirimler": "Notifications", "Bildirimi kapat": "Dismiss", "Hızlı Çıkış": "Quick Exit", "Formlar": "Forms", "Depo Formları": "Warehouse Forms", "Tümünü seç": "Select all", "Boş formu indir": "Download blank form", "Önizle": "Preview", "Form bilgilerini gir": "Enter form details", "Form bilgilerini düzelt": "Correct form details", "Form bilgileri kaydedildi.": "Form details saved.", "Form numarası kaydedildi.": "Form number saved.", "Transfer formu PDF olarak indirildi.": "Transfer form downloaded as PDF.", "PDF İndir": "Download PDF", "Belge bilgileri": "Document details", "Satır bilgileri": "Line details", "Vazgeç": "Cancel", " fiş tek PDF olarak indirildi (her fiş ayrı sayfada).": " slips downloaded as a single PDF (each slip on its own page).", "Düzeltme yetkisi yöneticidedir": "Corrections are limited to administrators", "Revizyon": "Revision", "Form No": "Form No", "IRIS resmi depo formları (TR/EN). Giriş ve çıkış fişleri, sayım listesi ve transfer çıktıları bu şablonlarla indirilir. Elle doldurmak için boş formu indirebilirsiniz. Form numarası ve revizyonu yalnızca yönetici değiştirebilir.": "Official IRIS warehouse forms (TR/EN). Stock in/out slips, count lists and transfer outputs are downloaded with these templates. Download a blank form to fill in by hand. Only an administrator can change the form number and revision.", "Bu satır için form bilgisi": "Form details for this line", "📄 Form bilgileri (isteğe bağlı):": "📄 Form details (optional):", "Fiş kaydedilince bu bilgiler resmi form çıktısına yazılır. Boş bırakabilir, sonra fiş ekranından girebilirsiniz.": "When the slip is saved, these details are written to the official form. You may leave them blank and enter them later from the slip screen.", "Yönetim": "Management", "Zimmet ve hasar": "Custody & damage", "Menüyü genişlet": "Expand menu", "Çıkış Yap": "Log out", "Ara: personel, sicil, form no, ekipman, seri no…": "Search: person, ID, form no, equipment, serial no…", "Yalnızca kontrol gerekenler": "Only records needing review", "📄 Formları PDF indir": "📄 Download forms (PDF)", "Daha fazla göster": "Show more", " kayıt daha)": " more records)", "Serbest ekipman zimmetle (stok kartı gerekmez)": "Assign free-text equipment (no stock card needed)", "➕ Serbest ekipman zimmetle (stok kartı gerekmez)": "➕ Assign free-text equipment (no stock card needed)", "Serbest ekipman zimmeti": "Free-text equipment custody", "Stok kartı gerekmez · stoğa dokunulmaz": "No stock card needed · stock is not affected", "Ekipman adı (TR)": "Equipment name (TR)", "Ekipman adı (EN)": "Equipment name (EN)", "Marka / Model": "Brand / Model", "Durumu": "Condition", "Yeni": "New", "Kullanılmış": "Used", "Zimmet form no": "Custody form no", "Sonraki no": "Next no", "Sicil no": "Employee ID", "Stok kartı olan zimmetlenebilir malzemeler aranabilir; stok kartı olmayan ekipmanlar için serbest ekipman düğmesini kullanın. Zimmet verme ve iade işlemleri stoğu etkilemez (stok bağlantısı sonraki aşamada açılacaktır).": "Stock-card items marked as assignable can be searched; use the free-text equipment button for items without a stock card. Issuing and returning custody does not affect stock (the stock link will be enabled in a later phase).", "Ekipman adını girin.": "Enter the equipment name.", " zimmetlendi (stok etkilenmedi).": " assigned (stock not affected).", " (stok etkilenmedi)": " (stock not affected)", " (stoğa eklendi)": " (added to stock)", "Bu kayıt için form numarası yok.": "This record has no form number.", "İndirilecek form yok.": "There are no forms to download.", "Zimmet formu PDF olarak indirildi.": "Custody form downloaded as PDF.", " (stok etkilenmez)": " (stock not affected)", "📊 Excel'e aktar": "📊 Export to Excel", "Excel raporu indirildi.": "Excel report downloaded.", "İndirilecek kayıt yok.": "There are no records to download.", "Klavye kısayolları (F1)": "Keyboard shortcuts (F1)", "Klavye kısayolları": "Keyboard shortcuts"};
 const I18N_PLACEHOLDER = {"(opsiyonel)": "(optional)", "Araç plakası / makine sticker no / ...": "Vehicle plate / machine sticker no / ...", "Araç plakası / makine sticker no / kamp alanı vb.": "Vehicle plate / machine sticker no / camp area etc.", "Belge notu…": "Document note…", "Boş bırakılırsa tüm raflar": "Leave empty for all shelves", "Demirbaş kodu girin…": "Enter asset code…", "Departman (opsiyonel)": "Department (optional)", "Gemini API anahtarı (aistudio.google.com)": "Gemini API key (aistudio.google.com)", "IRIS WMS <bildirim@sizinalanadiniz.com>": "IRIS WMS <notification@youdomain.com>", "Kod yazın…": "Enter code…", "Kod, ad veya seri no ile ara…": "Search by code, name or serial no…", "Listede yoksa buraya yazın": "If not in the list, type here", "Malzeme adı veya stok kodu…": "Material name or stock code…", "Malzeme kodu / adı ile ara…": "Search by material code / name…", "Nakliye firması": "Shipping company", "Not (opsiyonel)": "Note (optional)", "Raf kodu ara…": "Search shelf code…", "Raf kodu…": "Shelf code…", "Stok kodu / ad ile ara…": "Search by stock code / name…", "Stok kodu, malzeme veya no…": "Stock code, material or no…", "Teslim alan kişi": "Receiving person", "Tüm depolar": "All warehouses", "Yeni değer…": "New value…", "Zimmetlenebilir malzeme ara (kod / ad)…": "Search assignable material (code / name)…", "örn. 07 AB 123": "e.g. 07 AB 123", "örn. 150.01.003": "e.g. 150.01.003", "örn. Ahmet Yılmaz": "e.g. John Smith", "örn. C-01-02": "e.g. C-01-02", "örn. F-02-03": "e.g. F-02-03", "örn. Hidrolik Yağ 20W": "e.g. Hydraulic Oil 20W", "örn. TF-2026-014": "e.g. TF-2026-014", "örn. admin": "e.g. admin", "örn. ahmet": "e.g. john", "Şoför adı soyadı": "Driver full name", "Personel, form no, ekipman, seri no ara…": "Search staff, form no, equipment, serial no…", "En az 2 karakter yazın…": "Type at least 2 characters…", "Personel, araç/makine, açıklama, kayıt no ara…": "Search staff, vehicle/machine, description, record no…", "(otomatik)": "(automatic)", "Ada göre ara veya doğrudan yazın…": "Search by name or type directly…", "Örn. Hazırlanıyor / Hazır / İmzalandı": "e.g. Preparing / Ready / Signed", "Stok kartı, kod veya raf ara": "Search stock card, code or shelf"};
+/* V02.23 ek çeviriler */
+(function(){ const X = {"Stok Hareketleri": "Stock Movements", "Tek ekranda istediğiniz kadar malzeme ekleyin. Malzeme seçilince depo ve raf otomatik gelir; gerekirse satırda değiştirin.": "Add as many items as you need on one screen. Warehouse and shelf are filled in automatically when an item is chosen; change them in the row if needed.", "Transfer": "Transfer", "Hedef depo": "Destination warehouse", "Kaynak depo": "Source warehouse", "Mevcut": "On hand", "mevcut": "on hand", "Bu oturumda": "This session", "Girişi Kaydet": "Save Receipt", "Çıkışı Kaydet": "Save Issue", "Transferi Kaydet": "Save Transfer", "Raf okut": "Scan shelf", "Satırı sil": "Delete row", "satır": "rows", "Satır": "Row", "toplam miktar": "total quantity", "toplam": "total", "Malzeme arayıp ekleyin: kod, ad, barkod okutarak veya Son kullanılanlardan.": "Search and add items: by code, name, scanning a barcode or from Recently used.", "Listeyi temizle": "Clear list", "Son kullanılanlar": "Recently used", "Son kullanılan": "Recently used", "Aynı malzeme, depo ve raf: miktar artırıldı.": "Same item, warehouse and shelf: quantity increased.", "Uyarı: bu malzemenin hiçbir depoda stoğu yok.": "Warning: this item has no stock in any warehouse.", "Sonuç yok.": "No results.", "Ürün seçildi: ": "Item selected: ", "Raf seçildi: ": "Shelf selected: ", "Önce malzeme ekleyin.": "Add an item first.", "Bu bir ürün barkodu. Lütfen raf QR/barkodunu okutun.": "This is a product barcode. Please scan the shelf QR/barcode.", "Yetersiz stok: ": "Insufficient stock: ", "Hedef depo seçin.": "Select a destination warehouse.", "✅ İşlem kaydedildi.": "✅ Transaction saved.", "Bu oturumda henüz işlem yapılmadı.": "No transactions in this session yet.", "Liste temizlensin mi?": "Clear the list?", "Resmi form çıktısı, geçmiş fişler ve talepten karşılama için": "For the official form printout, past slips and fulfilling requests, use the", "sekmesini kullanın.": "tab.", "Fiş ve Form (Ayrıntılı)": "Slip & Form (Detailed)", "Fiş ve Form": "Slip & Form", "İrsaliye #": "Waybill #", "Stok Girişi": "Stock In", "Stok Çıkışı": "Stock Out", "Depolar Arası Transfer": "Warehouse-to-Warehouse Transfer", "Çoklu satır, depo ve raf otomatik": "Multiple rows, warehouse and shelf automatic", "Kaynaktan hedef depoya": "From source to destination warehouse", "Zimmet ver": "Issue custody", "Bu malzemenin zimmet kayıtları": "Custody records for this item", "Bu malzeme zimmetlenebilir değil. “Kart Bilgileri” sekmesindeki Zimmetlenebilir malzeme kutusu ile açılabilir (yönetici).": "This item is not custody-eligible. It can be enabled with the Custody-eligible item box in the “Card Information” tab (admin).", "Bu malzeme için zimmet kaydı yok.": "No custody records for this item.", "Stok durumu": "Stock status", "Depo malzeme talebi": "Warehouse material request", "Satın alma talebi": "Purchase request", "Bu malzeme için talep yok.": "No requests for this item.", "Kartın değişiklik kayıtlarını yalnızca yönetici görür. Stok hareketleri “Hareketler” sekmesindedir.": "Only admins can see a card's change records. Stock movements are in the “Movements” tab.", "Tüm sistem kayıtları": "All system logs", "Bu kart için kayıtlı değişiklik bulunamadı.": "No recorded changes found for this card.", "Min. stok": "Min. stock", "Raf QR/barkodunu okutarak ilk boş raf alanını doldurur.": "Scans a shelf QR/barcode and fills the first empty shelf field.", "Raf alanları yüklenemedi.": "Shelf fields could not be loaded.", "Etiket önizlemesi için kartı önce kaydedin.": "Save the card first to preview the label.", "Etiket önizleme": "Label preview", "Barkod": "Barcode", "Bu kartın barkodu yok. Yukarıdan ekleyin veya sistem barkodu üretin.": "This card has no barcode. Add one above or generate a system barcode.", "Etiket yazdır": "Print label", "Giriş / Çıkış": "In / Out", "opsiyonel": "optional", "Not (opsiyonel)": "Note (optional)", "Birden fazla malzeme veya Transfer için": "For several items or a Transfer,", "Stok Hareketleri ekranını açın": "open the Stock Movements screen", "Stok yok": "No stock", "Zimmetlenebilir": "Custody-eligible", "Barkodsuz": "No barcode", "Barkodlu": "With barcode", "Barkod bilgisi alınamadı.": "Barcode information could not be retrieved.", "bu sayfadaki barkodsuz kartlar": "cards without a barcode on this page", "adet": "pcs", "kalem": "items", "Bugün giriş": "Today in", "Bugün çıkış": "Today out", "kart stokta yok": "cards out of stock", "kart kritik seviyede": "cards at critical level", "talep onay bekliyor": "requests awaiting approval", "kartın barkodu yok": "cards without a barcode", "stok kaydının rafı yok": "stock records without a shelf", "sayım farkı işlenmedi": "count differences not applied", "Uyarı yok, her şey yolunda.": "No alerts, all good.", "Zimmet kayıtlarında bulundu.": "Found in custody records.", "Hızlı filtre": "Quick filter", "İşlem türü": "Transaction type", "Zimmet": "Custody", "Talepler": "Requests", "Geçmiş": "History", "Fiş #": "Slip #", "Yetersiz stok": "Insufficient stock", "Masraf Merkezi": "Cost Center", "Teslim Alan": "Received By", "Talep Fiş No": "Request Receipt No", "Açıklama": "Description", "Depo": "Warehouse", "Raf": "Shelf", "Miktar": "Quantity", "Etiket": "Label", "Malzeme kodu, adı veya barkod okutun…": "Item code, name or scan a barcode…", "Kartlar": "Cards", "Stok Etiketi": "Stock Label", "Raf Ara / Tara": "Find / Scan Shelf", "Raf Yönetimi": "Shelf Management", "Transfer / İrsaliye": "Transfer / Waybill", "Toplu İşlem": "Bulk Operations", "Malzeme Zimmetle": "Issue Custody", "Raporlar": "Reports", "Kullanıcılar": "Users", "Ayarlar": "Settings", "Araçlar": "Tools", "Kart Bilgileri": "Card Information", "Stok & Raflar": "Stock & Shelves", "Barkod & Etiket": "Barcode & Label", "Kart Ara": "Find Card", "Raf / QR": "Shelf / QR", "Talep": "Request", "Karekod / Raf": "Barcode / Shelf", "Stok kartı olan": "Stock-card materials that are", "malzemeler aranabilir; stok kartı olmayan ekipmanlar için": "can be searched; for equipment without a stock card use the", "düğmesini kullanın. Zimmet verme ve iade işlemleri": "button. Issuing and returning custody", "stoğu etkilemez": "does not affect stock", "(stok bağlantısı sonraki aşamada açılacaktır).": "(stock linkage will be enabled in a later phase).", "Klasik demirbaş kaydı yok. (Aşağıda stok kartlarından zimmetlenebilir malzemeler listelenir.)": "No classic asset records. (Custody-eligible items from stock cards are listed below.)", "Kayıt bulunamadı.": "No records found.", "🏷️ Stok Etiketi Yazdırma": "🏷️ Print Stock Labels", "🏷️ Stok Etiketi Yazdır (60×40 mm)": "🏷️ Print Stock Label (60×40 mm)", "Etikete stok kartındaki ürün kodu, ürün adı, ambar, birim, raf ve kartın barkodu otomatik yazılır. Kartları arayıp işaretleyin, adedi belirleyin, önizlemeyi kontrol edip yazdırın.": "The label automatically gets the card's item code, name, warehouse, unit, shelf and barcode. Search and tick cards, set the quantity, check the preview and print.", "Raf QR kodunu veya raf barkodunu okutun, ya da raf kodunu yazın (örn. B-03-02) — o raftaki tüm malzemeler listelenir. Ürün barkodu okutursanız ürünün stok kartı ve hangi rafta olduğu açılır.": "Scan the shelf QR code or shelf barcode, or type the shelf code (e.g. B-03-02) — all items on that shelf are listed. If you scan a product barcode, the product's stock card and shelf location open.", "Yazdırılacak Etiketler": "Labels to Print", "Henüz kart eklenmedi. Yukarıdan arayıp ekleyin.": "No cards added yet. Search above and add.", "Önizleme için listeye kart ekleyin.": "Add cards to the list to preview.", "· gerçek oran 60:40": "· actual ratio 60:40", "Anahtar tanımlı değil — AI önerisi çalışmaz, yerel benzerlik yine de çalışır": "No key set — AI suggestions will not work, local similarity still does", "Resend anahtarı tanımlı değil": "Resend key not set", "depo belirtilmedi": "warehouse not specified", "tedarikçi belirtilmedi": "supplier not specified", "departman belirtilmedi": "department not specified", "↩️ İade Al": "↩️ Take Return", "yazın (raf opsiyoneldir — girilirse kartın rafı da güncellenir). Virgül, tab veya boşlukla ayırabilirsiniz.": "type (shelf is optional — if given, the card's shelf is updated too). You can separate with commas, tabs or spaces.", "📋 Stok kodlarını toplu ekle (her satıra / boşlukla bir kod)": "📋 Add stock codes in bulk (one code per line / space-separated)", "Ürün Barkodu": "Product Barcode", "(opsiyonel — üretici/tedarikçi barkodu)": "(optional — manufacturer/supplier barcode)", "➕ Ekle": "➕ Add", "⚙️ Sistem barkodu üret": "⚙️ Generate system barcode", "Üründe barkod yoksa sistem benzersiz bir barkod (EAN-13) üretip karta bağlasın": "If the product has no barcode, let the system generate a unique barcode (EAN-13) and link it to the card", "Aynı barkod birden fazla stok kartına atanamaz. Bir kartın birden fazla barkodu olabilir.": "The same barcode cannot be assigned to more than one stock card. A card can have several barcodes.", "🏷️ Stok Etiketi (60 × 40 mm)": "🏷️ Stock Label (60 × 40 mm)", "— IRIS Kodu, ürün adı, ambar, birim, raf ve barkod": "— IRIS Code, item name, warehouse, unit, shelf and barcode", "📄 Etiket İndir": "📄 Download Label", "Kartta barkod yoksa sistem barkodu üretilip karta bağlanır. Önizleme ve toplu baskı için": "If the card has no barcode, a system barcode is generated and linked. For preview and bulk printing use the", "ekranını kullanın.": "screen.", "Zimmetlenebilir malzeme": "Custody-eligible item", "— işaretlenirse personele zimmet verilebilir (ör. laptop, matkap, ayakkabı). Sarf malzemeleri (çimento, mazot) işaretlenmez.": "— if checked, the item can be issued to staff on custody (e.g. laptop, drill, shoes). Consumables (cement, diesel) are not checked.", "Kartı Düzenle": "Edit Card", "Yeni Stok Kartı": "New Stock Card"}; Object.keys(X).forEach(function(k){ if (!(k in I18N_STATIC)) I18N_STATIC[k] = X[k]; }); const P = {"Malzeme kodu, adı veya barkod okutun…": "Item code, name or scan a barcode…", "C-01-02": "C-01-02", "Not (opsiyonel)": "Note (optional)", "örn. TF-2026-014": "e.g. TF-2026-014", "Barkodu okutun veya yazın": "Scan or type the barcode", "Ara veya seçin…": "Search or select…", "Raf QR / barkod, ürün barkodu veya raf kodu…": "Shelf QR / barcode, product barcode or shelf code…", "Stok kodu, malzeme adı veya ürün barkodu ile ara…": "Search by stock code, item name or product barcode…", "aynı kalem başka rafta da olabilir": "the same item may also be on another shelf", "Kategori seçilince otomatik gelir": "Filled in automatically when a category is chosen", "Rafta okutup doğrulayın (opsiyonel)": "Scan on the shelf to verify (optional)"}; Object.keys(P).forEach(function(k){ if (!(k in I18N_PLACEHOLDER)) I18N_PLACEHOLDER[k] = P[k]; }); })();
 const I18N_STATIC_REV = Object.fromEntries(Object.entries(I18N_STATIC).map(function(e){ return [e[1], e[0]]; }));
 const I18N_PLACEHOLDER_REV = Object.fromEntries(Object.entries(I18N_PLACEHOLDER).map(function(e){ return [e[1], e[0]]; }));
 
@@ -3077,7 +3191,8 @@ const I18N_NAV = {
   etiket: { tr:'🏷️ Stok Etiketi', en:'🏷️ Stock Label' },
   kritik: { tr:'⚠️ Kritik Stok', en:'⚠️ Critical Stock' },
   raf: { tr:'🏷️ Raf Yönetimi', en:'🏷️ Shelf Management' },
-  hareket: { tr:'↔️ Stok Hareketleri', en:'↔️ Stock Movements' },
+  hareket: { tr:'📋 Fiş ve Form', en:'📋 Slip & Form' },
+  stokhareket: { tr:'↔️ Stok Hareketleri', en:'↔️ Stock Movements' },
   toplu: { tr:'📑 Toplu İşlem', en:'📑 Bulk Operations' },
   irsaliye: { tr:'🚚 Transfer & Sayım', en:'🚚 Transfer & Count' },
   talep: { tr:'📋 Talepler', en:'📋 Requests' },
@@ -3092,7 +3207,7 @@ const I18N_NAV = {
 const I18N_TITLE = {
   pano:{tr:'Ana Sayfa',en:'Home'}, ara:{tr:'Stok Kartları',en:'Stock Cards'}, karekod:{tr:'Karekod / Raf',en:'Barcode / Shelf'},
   kritik:{tr:'Kritik Stok',en:'Critical Stock'}, raf:{tr:'Raf Yönetimi',en:'Shelf Management'},
-  hareket:{tr:'Stok Hareketleri',en:'Stock Movements'}, formlar:{tr:'Formlar',en:'Forms'}, toplu:{tr:'Toplu İşlem',en:'Bulk Operations'},
+  hareket:{tr:'Fiş ve Form (Ayrıntılı)',en:'Slip & Form (Detailed)'}, stokhareket:{tr:'Stok Hareketleri',en:'Stock Movements'}, formlar:{tr:'Formlar',en:'Forms'}, toplu:{tr:'Toplu İşlem',en:'Bulk Operations'},
   irsaliye:{tr:'Toplu Transfer / İrsaliye',en:'Batch Transfer / Waybill'},
   talep:{tr:'Depo Malzeme Talebi',en:'Warehouse Material Request'}, sayim:{tr:'Sayım',en:'Stock Count'}, hizli:{tr:'Hızlı Çıkış',en:'Quick Exit'},
   raporlar:{tr:'Raporlar',en:'Reports'}, yenikart:{tr:'Yeni Stok Kartı',en:'New Stock Card'},
@@ -3139,7 +3254,7 @@ applyLang(appLang); // kayitli dil tercihini giris ekranina da hemen uygula
 
 const TITLES = {
   pano:'Ana Sayfa', ara:'Stok Kartları', karekod:'Karekod / Raf', etiket:'Stok Etiketi', kritik:'Kritik Stok', raf:'Raf Yönetimi',
-  hareket:'Stok Hareketleri', formlar:'Formlar', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye',
+  hareket:'Fiş ve Form (Ayrıntılı)', stokhareket:'Stok Hareketleri', formlar:'Formlar', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye',
   talep:'Depo Malzeme Talebi', sayim:'Sayım', hizli:'Hızlı Çıkış', raporlar:'Raporlar', yenikart:'Yeni Stok Kartı',
   demirbas:'Demirbaşlar', zimmetler:'Zimmet Kayıtları', zimmetraporlar:'Zimmet Raporları', zimmetkontrol:'Zimmet Kontrol', hasarkesinti:'Hasar & Kesinti',
   aktivitekaydi:'Aktivite Kaydı',
@@ -3149,7 +3264,7 @@ const TITLES = {
 // ── ÇATI EKRANLAR (V02.20): 28 menü → 11 başlık; eski ekranlar sekme olarak korunur ─────────
 const HUBLAR = [
   { ana: 'ara', sek: [['ara','Kartlar',''],['etiket','Stok Etiketi','']] },
-  { ana: 'hareket', sek: [['hareket','Giriş / Çıkış','depoOnly'],['hizli','Hızlı Çıkış','depoOnly'],['toplu','Toplu İşlem','adminOnly']] },
+  { ana: 'stokhareket', sek: [['stokhareket','Stok Hareketleri','depoOnly'],['hareket','Fiş ve Form (Ayrıntılı)','depoOnly'],['toplu','Toplu İşlem','adminOnly']] },
   { ana: 'karekod', sek: [['karekod','Raf Ara / Tara',''],['raf','Raf Yönetimi','adminOnly']] },
   { ana: 'irsaliye', sek: [['irsaliye','Transfer / İrsaliye','depoOnly'],['sayim','Sayım','depoOnly']] },
   { ana: 'talep', sek: [['talep','Depo Malzeme Talebi',''],['satinalma','Satın Alma Talepleri','depoOnly']] },
@@ -3157,7 +3272,7 @@ const HUBLAR = [
   { ana: 'raporlar', sek: [['raporlar','Raporlar',''],['formlar','Formlar',''],['veriindirme','Veri İndirme','adminOnly']] },
   { ana: 'kullanicilar', sek: [['kullanicilar','Kullanıcılar','adminOnly'],['ayarlar','Ayarlar','adminOnly'],['duzeltme','Kayıt Düzeltme','adminOnly'],['denetim','Sistem Kayıtları','adminOnly'],['araclar','Araçlar','adminOnly'],['aktivitekaydi','Aktivite Kaydı','superAdminOnly']] }
 ];
-const HUB_ANA = {}; HUBLAR.forEach(function (h) { h.sek.forEach(function (t) { HUB_ANA[t[0]] = h.ana; }); }); HUB_ANA.yenikart = 'ara';
+const HUB_ANA = {}; HUBLAR.forEach(function (h) { h.sek.forEach(function (t) { HUB_ANA[t[0]] = h.ana; }); }); HUB_ANA.yenikart = 'ara'; HUB_ANA.hizli = 'stokhareket';
 function hubBarCiz(name) {
   const bar = document.getElementById('hubBar'); if (!bar) return;
   const h = HUBLAR.find(function (x) { return x.sek.some(function (t) { return t[0] === name; }); });
@@ -3210,6 +3325,7 @@ function goView(name) {
   if (name === 'denetim') dnYukle();
   if (name === 'satinalma') { saYukle(); saSelectleriDoldur(); }
   if (name === 'hareket') tpFisYukle();
+  if (name === 'stokhareket') shAcilis();
   if (name === 'toplu') tbPersonelYukle();
   if (name === 'kullanicilar') loadUsers();
   if (name === 'araclar') loadAiDurum();
@@ -3221,7 +3337,7 @@ function goView(name) {
 }
 document.addEventListener('click', function (e) {
   const b = e.target.closest && e.target.closest('.pn-hz[data-hz-mod]'); if (!b) return;
-  setTimeout(function () { const r = document.querySelector('#tpSeg input[value="' + b.dataset.hzMod + '"]'); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }, 60);
+  setTimeout(function () { shModSec(b.dataset.hzMod); }, 40);
 });
 // ── STOK KARTI PENCERESİ (V02.21): kart formu, depo/raf, barkod/etiket ve hareket geçmişi tek pencerede, sol işlem menüsüyle ──
 const KP_SEK = [
@@ -3237,10 +3353,12 @@ function kpKur() {
   ana.dataset.kpwrap = '1';
   $('ncDepoDagilimKutu').dataset.kp = 'stok';
   $('hgKutu').dataset.kp = 'hareket';
+  const kso = document.createElement('div'); kso.id = 'kpStokOzet'; kso.dataset.kp = 'stok'; $('ncDepoDagilimKutu').parentNode.insertBefore(kso, $('ncDepoDagilimKutu'));
+  const keo = document.createElement('div'); keo.id = 'kpEtiketOnizleme'; keo.className = 'card'; keo.dataset.kp = 'barkod'; ana.insertAdjacentElement('afterend', keo);
   const kutu = document.createElement('div'); kutu.className = 'kp-kutu';
   kutu.innerHTML = '<aside class="kp-yan"><div class="kp-bas"><b id="kpAd"></b><small id="kpKod"></small><span id="kpDurum"></span></div>' +
     '<nav class="kp-menu" id="kpMenu" role="tablist" aria-label="Kart işlemleri"></nav>' +
-    '<div class="kp-hizli"><button type="button" class="btn btn-primary btn-sm" data-kpgit="GİRİŞ">⬆️ Giriş</button><button type="button" class="btn btn-navy btn-sm" data-kpgit="ÇIKIŞ">⬇️ Çıkış</button></div></aside>' +
+    '<div class="kp-hizli"><button type="button" class="btn btn-sm kp-hz gir" data-kpgit="GİRİŞ"><svg class="ic"><use href="#i-in"/></svg>Giriş</button><button type="button" class="btn btn-sm kp-hz cik" data-kpgit="ÇIKIŞ"><svg class="ic"><use href="#i-out"/></svg>Çıkış</button><button type="button" class="btn btn-sm kp-hz trf" data-kpgit="TRANSFER"><svg class="ic"><use href="#i-arrows"/></svg>Transfer</button></div></aside>' +
     '<section class="kp-ic"><div class="kp-ust"><b id="kpSekAd"></b><button type="button" class="btn btn-ghost btn-sm" id="kpKapatBtn">✕ Kapat <span class="kbd">Esc</span></button></div><div class="kp-govde" id="kpIcerik"></div></section>';
   const icerik = kutu.querySelector('#kpIcerik');
   Array.from(v.children).forEach(function (c) { icerik.appendChild(c); });
@@ -3293,35 +3411,219 @@ function kpSekme(t) {
   v.dataset.kpgor = ['bilgi', 'stok', 'barkod', 'hareket'].indexOf(t) >= 0 ? t : 'ozel';
   $('kpMenu').querySelectorAll('[data-kpsek]').forEach(function (b) { const on = b.dataset.kpsek === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   $('kpSekAd').textContent = (KP_SEK.find(function (s) { return s[0] === t; }) || [])[2] || '';
-  if (v.dataset.kpgor === 'ozel') $('kpPane').innerHTML = kpPaneHtml(t);
+  if (v.dataset.kpgor === 'ozel') { $('kpPane').innerHTML = kpPaneHtml(t); kpPaneYukle(t); }
+  if (t === 'stok') kpStokOzetCiz();
+  if (t === 'barkod') kpEtiketOnizle();
   $('kpIcerik').scrollTop = 0;
 }
 function kpBtn(view, yaz, cls, git, uyari) {
   if (!izinVarMi(view)) return '';
   return '<button type="button" class="btn ' + (cls || 'btn-ghost') + '" data-kpgo="' + git + '">' + yaz + '</button>';
 }
+// ── KART PENCERESİ SEKMELERİ (V02.23): stok kutucukları + raf okut, etiket önizleme, satır içi Giriş/Çıkış, Zimmet, Talepler, Geçmiş ──
 function kpPaneHtml(t) {
   const k = window._kpKart || {};
-  const ozet = '<p class="kp-not"><b>' + esc(k.malzeme || '') + '</b> · ' + esc(k.stokKodu || '') + ' · toplam: ' + fmt(k.toplam) + ' ' + esc(k.birim || '') + '</p>' + depoDagilimHtml(k);
-  if (t === 'islem') return '<h3>Giriş / Çıkış</h3>' + ozet + '<p class="kp-not">Kart, Stok Hareketleri ekranına seçili olarak gelir; depo ve raf otomatik doldurulur.</p><div class="kp-eylem">' + (izinVarMi('hareket') ? '<button type="button" class="btn btn-primary" data-kpgit="GİRİŞ">⬆️ Giriş yap</button><button type="button" class="btn btn-navy" data-kpgit="ÇIKIŞ">⬇️ Çıkış yap</button>' : '<span class="kp-not">Bu işlem için yetkiniz yok.</span>') + '</div>';
-  if (t === 'zimmet') return '<h3>Zimmet</h3>' + (k.zimmetlenebilir === true
-    ? ozet + '<div class="kp-eylem">' + kpBtn('stokzimmet', '🧰 Zimmet ver', 'btn-primary', 'zimver') + kpBtn('zimmetler', '📋 Bu malzemenin zimmet kayıtları', 'btn-ghost', 'zimkayit') + '</div>'
-    : '<p class="kp-not">Bu malzeme zimmetlenebilir değil. “Kart Bilgileri” sekmesindeki <b>Zimmetlenebilir malzeme</b> kutusu ile açılabilir (yönetici).</p>');
-  if (t === 'talep') return '<h3>Talepler</h3>' + ozet + (k.durum && k.durum !== 'Yeterli' && k.durum !== 'Fazla' ? '<p class="kp-uyari">⚠️ Stok durumu: <b>' + esc(k.durum) + '</b> — talep oluşturmanız önerilir.</p>' : '') +
-    '<div class="kp-eylem">' + kpBtn('talep', '📝 Depo malzeme talebi', 'btn-primary', 'talep') + kpBtn('satinalma', '🛒 Satın alma talebi', 'btn-ghost', 'satinalma') + '</div>';
-  if (t === 'gecmis') return '<h3>Geçmiş</h3><p class="kp-not">Stok hareketleri “Hareketler” sekmesindedir. Kartın oluşturma ve değişiklik kayıtları Sistem Kayıtları’nda tutulur.</p><div class="kp-eylem">' + kpBtn('denetim', '🗂️ Sistem Kayıtları’nı aç', 'btn-ghost', 'denetim') + '<button type="button" class="btn btn-ghost" data-kpsek="hareket">🔁 Hareketleri göster</button></div>';
-  return '';
+  if (t === 'islem') return kpIslemHtml(k);
+  const bas = { zimmet: ['🧰', 'Zimmet'], talep: ['📝', 'Talepler'], gecmis: ['🕘', 'Geçmiş'] }[t];
+  if (!bas) return '';
+  return '<h3>' + bas[0] + ' ' + i18nT(bas[1]) + '</h3><p class="kp-not"><b>' + esc(k.malzeme || '') + '</b> · ' + esc(k.stokKodu || '') + ' · ' + i18nT('toplam') + ': ' + fmt(k.toplam) + ' ' + esc(k.birim || '') + '</p><div id="kpYuk" class="kp-liste"><div class="spin"></div></div>';
 }
+async function kpPaneYukle(t) {
+  const k = window._kpKart || {}, box = $('kpYuk');
+  if (t === 'islem') { kpIslemKur(); return; }
+  if (!box) return;
+  const aktifMi = function () { return $('kpYuk') === box; };
+  try {
+    if (t === 'zimmet') {
+      const tum = await zimmetVeriGetir();
+      const l = tum.filter(function (z) { return (z.stokKodu && z.stokKodu === k.stokKodu) || (z.tip === 'stok' && z.malzeme === k.malzeme); });
+      if (!aktifMi()) return;
+      const dugme = '<div class="kp-eylem">' + (k.zimmetlenebilir === true ? kpBtn('stokzimmet', '🧰 ' + i18nT('Zimmet ver'), 'btn-primary', 'zimver') : '') + kpBtn('zimmetler', '📋 ' + i18nT('Bu malzemenin zimmet kayıtları'), 'btn-ghost', 'zimkayit') + '</div>';
+      box.innerHTML = (k.zimmetlenebilir === true ? '' : '<p class="kp-not">' + i18nT('Bu malzeme zimmetlenebilir değil. “Kart Bilgileri” sekmesindeki Zimmetlenebilir malzeme kutusu ile açılabilir (yönetici).') + '</p>') + dugme +
+        (l.length ? l.slice(0, 40).map(function (z) { return '<div class="itemrow"><div><div class="nm">' + esc(zimmetBaslik(z)) + '</div><div class="meta">' + esc(z.personel || z.departman || '—') + (zimmetTarih(z.tarih || z.verilisTarihi) ? ' · ' + esc(zimmetTarih(z.tarih || z.verilisTarihi)) : '') + '</div></div><span class="pill ' + (/iade|teslim/i.test(z.durum || '') ? 'muted' : 'warn') + '">' + esc(z.durum || i18nT('Aktif')) + '</span></div>'; }).join('') : '<div class="empty">' + i18nT('Bu malzeme için zimmet kaydı yok.') + '</div>');
+    } else if (t === 'talep') {
+      const r = await api('get-requests');
+      const l = (r.items || []).filter(function (x) { return (x.stokKodu || x.stok_kodu) === k.stokKodu; });
+      if (!aktifMi()) return;
+      const uyari = (k.durum && k.durum !== 'Yeterli' && k.durum !== 'Fazla') ? '<p class="kp-uyari">⚠️ ' + i18nT('Stok durumu') + ': <b>' + esc(k.durum) + '</b></p>' : '';
+      box.innerHTML = uyari + '<div class="kp-eylem">' + kpBtn('talep', '📝 ' + i18nT('Depo malzeme talebi'), 'btn-primary', 'talep') + kpBtn('satinalma', '🛒 ' + i18nT('Satın alma talebi'), 'btn-ghost', 'satinalma') + '</div>' +
+        (l.length ? l.slice(0, 30).map(function (x) { const cls = { 'Beklemede': 'warn', 'Karşılandı': 'ok', 'Reddedildi': 'danger', 'İptal Edildi': 'muted' }[x.durum] || 'muted'; return '<div class="itemrow"><div><div class="nm">' + (x.grupNo ? '#' + esc(x.grupNo) + ' · ' : '') + fmt(x.miktar) + ' ' + esc(k.birim || '') + '</div><div class="meta">' + esc(x.talepEden || '—') + (x.departman ? ' · ' + esc(x.departman) : '') + (x.tarih ? ' · ' + esc(new Date(x.tarih).toLocaleDateString('tr-TR')) : '') + '</div></div><span class="pill ' + cls + '">' + esc(x.durum || '') + '</span></div>'; }).join('') : '<div class="empty">' + i18nT('Bu malzeme için talep yok.') + '</div>');
+    } else if (t === 'gecmis') {
+      if (state.rol !== 'admin') { box.innerHTML = '<div class="empty">' + i18nT('Kartın değişiklik kayıtlarını yalnızca yönetici görür. Stok hareketleri “Hareketler” sekmesindedir.') + '</div>'; return; }
+      const r = await api('get-audit-log');
+      const l = (r.items || []).filter(function (d) { return d.kayit_id === k.id; });
+      if (!aktifMi()) return;
+      box.innerHTML = '<div class="kp-eylem">' + kpBtn('denetim', '🗂️ ' + i18nT('Tüm sistem kayıtları'), 'btn-ghost', 'denetim') + '</div>' +
+        (l.length ? l.slice(0, 40).map(function (d) { return '<div class="itemrow"><div><div class="nm">' + esc(d.tablo) + '</div><div class="meta">' + esc(new Date(d.tarih).toLocaleString('tr-TR')) + ' · ' + esc(d.personel || '—') + (d.aciklama ? ' · ' + esc(d.aciklama) : '') + '</div></div><span class="pill ' + (d.islem_tipi === 'Sil' ? 'danger' : 'warn') + '">' + esc(d.islem_tipi) + '</span></div>'; }).join('') : '<div class="empty">' + i18nT('Bu kart için kayıtlı değişiklik bulunamadı.') + '</div>');
+    }
+  } catch (e) { if (aktifMi()) box.innerHTML = '<div class="empty">' + esc(e.message || 'Hata') + '</div>'; }
+}
+// Stok & Raflar: toplam / depo / min kutucukları + Raf okut
+function kpStokOzetCiz() {
+  const el = $('kpStokOzet'); if (!el) return;
+  const k = window._kpKart;
+  if (!k || !editingCardId) { el.innerHTML = ''; return; }
+  const depolar = (state.settings.depolar || []).filter(function (d) { return d.tip !== 'camp' || shDepoMiktar(k, d.ad) > 0; });
+  const min = Number(k.minStok) || 0, az = min > 0 && Number(k.toplam) <= min;
+  el.innerHTML = '<div class="kp-tiles"><div class="kp-tile t-top"><small>' + i18nT('Toplam') + '</small><b>' + fmt(k.toplam) + '</b> <small style="display:inline">' + esc(k.birim || '') + '</small></div>' +
+    depolar.map(function (d) { return '<div class="kp-tile t-depo"><small>' + esc(pnKisa(d.ad)) + '</small><b>' + fmt(shDepoMiktar(k, d.ad)) + '</b></div>'; }).join('') +
+    '<div class="kp-tile t-min' + (az ? ' t-az' : '') + '"><small>' + i18nT('Min. stok') + '</small><b>' + (min ? fmt(min) : '—') + '</b></div></div>' +
+    (state.rol === 'admin' ? '<div class="kp-eylem" style="margin-bottom:12px"><button type="button" class="btn btn-ghost" id="kpRafOkutBtn"><svg class="ic" style="width:17px;height:17px;vertical-align:-3px"><use href="#i-scan"/></svg> ' + i18nT('Raf okut') + '</button><span class="kp-not" style="margin:0 0 0 8px">' + i18nT('Raf QR/barkodunu okutarak ilk boş raf alanını doldurur.') + '</span></div>' : '');
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest || !e.target.closest('#kpRafOkutBtn')) return;
+  const girdiler = Array.from(document.querySelectorAll('#ncDepoDagilimKutu .nc-raf-input'));
+  if (!girdiler.length) { toast(i18nT('Raf alanları yüklenemedi.'), true); return; }
+  const hedef = girdiler.find(function (g) { return !g.value.trim(); }) || girdiler[0];
+  document.querySelectorAll('#ncDepoDagilimKutu #kpRafIn').forEach(function (x) { x.removeAttribute('id'); });
+  hedef.id = 'kpRafIn'; openScanner('kpRafIn').catch(function (x) { toast(String(x && x.message || x), true); });
+});
+// Barkod & Etiket: 60 × 40 mm önizleme
+async function kpEtiketOnizle() {
+  const el = $('kpEtiketOnizleme'); if (!el) return;
+  const k = window._kpKart;
+  if (!k || !editingCardId) { el.innerHTML = '<p class="kp-not">' + i18nT('Etiket önizlemesi için kartı önce kaydedin.') + '</p>'; return; }
+  el.innerHTML = '<h3>🏷️ ' + i18nT('Etiket önizleme') + ' <span class="meta" style="font-weight:400">· 60 × 40 mm</span></h3><div class="spin"></div>';
+  try {
+    const it = await seKartOgesi(k, 1, undefined, undefined);
+    if (window._kpKart !== k) return;
+    el.innerHTML = '<h3>🏷️ ' + i18nT('Etiket önizleme') + ' <span class="meta" style="font-weight:400">· 60 × 40 mm</span></h3><div class="kp-etiket"><div>' + seOnizlemeSvg(seLbl(it)) + '</div><div><p class="kp-not" style="margin-top:0">' + (it.barkod ? i18nT('Barkod') + ': <b class="mono">' + esc(it.barkod) + '</b>' : i18nT('Bu kartın barkodu yok. Yukarıdan ekleyin veya sistem barkodu üretin.')) + '</p><button type="button" class="btn btn-primary" id="kpEtiketYazBtn">🖨️ ' + i18nT('Etiket yazdır') + '</button></div></div>';
+  } catch (e) { el.innerHTML = '<div class="empty">' + esc(e.message || 'Hata') + '</div>'; }
+}
+document.addEventListener('click', function (e) {
+  if (e.target.closest && e.target.closest('#kpEtiketYazBtn')) { const k = window._kpKart; if (k) { goView('etiket'); setTimeout(function () { seEkle(k); }, 150); } }
+});
+// Satır içi Giriş / Çıkış
+let KPI = { mod: 'GİRİŞ', depoId: '', busy: false };
+function kpIslemHtml(k) {
+  return '<div class="kp-isform" id="kpIsForm" data-m="gir"><h3>⚡ ' + i18nT('Giriş / Çıkış') + '</h3>' +
+    '<p class="kp-not"><b>' + esc(k.malzeme || '') + '</b> · ' + esc(k.stokKodu || '') + '</p>' + depoDagilimHtml(k) +
+    '<div class="sh-mod" id="kpIsMod" style="margin-top:12px"><button type="button" class="gir" data-kpm="GİRİŞ" aria-pressed="true"><svg class="ic"><use href="#i-in"/></svg>' + i18nT('Giriş') + '</button><button type="button" class="cik" data-kpm="ÇIKIŞ" aria-pressed="false"><svg class="ic"><use href="#i-out"/></svg>' + i18nT('Çıkış') + '</button></div>' +
+    '<div class="grid2"><div class="field"><label>' + i18nT('Depo') + '</label><select id="kpIsDepo"></select></div>' +
+    '<div class="field"><label>' + i18nT('Raf') + '</label><div style="display:flex;gap:6px"><input id="kpIsRaf" class="mono" list="kpIsRafL" style="flex:1;text-transform:uppercase" placeholder="C-01-02" autocomplete="off"><datalist id="kpIsRafL"></datalist><button type="button" class="btn btn-ghost" id="kpIsTara" aria-label="' + i18nT('Raf okut') + '"><svg class="ic"><use href="#i-scan"/></svg></button></div></div>' +
+    '<div class="field"><label>' + i18nT('Miktar') + ' <small id="kpIsMev" style="font-weight:400;color:var(--muted)"></small></label><div class="sh-step"><button type="button" class="btn btn-ghost" data-kpd="-1">−</button><input type="number" id="kpIsMik" step="any" min="0" value="1" inputmode="decimal"><button type="button" class="btn btn-ghost" data-kpd="1">+</button></div></div>' +
+    '<div class="field"><label>' + i18nT('Masraf Merkezi') + ' <span class="sh-zorunlu">*</span></label><select id="kpIsMasraf"></select></div></div>' +
+    '<div class="field"><label>' + i18nT('Açıklama') + ' <span class="sh-opt">(' + i18nT('opsiyonel') + ')</span></label><input id="kpIsAcik" placeholder="' + i18nT('Not (opsiyonel)') + '"></div>' +
+    '<button type="button" class="btn btn-block sh-kaydet gir" id="kpIsKaydet"></button>' +
+    '<p class="kp-not" style="margin-top:10px">' + i18nT('Birden fazla malzeme veya Transfer için') + ' <a href="#" id="kpIsCoklu">' + i18nT('Stok Hareketleri ekranını açın') + '</a>.</p><div id="kpIsSonuc"></div></div>';
+}
+function kpIslemKur(mod) {
+  const k = window._kpKart; if (!k || !$('kpIsForm')) return;
+  if (mod) KPI.mod = mod;
+  const m = KPI.mod, info = SH_MOD[m], izinli = shDepoListe(m);
+  $('kpIsForm').dataset.m = info.cls;
+  document.querySelectorAll('#kpIsMod [data-kpm]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kpm === m); });
+  const depoId = (izinli.some(function (d) { return d.id === KPI.depoId; }) && (m === 'GİRİŞ' || shDepoMiktar(k, shDepoAd(KPI.depoId)) > 0)) ? KPI.depoId : shVarsayilanDepo(k, m);
+  KPI.depoId = depoId;
+  $('kpIsDepo').innerHTML = izinli.map(function (d) { return '<option value="' + esc(d.id) + '"' + (d.id === depoId ? ' selected' : '') + '>' + esc(d.ad) + '</option>'; }).join('');
+  fillSelect($('kpIsMasraf'), state.settings.masrafMerkezleri, 'ad');
+  kpIslemDepoDegisti(true);
+  const b = $('kpIsKaydet'); b.className = 'btn btn-block sh-kaydet ' + info.cls;
+  b.innerHTML = '<svg class="ic"><use href="#i-' + info.ic + '"/></svg> ' + i18nT(m === 'GİRİŞ' ? 'Girişi Kaydet' : 'Çıkışı Kaydet');
+}
+function kpIslemDepoDegisti(raflariYenile) {
+  const k = window._kpKart, ad = shDepoAd(KPI.depoId), l = shRafListe(k, ad);
+  if (raflariYenile) { $('kpIsRaf').value = shVarsayilanRaf(k, KPI.depoId, KPI.mod); }
+  $('kpIsRafL').innerHTML = l.map(function (r) { return '<option value="' + esc(r.raf) + '">' + esc(r.raf) + ' (' + fmt(r.miktar) + ')</option>'; }).join('');
+  kpIslemMevcut();
+}
+function kpIslemMevcut() {
+  const k = window._kpKart, ad = shDepoAd(KPI.depoId);
+  $('kpIsMev').textContent = '(' + i18nT('mevcut') + ': ' + fmt(shMevcut({ k: k, depoId: KPI.depoId, raf: $('kpIsRaf').value })) + ')';
+}
+document.addEventListener('click', async function (e) {
+  const t = e.target.closest && e.target.closest('#kpIsForm *, #kpIsCoklu'); if (!t) return;
+  const m = e.target.closest('[data-kpm]'); if (m) { kpIslemKur(m.dataset.kpm); return; }
+  const d = e.target.closest('[data-kpd]'); if (d) { const i = $('kpIsMik'); i.value = Math.max(0, (Number(i.value) || 0) + Number(d.dataset.kpd)); return; }
+  if (e.target.closest('#kpIsTara')) { openScanner('kpIsRaf').catch(function (x) { toast(String(x && x.message || x), true); }); return; }
+  if (e.target.closest('#kpIsCoklu')) { e.preventDefault(); shAc(KPI.mod, window._kpKart); return; }
+  if (e.target.closest('#kpIsKaydet')) kpIslemKaydet();
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id === 'kpIsDepo') { KPI.depoId = e.target.value; kpIslemDepoDegisti(true); }
+  else if (e.target.id === 'kpIsRaf') kpIslemMevcut();
+});
+document.addEventListener('input', function (e) { if (e.target.id === 'kpIsRaf') kpIslemMevcut(); });
+async function kpIslemKaydet() {
+  if (KPI.busy) return;
+  const k = window._kpKart, m = KPI.mod, raf = $('kpIsRaf').value.trim().toUpperCase(), mik = Number($('kpIsMik').value), masraf = $('kpIsMasraf').value;
+  if (!(mik > 0)) { toast(i18nT('Geçerli miktar girin.'), true); return; }
+  if (!raf) { toast(i18nT('Raf kodu girin.'), true); return; }
+  if (!masraf) { toast(i18nT('Masraf merkezi seçin.'), true); return; }
+  if (m === 'ÇIKIŞ' && mik > shDepoMiktar(k, shDepoAd(KPI.depoId)) + 1e-9) { toast(i18nT('Yetersiz stok: ') + k.stokKodu + ' · ' + shDepoAd(KPI.depoId), true); return; }
+  KPI.busy = true; $('kpIsKaydet').disabled = true;
+  try {
+    const r = await api('bulk-movement', { method: 'POST', body: { action: 'fis', tip: m, depo_id: KPI.depoId, items: [{ stok_kodu: k.stokKodu, miktar: mik, raf: raf, masraf_merkezi_id: masraf, teslim_alan_personel_id: null, talep_fis_no: null, aciklama: $('kpIsAcik').value.trim() || null }] } });
+    toast(i18nT('✅ İşlem kaydedildi.') + ' #' + r.fisNo);
+    const yeni = await api('get-cards?stok_kodu=' + encodeURIComponent(k.stokKodu));
+    if (yeni) { window._kpKart = yeni; }
+    KPI.busy = false;
+    if (KP.sek === 'islem') { $('kpPane').innerHTML = kpPaneHtml('islem'); kpIslemKur(m); $('kpIsSonuc').innerHTML = '<div class="pill ok">' + i18nT(SH_MOD[m].ad) + ' · #' + esc(r.fisNo) + '</div>'; }
+    kpStokOzetCiz();
+  } catch (x) { toast(x.message, true); KPI.busy = false; const b = $('kpIsKaydet'); if (b) b.disabled = false; }
+}
+// ── STOK KARTLARI: hızlı süzgeç çipleri (Tümü · Kritik · Stok yok · Zimmetlenebilir · Barkodsuz) ──
+let ARA_CHIP = 'all', _araBkOn = null;
+const ARA_CHIPLER = [['all', 'c-all', 'package', 'Tümü'], ['kritik', 'c-kritik', 'alert', 'Kritik'], ['yok', 'c-yok', 'xc', 'Stok yok'], ['zimm', 'c-zimm', 'user', 'Zimmetlenebilir'], ['barkodsuz', 'c-bark', 'tag', 'Barkodsuz']];
+function araChipCiz() {
+  const el = $('araChips'); if (!el) return;
+  el.innerHTML = ARA_CHIPLER.map(function (c) { return '<button type="button" class="ara-chip ' + c[1] + '" data-arachip="' + c[0] + '" aria-pressed="' + (ARA_CHIP === c[0]) + '">' + pnIc(c[2]) + i18nT(c[3]) + '</button>'; }).join('');
+}
+function araChipUygula(c) {
+  ARA_CHIP = c; $('araDurum').value = ({ kritik: 'Kritik', yok: 'Stok Yok' })[c] || '';
+  araChipCiz(); araYukle(true);
+}
+async function araBarkodIds() {
+  const g = window._apiYazmaSayaci || 0;
+  if (_araBkOn && _araBkOn.g === g && Date.now() - _araBkOn.t < 60000) return _araBkOn.set;
+  try { const r = await bkApi({ action: 'barkodlu_idler' }); _araBkOn = { g: g, t: Date.now(), set: new Set(r.ids || []) }; return _araBkOn.set; } catch (e) { return null; }
+}
+// ── ANA SAYFA: depo kartları + uyarılar ──
+function pnBugun() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function pnDepoKartlariCiz() {
+  const el = $('pnDepolar'); if (!el) return;
+  const d = PN.d || {}, bugun = pnBugun();
+  el.innerHTML = (d.depoOzet || []).map(function (o) {
+    const tr = (d.trendDepo || []).filter(function (r) { return r.depo_id === o.depo_id && String(r.gun).slice(0, 10) === bugun; });
+    const gi = tr.reduce(function (t, r) { return t + (Number(r.giris) || 0); }, 0), co = tr.reduce(function (t, r) { return t + (Number(r.cikis) || 0); }, 0);
+    return '<button type="button" class="pn-dk" data-pndepo="' + esc(o.depo_id) + '" aria-pressed="' + (PN.depo === o.depo_id) + '"><span class="h">' + pnIc('package') + esc(pnKisa(o.ad)) + '</span>' +
+      '<span class="v">' + fmt(o.adet) + ' <small>' + i18nT('adet') + ' · ' + fmt(o.kalem) + ' ' + i18nT('kalem') + '</small></span>' +
+      '<span class="g"><span class="gi">' + pnIc('in') + i18nT('Bugün giriş') + ': ' + fmt(gi) + '</span><span class="co">' + pnIc('out') + i18nT('Bugün çıkış') + ': ' + fmt(co) + '</span></span></button>';
+  }).join('');
+}
+async function pnUyarilarCiz() {
+  const el = $('pnUyarilar'); if (!el) return;
+  const d = PN.d || {}, g = window._apiYazmaSayaci || 0;
+  if (!PN.uy || PN.uyG !== g) {
+    PN.uyG = g;
+    bkApi({ action: 'uyari_ozet' }).then(function (r) { PN.uy = r; pnUyarilarCiz(); }).catch(function () { PN.uy = PN.uy || {}; });
+  }
+  const uy = PN.uy || {}, s = (d.durum || {}), l = [];
+  const ekle = function (n, cls, ic, metin, view, chip) { if (n > 0 && izinVarMi(view)) l.push('<button type="button" class="pn-uy ' + cls + '" data-pnuy="' + view + (chip ? ':' + chip : '') + '">' + pnIc(ic) + fmt(n) + ' ' + i18nT(metin) + '</button>'); };
+  ekle(s['Stok Yok'], 'u-yok', 'xc', 'kart stokta yok', 'ara', 'yok');
+  ekle(s['Kritik'], 'u-kritik', 'alert', 'kart kritik seviyede', 'ara', 'kritik');
+  ekle(d.bekleyenTalepSayisi, 'u-talep', 'clip', 'talep onay bekliyor', 'talep');
+  ekle(uy.barkodsuz, 'u-bark', 'tag', 'kartın barkodu yok', 'ara', 'barkodsuz');
+  ekle(uy.rafsiz, 'u-raf', 'scan', 'stok kaydının rafı yok', izinVarMi('raf') ? 'raf' : 'ara');
+  ekle(uy.sayimFarki, 'u-sayim', 'alert', 'sayım farkı işlenmedi', 'sayim');
+  el.innerHTML = l.length ? l.join('') : '<span class="pn-uy-ok">' + pnIc('ok', 'ok') + ' ' + i18nT('Uyarı yok, her şey yolunda.') + '</span>';
+}
+document.addEventListener('click', function (e) {
+  const dk = e.target.closest && e.target.closest('[data-pndepo]');
+  if (dk) { PN.depo = (PN.depo === dk.dataset.pndepo) ? 'all' : dk.dataset.pndepo; pnRenderAll(); return; }
+  const u = e.target.closest && e.target.closest('[data-pnuy]');
+  if (u) { const p = u.dataset.pnuy.split(':'); goView(p[0]); if (p[1]) araChipUygula(p[1]); return; }
+  const c = e.target.closest && e.target.closest('[data-arachip]'); if (c) araChipUygula(c.dataset.arachip);
+});
+
 function kpDoldur(id, deger) { const e = $(id); if (e) { e.value = deger; e.dispatchEvent(new Event('input', { bubbles: true })); } }
 document.addEventListener('click', function (e) {
   const g = e.target.closest && e.target.closest('[data-kpgit]');
   if (g) {
     const k = window._kpKart; if (!k) return;
     const mod = g.dataset.kpgit;
-    goView('hareket');
-    const r = document.querySelector('#tpSeg input[value="' + mod + '"]');
-    if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
-    setTimeout(function () { tpKartSec(k); }, 80);
+    if (mod === 'TRANSFER') { shAc('TRANSFER', k); return; }
+    KPI.mod = mod; kpSekme('islem');
     return;
   }
   const s = e.target.closest && e.target.closest('#kpPane [data-kpsek]'); if (s) { kpSekme(s.dataset.kpsek); return; }
@@ -3684,7 +3986,7 @@ function pnRenderLists() {
 
 function pnRenderAll() {
   if (!PN.d) return;
-  pnRenderHead(); pnRenderChips(); pnRenderKpis(); pnRenderDonut(); pnRenderHeat(PN.first); pnRenderTrend(); pnRenderBars(); pnRenderLists();
+  pnRenderHead(); pnRenderChips(); pnRenderKpis(); pnRenderDonut(); pnRenderHeat(PN.first); pnRenderTrend(); pnRenderBars(); pnRenderLists(); pnDepoKartlariCiz(); pnUyarilarCiz();
   PN.first = false;
 }
 let _dashBekleyen = null, _dashZaman = 0, _dashYazma = -1;
@@ -4136,15 +4438,18 @@ async function araYukle(sayfaSifirla) {
     if ($('araKategori').value) url += '&kategori_id=' + encodeURIComponent($('araKategori').value);
     if ($('araDepo').value) url += '&depo_id=' + encodeURIComponent($('araDepo').value);
     if ($('araDurum').value) url += '&durum=' + encodeURIComponent($('araDurum').value);
+    if (ARA_CHIP === 'zimm') url += '&zimmetlenebilir=1';
     const r = await api(url);
     araToplam = r.total || 0;
     window._araItems = r.items || [];
+    const bkSet = await araBarkodIds();
+    if (ARA_CHIP === 'barkodsuz') { if (!bkSet) toast(i18nT('Barkod bilgisi alınamadı.'), true); else window._araItems = window._araItems.filter(function (k) { return !bkSet.has(k.id); }); }
     if (!window._araItems.length) { $('araSonuc').innerHTML = '<div class="empty">Sonuç bulunamadı.</div>'; $('araSayfaBilgi').textContent = ''; return; }
     $('araSonuc').innerHTML = window._araItems.map(function(k, i){
       return '<div class="itemrow itemrow-ara" id="araRow-' + i + '" data-idx="' + i + '" style="flex-direction:column;align-items:stretch;cursor:pointer">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;width:100%">' +
           '<div><div class="nm">' + k.malzeme + '</div><div class="meta">' + k.stokKodu + ' · ' + (k.kategori || 'Kategorisiz') + ' · ' + (k.birim || '') + ' · toplam: ' + fmt(k.toplam) + '</div></div>' +
-          '<div style="display:flex;gap:8px;align-items:center;flex:none">' + durumPill(k.durum) + '</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;flex:none">' + (bkSet && bkSet.has(k.id) ? '<span class="ara-bk" title="' + i18nT('Barkodlu') + '">' + pnIc('tag') + i18nT('Barkodlu') + '</span>' : '') + durumPill(k.durum) + '</div>' +
         '</div>' + depoDagilimHtml(k) +
       '</div>';
     }).join('');
@@ -4154,7 +4459,7 @@ async function araYukle(sayfaSifirla) {
       });
     });
     const toplamSayfa = Math.max(1, Math.ceil(araToplam / araPageSize));
-    $('araSayfaBilgi').textContent = 'Sayfa ' + araSayfa + ' / ' + toplamSayfa + ' · toplam ' + fmt(araToplam) + ' kart';
+    $('araSayfaBilgi').textContent = 'Sayfa ' + araSayfa + ' / ' + toplamSayfa + ' · toplam ' + fmt(araToplam) + ' kart' + (ARA_CHIP === 'barkodsuz' ? ' · ' + i18nT('bu sayfadaki barkodsuz kartlar') : '');
     $('araOncekiBtn').disabled = araSayfa <= 1;
     $('araSonrakiBtn').disabled = araSayfa >= toplamSayfa;
   } catch (e) { $('araSonuc').innerHTML = '<div class="empty">' + e.message + '</div>'; }
@@ -4162,7 +4467,8 @@ async function araYukle(sayfaSifirla) {
 $('araQ').addEventListener('input', function() { clearTimeout(araTimer); araTimer = setTimeout(function(){ araYukle(true); }, 400); });
 $('araKategori').addEventListener('change', function(){ araYukle(true); });
 $('araDepo').addEventListener('change', function(){ araYukle(true); });
-$('araDurum').addEventListener('change', function(){ araYukle(true); });
+$('araDurum').addEventListener('change', function(){ ARA_CHIP = ({ '': 'all', 'Kritik': 'kritik', 'Stok Yok': 'yok' })[this.value] || 'none'; araChipCiz(); araYukle(true); });
+araChipCiz();
 $('araOncekiBtn').addEventListener('click', function(){ if (araSayfa > 1) { araSayfa--; araYukle(false); } });
 $('araSonrakiBtn').addEventListener('click', function(){ araSayfa++; araYukle(false); });
 
@@ -4583,6 +4889,254 @@ $('tpBtn').addEventListener('click', async function() {
   } catch (e) { toast(e.message, true); $('tpSonuc').innerHTML = '<div class="empty">' + e.message + '</div>'; }
   finally { $('tpBtn').disabled = false; $('tpBtn').textContent = 'Fişi Kaydet'; }
 });
+
+// ── STOK HAREKETLERİ (V02.23): tek ekran · çoklu satır · Giriş / Çıkış / Transfer · depo ve raf otomatik ──
+const SH = { mod: 'GİRİŞ', satir: [], oturum: [], bulunan: [], kaydediliyor: false, n: 0 };
+const SH_MOD = { 'GİRİŞ': { cls: 'gir', ic: 'in', ad: 'Giriş' }, 'ÇIKIŞ': { cls: 'cik', ic: 'out', ad: 'Çıkış' }, 'TRANSFER': { cls: 'trf', ic: 'arrows', ad: 'Transfer' } };
+function shDepoListe(mod) { const l = state.settings.depolar || []; return mod === 'GİRİŞ' ? l.filter(function (d) { return d.tip !== 'camp'; }) : l; }
+function shDepoAd(id) { const d = (state.settings.depolar || []).find(function (x) { return x.id === id; }); return d ? d.ad : ''; }
+function shRafListe(k, depoAd) {
+  const d = (k.depolar || {})[depoAd]; if (!d) return [];
+  return [[d.raf, d.rafMiktar], [d.raf2, d.raf2Miktar], [d.raf3, d.raf3Miktar]].filter(function (p) { return p[0]; }).map(function (p) { return { raf: p[0], miktar: Number(p[1]) || 0 }; });
+}
+function shDepoMiktar(k, depoAd) { const d = (k.depolar || {})[depoAd]; return d ? (Number(d.miktar) || 0) : 0; }
+function shMevcut(s) {
+  const ad = shDepoAd(s.depoId), l = shRafListe(s.k, ad), toplam = shDepoMiktar(s.k, ad);
+  const r = l.find(function (x) { return x.raf.toUpperCase() === String(s.raf || '').toUpperCase(); });
+  if (r) return (r.miktar > 0 || l.length > 1) ? r.miktar : toplam;
+  return s.raf ? 0 : toplam;
+}
+function shVarsayilanDepo(k, mod) {
+  const izinli = shDepoListe(mod);
+  const stoklu = izinli.find(function (d) { return shDepoMiktar(k, d.ad) > 0; });
+  if (mod !== 'GİRİŞ') return (stoklu || izinli[0] || {}).id || '';
+  const kayitli = izinli.find(function (d) { const x = (k.depolar || {})[d.ad]; return x && (x.raf || shDepoMiktar(k, d.ad) > 0); });
+  return (kayitli || izinli[0] || {}).id || '';
+}
+function shVarsayilanRaf(k, depoId, mod) {
+  const l = shRafListe(k, shDepoAd(depoId)); if (!l.length) return '';
+  if (mod !== 'GİRİŞ') { const d = l.find(function (x) { return x.miktar > 0; }); return (d || l[0]).raf; }
+  return l[0].raf;
+}
+function shSonOku() { try { return JSON.parse(localStorage.getItem('iris-sh-son') || '[]'); } catch (e) { return []; } }
+function shSonYaz(k) {
+  try { const l = shSonOku().filter(function (x) { return x.kod !== k.stokKodu; }); l.unshift({ kod: k.stokKodu, ad: k.malzeme }); localStorage.setItem('iris-sh-son', JSON.stringify(l.slice(0, 6))); } catch (e) {}
+  shSonCiz();
+}
+function shSonCiz() {
+  const l = shSonOku(), el = $('shSon'); if (!el) return;
+  el.innerHTML = l.length ? '<span class="sh-lbl">' + i18nT('Son kullanılan') + ':</span>' + l.map(function (x) { return '<button type="button" class="sh-chip" data-shson="' + esc(x.kod) + '" title="' + esc(x.ad) + '">' + esc(x.kod) + ' · ' + esc(String(x.ad).slice(0, 22)) + '</button>'; }).join('') : '';
+}
+function shSecenekDoldur() {
+  const tut = function (id, fn) { const e = $(id), o = e.value; fn(e); if (o && Array.from(e.options).some(function (x) { return x.value === o; })) e.value = o; };
+  tut('shMasraf', function (e) { fillSelect(e, state.settings.masrafMerkezleri, 'ad'); });
+  tut('shTeslim', function (e) { fillSelect(e, personelEtiketliListesi(), 'ad'); });
+  tut('shHedef', function (e) { fillSelect(e, state.settings.depolar, 'ad'); });
+}
+function shModSec(mod) {
+  if (!SH_MOD[mod]) mod = 'GİRİŞ';
+  SH.mod = mod;
+  document.querySelectorAll('#shMod [data-shmod]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.shmod === mod); });
+  const izinli = shDepoListe(mod);
+  SH.satir.forEach(function (s) {
+    const ad = shDepoAd(s.depoId);
+    const uygunDegil = !izinli.some(function (d) { return d.id === s.depoId; });
+    if (uygunDegil || (mod !== 'GİRİŞ' && shDepoMiktar(s.k, ad) <= 0 && shVarsayilanDepo(s.k, mod) !== s.depoId && shDepoMiktar(s.k, shDepoAd(shVarsayilanDepo(s.k, mod))) > 0)) {
+      s.depoId = shVarsayilanDepo(s.k, mod); s.raf = shVarsayilanRaf(s.k, s.depoId, mod);
+    }
+  });
+  shCiz();
+}
+function shEkle(k, mod) {
+  const m = mod || SH.mod;
+  if (mod && mod !== SH.mod) { SH.mod = mod; document.querySelectorAll('#shMod [data-shmod]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.shmod === mod); }); }
+  const depoId = shVarsayilanDepo(k, m), raf = shVarsayilanRaf(k, depoId, m);
+  const var1 = SH.satir.find(function (s) { return s.k.id === k.id && s.depoId === depoId && String(s.raf).toUpperCase() === String(raf).toUpperCase(); });
+  let hedef;
+  if (var1) { var1.miktar = (Number(var1.miktar) || 0) + 1; hedef = var1; toast(i18nT('Aynı malzeme, depo ve raf: miktar artırıldı.')); }
+  else { hedef = { id: ++SH.n, k: k, depoId: depoId, raf: raf, miktar: 1 }; SH.satir.push(hedef); }
+  if (m !== 'GİRİŞ' && shDepoMiktar(k, shDepoAd(depoId)) <= 0) toast(i18nT('Uyarı: bu malzemenin hiçbir depoda stoğu yok.'), true);
+  shSonYaz(k); shCiz();
+  const inp = document.querySelector('#shSatirlar [data-shid="' + hedef.id + '"] .sh-mik'); if (inp) { inp.focus(); inp.select(); }
+}
+function shMevcutGuncelle(s) {
+  const el = document.querySelector('#shSatirlar [data-shid="' + s.id + '"] .sh-mev'); if (el) el.textContent = fmt(shMevcut(s));
+}
+function shCiz() {
+  const mod = SH.mod, info = SH_MOD[mod], kap = $('shSatirlar'); if (!kap) return;
+  $('view-stokhareket').dataset.shmod = info.cls;
+  $('shHedefKap').hidden = mod !== 'TRANSFER';
+  const izinli = shDepoListe(mod);
+  kap.innerHTML = SH.satir.length ? SH.satir.map(function (s) {
+    const ad = shDepoAd(s.depoId), raflar = shRafListe(s.k, ad);
+    const opts = izinli.map(function (d) { return '<option value="' + esc(d.id) + '"' + (d.id === s.depoId ? ' selected' : '') + '>' + esc(d.ad) + '</option>'; }).join('');
+    return '<div class="sh-satir' + (s.hata ? ' hata' : '') + '" data-shid="' + s.id + '">' +
+      '<div class="sh-ad"><b>' + esc(s.k.malzeme) + '</b><small>' + esc(s.k.stokKodu) + ' · ' + esc(s.k.birim || '—') + '</small></div>' +
+      '<label class="sh-h">' + i18nT(mod === 'TRANSFER' ? 'Kaynak depo' : 'Depo') + '<select class="sh-depo">' + opts + '</select></label>' +
+      '<label class="sh-h">' + i18nT('Raf') + '<span class="sh-rafkap"><input class="sh-raf mono" id="shRaf' + s.id + '" list="shRafL' + s.id + '" value="' + esc(s.raf) + '" placeholder="C-01-02" autocomplete="off" style="text-transform:uppercase"><datalist id="shRafL' + s.id + '">' +
+        raflar.map(function (r) { return '<option value="' + esc(r.raf) + '">' + esc(r.raf) + ' (' + fmt(r.miktar) + ')</option>'; }).join('') +
+      '</datalist><button type="button" class="btn btn-ghost btn-sm sh-tara" data-shscan="shRaf' + s.id + '" aria-label="' + i18nT('Raf okut') + '"><svg class="ic"><use href="#i-scan"/></svg></button></span></label>' +
+      '<div class="sh-h">' + i18nT('Mevcut') + '<b class="sh-mev">' + fmt(shMevcut(s)) + '</b></div>' +
+      '<div class="sh-h">' + i18nT('Miktar') + '<span class="sh-step"><button type="button" class="btn btn-ghost btn-sm" data-shdelta="-1" aria-label="−">−</button><input type="number" class="sh-mik" step="any" min="0" inputmode="decimal" value="' + esc(s.miktar) + '"><button type="button" class="btn btn-ghost btn-sm" data-shdelta="1" aria-label="+">+</button></span></div>' +
+      '<button type="button" class="sh-sil" data-shsil aria-label="' + i18nT('Satırı sil') + '" title="' + i18nT('Satırı sil') + '">✕</button>' +
+    '</div>';
+  }).join('') : '<div class="empty sh-bos"><svg class="ic"><use href="#i-' + info.ic + '"/></svg><span>' + i18nT('Malzeme arayıp ekleyin: kod, ad, barkod okutarak veya Son kullanılanlardan.') + '</span></div>';
+  const topM = SH.satir.reduce(function (t, s) { return t + (Number(s.miktar) || 0); }, 0);
+  $('shOzet').innerHTML = '<span><b>' + SH.satir.length + '</b> ' + i18nT('satır') + ' · ' + i18nT('toplam miktar') + ': <b>' + fmt(topM) + '</b></span>' +
+    (SH.satir.length ? '<button type="button" class="btn btn-ghost btn-sm" id="shTemizleBtn">' + i18nT('Listeyi temizle') + '</button>' : '');
+  const b = $('shKaydetBtn');
+  b.className = 'btn btn-block sh-kaydet ' + info.cls;
+  b.innerHTML = '<svg class="ic"><use href="#i-' + info.ic + '"/></svg> ' + i18nT(mod === 'GİRİŞ' ? 'Girişi Kaydet' : mod === 'ÇIKIŞ' ? 'Çıkışı Kaydet' : 'Transferi Kaydet') + ' <span class="kbd">Ctrl+Enter</span>';
+  $('shMasrafEtiket').firstChild.nodeValue = i18nT('Masraf Merkezi') + ' ';
+}
+function shOturumCiz() {
+  const k = $('shOturum'); if (!k) return;
+  k.innerHTML = SH.oturum.length ? SH.oturum.map(function (o) {
+    const i = SH_MOD[o.mod];
+    return '<div class="itemrow sh-ot ' + i.cls + '"><div><div class="nm"><svg class="ic"><use href="#i-' + i.ic + '"/></svg> ' + i18nT(i.ad) + ' · ' + esc(o.no) + '</div><div class="meta">' + esc(o.depo) + (o.hedef ? ' → ' + esc(o.hedef) : '') + ' · ' + o.kalem + ' ' + i18nT('satır') + ' · ' + fmt(o.miktar) + ' · ' + o.saat.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '</div></div><span class="pill ok">✓</span></div>';
+  }).join('') : '<div class="empty">' + i18nT('Bu oturumda henüz işlem yapılmadı.') + '</div>';
+}
+function shAcilis() { shSecenekDoldur(); shSonCiz(); shModSec(SH.mod); shOturumCiz(); }
+function shAc(mod, kart) {
+  goView('stokhareket'); shModSec(mod || SH.mod);
+  if (kart) shEkle(kart, mod || SH.mod);
+}
+// ── Arama ──
+let shTimer = null;
+async function shAraTetikle(hemen) {
+  clearTimeout(shTimer);
+  const q0 = $('shAra').value.trim(), kut = $('shAraSonuc');
+  if (!q0) { kut.style.display = 'none'; SH.bulunan = []; return; }
+  const calis = async function () {
+    try {
+      const q = await bkAramaDonustur(q0);
+      const r = await api('get-cards?q=' + encodeURIComponent(q) + '&pageSize=12');
+      if ($('shAra').value.trim() !== q0) return;
+      SH.bulunan = r.items || [];
+      if (hemen) {
+        const tam = SH.bulunan.filter(function (k) { return String(k.stokKodu).toUpperCase() === q.toUpperCase(); });
+        if (tam.length === 1 || SH.bulunan.length === 1) { const k = tam[0] || SH.bulunan[0]; $('shAra').value = ''; kut.style.display = 'none'; shEkle(k); return; }
+      }
+      kut.innerHTML = SH.bulunan.length ? SH.bulunan.map(function (k, i) {
+        return '<div class="itemrow sh-bul" data-shbul="' + i + '" role="option" tabindex="0"><div style="min-width:0"><div class="nm">' + esc(k.malzeme) + '</div><div class="meta">' + esc(k.stokKodu) + ' · ' + esc(k.birim || '') + ' · ' + i18nT('toplam') + ': ' + fmt(k.toplam) + '</div>' + depoDagilimHtml(k) + '</div><span class="sh-ekle"><svg class="ic"><use href="#i-plus"/></svg></span></div>';
+      }).join('') : '<div style="padding:10px 12px;font-size:13px;color:var(--muted)">' + i18nT('Sonuç yok.') + '</div>';
+      kut.style.display = 'block';
+    } catch (e) { kut.innerHTML = '<div style="padding:10px 12px;font-size:13px;color:var(--danger)">' + esc(e.message || 'Hata') + '</div>'; kut.style.display = 'block'; }
+  };
+  if (hemen) await calis(); else shTimer = setTimeout(calis, 300);
+}
+async function shTaramaUygula(deger, hedefId) {
+  deger = String(deger || '').trim(); if (!deger) return;
+  let c = null; try { c = await bkCoz(deger); } catch (e) {}
+  if (hedefId === 'shAra') {
+    if (c && (c.tip === 'URUN' || c.tip === 'KART') && c.kart) {
+      try { const k = await api('get-cards?stok_kodu=' + encodeURIComponent(c.kart.stokKodu)); if (k) { $('shAra').value = ''; $('shAraSonuc').style.display = 'none'; shEkle(k); toast(i18nT('Ürün seçildi: ') + k.malzeme); return; } } catch (e) { toast(e.message, true); return; }
+    }
+    if (c && c.tip === 'RAF') { const son = SH.satir[SH.satir.length - 1]; if (son) { son.raf = c.raf; shCiz(); toast(i18nT('Raf seçildi: ') + c.raf); } else toast(i18nT('Önce malzeme ekleyin.'), true); return; }
+    $('shAra').value = deger; shAraTetikle(true); return;
+  }
+  const id = Number(String(hedefId).replace('shRaf', '')), s = SH.satir.find(function (x) { return x.id === id; }); if (!s) return;
+  if (c && c.tip === 'RAF') { s.raf = c.raf; s.hata = false; shCiz(); toast(i18nT('Raf seçildi: ') + c.raf); }
+  else if (c && (c.tip === 'URUN' || c.tip === 'KART')) toast(i18nT('Bu bir ürün barkodu. Lütfen raf QR/barkodunu okutun.'), true);
+  else { s.raf = deger.toUpperCase(); shCiz(); }
+}
+// ── Kaydet ──
+async function shKaydet() {
+  if (SH.kaydediliyor) return;
+  const mod = SH.mod;
+  if (!SH.satir.length) { toast(i18nT('En az bir malzeme ekleyin.'), true); return; }
+  const masraf = $('shMasraf').value;
+  if (!masraf) { toast(i18nT('Masraf merkezi seçin.'), true); $('shMasraf').focus(); return; }
+  let hata = '';
+  const top = {};
+  SH.satir.forEach(function (s) {
+    s.hata = false;
+    const m = Number(s.miktar);
+    if (!(m > 0)) { s.hata = true; hata = hata || i18nT('Geçerli miktar girin.'); }
+    if (mod !== 'TRANSFER' && !String(s.raf || '').trim()) { s.hata = true; hata = hata || i18nT('Raf kodu girin.'); }
+    if (mod !== 'GİRİŞ') { const key = s.k.id + '|' + s.depoId; top[key] = (top[key] || 0) + (m || 0); }
+  });
+  if (mod !== 'GİRİŞ') SH.satir.forEach(function (s) {
+    if (top[s.k.id + '|' + s.depoId] > shDepoMiktar(s.k, shDepoAd(s.depoId)) + 1e-9) { s.hata = true; hata = hata || (i18nT('Yetersiz stok: ') + s.k.stokKodu + ' · ' + shDepoAd(s.depoId)); }
+  });
+  const hedef = $('shHedef').value;
+  if (mod === 'TRANSFER') {
+    if (!hedef) { toast(i18nT('Hedef depo seçin.'), true); $('shHedef').focus(); return; }
+    SH.satir.forEach(function (s) { if (s.depoId === hedef) { s.hata = true; hata = hata || i18nT('Kaynak ve hedef aynı olamaz.'); } });
+  }
+  if (hata) { shCiz(); toast(hata, true); const h = document.querySelector('#shSatirlar .sh-satir.hata'); if (h) h.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  const gruplar = {}; SH.satir.forEach(function (s) { (gruplar[s.depoId] = gruplar[s.depoId] || []).push(s); });
+  const teslim = $('shTeslim').value || null, teslimAd = teslim ? $('shTeslim').options[$('shTeslim').selectedIndex].text : null;
+  const fisNo = $('shFis').value.trim() || null, acik = $('shAcik').value.trim() || null;
+  SH.kaydediliyor = true; const btn = $('shKaydetBtn'); btn.disabled = true;
+  const sorun = [];
+  for (const depoId of Object.keys(gruplar)) {
+    const sat = gruplar[depoId], topM = sat.reduce(function (t, s) { return t + Number(s.miktar); }, 0);
+    try {
+      let no;
+      if (mod === 'TRANSFER') {
+        const r = await api('warehouse-transfer-batch', { method: 'POST', body: {
+          kaynak_depo_id: depoId, hedef_depo_id: hedef, masraf_merkezi_id: masraf, ek_masraf_merkezi: null, aciklama: acik,
+          durum: ($('irDurum') || {}).value || 'Tamamlandı / Completed', talep_eden_departman_id: null, talep_eden_personel_id: teslim,
+          tasiyici_firma: null, arac_plakasi: null, sofor_adi: null, teslim_alan_personel: teslimAd,
+          items: sat.map(function (s) { return { stokKodu: s.k.stokKodu, miktar: Number(s.miktar), aciklama: null }; })
+        }});
+        no = i18nT('İrsaliye #') + r.transferNo;
+      } else {
+        const r = await api('bulk-movement', { method: 'POST', body: { action: 'fis', tip: mod, depo_id: depoId,
+          items: sat.map(function (s) { return { stok_kodu: s.k.stokKodu, miktar: Number(s.miktar), raf: String(s.raf).trim().toUpperCase(), masraf_merkezi_id: masraf, teslim_alan_personel_id: teslim, talep_fis_no: fisNo, aciklama: acik }; }) } });
+        no = (appLang === 'en' ? 'Slip #' : 'Fiş #') + r.fisNo;
+      }
+      SH.satir = SH.satir.filter(function (x) { return sat.indexOf(x) < 0; });
+      SH.oturum.unshift({ mod: mod, no: no, kalem: sat.length, miktar: topM, depo: shDepoAd(depoId), hedef: mod === 'TRANSFER' ? shDepoAd(hedef) : '', saat: new Date() });
+    } catch (e) { sat.forEach(function (s) { s.hata = true; }); sorun.push(shDepoAd(depoId) + ': ' + e.message); }
+  }
+  SH.kaydediliyor = false; btn.disabled = false;
+  shCiz(); shOturumCiz();
+  if (sorun.length) toast(sorun.join(' | '), true);
+  else { toast(i18nT('✅ İşlem kaydedildi.') + ' ' + SH.oturum[0].no); $('shAcik').value = ''; $('shFis').value = ''; }
+  try { tpFisYukle(); } catch (e) {}
+}
+(function () {
+  const v = $('view-stokhareket');
+  $('shMod').addEventListener('click', function (e) { const b = e.target.closest('[data-shmod]'); if (b) shModSec(b.dataset.shmod); });
+  $('shAra').addEventListener('input', function () { shAraTetikle(false); });
+  $('shAra').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); shAraTetikle(true); } else if (e.key === 'Escape') $('shAraSonuc').style.display = 'none'; });
+  $('shAraSonuc').addEventListener('click', function (e) { const r = e.target.closest('[data-shbul]'); if (!r) return; const k = SH.bulunan[Number(r.dataset.shbul)]; $('shAra').value = ''; $('shAraSonuc').style.display = 'none'; if (k) shEkle(k); });
+  $('shAraSonuc').addEventListener('keydown', function (e) { if (e.key === 'Enter') { const r = e.target.closest('[data-shbul]'); if (r) r.click(); } });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#shAra') && !e.target.closest('#shAraSonuc')) $('shAraSonuc').style.display = 'none'; });
+  $('shAraTara').addEventListener('click', function () { openScanner('shAra').catch(function (x) { toast(String(x && x.message || x), true); }); });
+  $('shSon').addEventListener('click', async function (e) { const b = e.target.closest('[data-shson]'); if (!b) return; try { const k = await api('get-cards?stok_kodu=' + encodeURIComponent(b.dataset.shson)); if (k) shEkle(k); } catch (x) { toast(x.message, true); } });
+  const sat = $('shSatirlar');
+  const satirOf = function (el) { const r = el.closest('[data-shid]'); return r ? SH.satir.find(function (s) { return s.id === Number(r.dataset.shid); }) : null; };
+  sat.addEventListener('input', function (e) {
+    const s = satirOf(e.target); if (!s) return; s.hata = false; e.target.closest('.sh-satir').classList.remove('hata');
+    if (e.target.classList.contains('sh-mik')) { s.miktar = e.target.value; shOzetGuncelle(); }
+    else if (e.target.classList.contains('sh-raf')) { s.raf = e.target.value.toUpperCase(); shMevcutGuncelle(s); }
+  });
+  sat.addEventListener('change', function (e) {
+    const s = satirOf(e.target); if (!s) return;
+    if (e.target.classList.contains('sh-depo')) { s.depoId = e.target.value; s.raf = shVarsayilanRaf(s.k, s.depoId, SH.mod); s.hata = false; shCiz(); }
+  });
+  sat.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList.contains('sh-raf')) { e.preventDefault(); const s = satirOf(e.target); if (s) shTaramaUygula(e.target.value, 'shRaf' + s.id); }
+    else if (e.key === 'Enter' && e.target.classList.contains('sh-mik')) { e.preventDefault(); $('shAra').focus(); }
+  });
+  sat.addEventListener('click', function (e) {
+    const s = satirOf(e.target); if (!s) return;
+    const d = e.target.closest('[data-shdelta]');
+    if (d) { const inp = d.parentElement.querySelector('.sh-mik'); const y = Math.max(0, (Number(inp.value) || 0) + Number(d.dataset.shdelta)); inp.value = y; s.miktar = y; s.hata = false; shOzetGuncelle(); return; }
+    if (e.target.closest('[data-shsil]')) { SH.satir = SH.satir.filter(function (x) { return x !== s; }); shCiz(); return; }
+    const t = e.target.closest('[data-shscan]'); if (t) openScanner(t.dataset.shscan).catch(function (x) { toast(String(x && x.message || x), true); });
+  });
+  $('shOzet').addEventListener('click', function (e) { if (e.target.closest('#shTemizleBtn') && confirm(i18nT('Liste temizlensin mi?'))) { SH.satir = []; shCiz(); } });
+  $('shKaydetBtn').addEventListener('click', shKaydet);
+  v.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); shKaydet(); } });
+})();
+function shOzetGuncelle() {
+  const topM = SH.satir.reduce(function (t, s) { return t + (Number(s.miktar) || 0); }, 0);
+  const o = $('shOzet').firstChild; if (o) o.innerHTML = '<b>' + SH.satir.length + '</b> ' + i18nT('satır') + ' · ' + i18nT('toplam miktar') + ': <b>' + fmt(topM) + '</b>';
+}
 
 // ── İrsaliye / Toplu Transfer (yeni, kalem kalem) ────────────────────────
 let irKalemler = [], irSeciliKart = null, irAramaTimer = null;
@@ -5856,11 +6410,10 @@ async function bkKartAc(stokKodu) {
 }
 // Giriş/Çıkış fişi ekranına: seçili ürün ve/veya raf ile geç
 async function bkHareketeGit(tip, kod, raf) {
-  goView('hareket');
-  const radyo = document.querySelector('input[name="tpTip"][value="' + (tip === 'cikis' ? 'ÇIKIŞ' : 'GİRİŞ') + '"]');
-  if (radyo) { radyo.checked = true; radyo.dispatchEvent(new Event('change', { bubbles: true })); }
-  if (kod) { try { const k = await api('get-cards?stok_kodu=' + encodeURIComponent(kod)); if (k) tpKartSec(k); } catch (e) { toast(e.message, true); } }
-  if (raf) $('tpRaf').value = raf;
+  let k = null;
+  if (kod) { try { k = await api('get-cards?stok_kodu=' + encodeURIComponent(kod)); } catch (e) { toast(e.message, true); } }
+  shAc(tip === 'cikis' ? 'ÇIKIŞ' : 'GİRİŞ', k);
+  if (raf && SH.satir.length) { SH.satir[SH.satir.length - 1].raf = String(raf).toUpperCase(); shCiz(); }
 }
 document.addEventListener('click', function(e) {
   const el = e.target.closest('[data-bk-act]');
@@ -5874,8 +6427,9 @@ document.addEventListener('click', function(e) {
 // ── Taranan/okutulan değerin alana işlenmesi ───────────────────────────────
 // Kamera taraması ve USB/Bluetooth barkod okuyucu (Enter ile biten giriş) aynı yolu kullanır.
 const BK_STOK_ALANLARI = ['rfKod', 'hzKod', 'dbKod', 'tpDogrulamaKod', 'tlAramaKod'];
-const BK_RAF_ALANLARI = ['tpRaf', 'rfHedef'];
+const BK_RAF_ALANLARI = ['tpRaf', 'rfHedef', 'kpRafIn', 'kpIsRaf'];
 async function bkTaramaUygula(deger, hedefId) {
+  if (hedefId === 'shAra' || /^shRaf\d+$/.test(hedefId)) return shTaramaUygula(deger, hedefId);
   const hedef = $(hedefId); if (!hedef) return;
   deger = String(deger || '').trim();
   let yeni = deger, tutuldu = false, c = null;
@@ -9906,6 +10460,7 @@ const KISAYOL = (function () {
     karekod:       { ara: '#krfQ', tabloAra: '#krfQ' },
     kritik:        { yenile: '#krYenileBtn' },
     raf:           { ara: '#rfListeAra', tabloAra: '#rfListeAra', depo: ['#rfDepo', '#rfAutoDepo'], yenile: function () { rfListeCiz(); return true; }, yeni: { odak: '#rfYeniKod' }, kaydet: ['#rfEkleBtn', '#rfAtaBtn', '#rfAutoBtn'] },
+    stokhareket:   { ara: '#shAra', depo: ['#shMasraf', '#shHedef'], kaydet: ['#shKaydetBtn'], sepet: function () { return sepetOku(function () { return SH.satir; }); } },
     hareket:       { ara: '#tpAramaKod', depo: ['#tpDepo', '#tpRaf'], yenile: '#tpFisYenileBtn', duzenle: { satir: '#tpFisListe .fis-satir', tikla: '[data-tpfisgor]' }, yeni: { odak: '#tpAramaKod' }, kaydet: ['#tpBtn'], sepet: function () { return sepetOku(function () { return tpKalemler; }); } },
     toplu:         { ara: '#tbRows', depo: ['#tbDepo'], kaydet: ['#tbBtn'] },
     irsaliye:      { ara: '#irAramaKod', depo: ['#irKaynak', '#irHedef'], yenile: '#irArsivYenileBtn', yeni: { odak: '#irAramaKod' }, kaydet: ['#irBtn'], sepet: function () { return sepetOku(function () { return irKalemler; }); } },
@@ -10044,7 +10599,7 @@ const KISAYOL = (function () {
     const su = ekran();
     if (su && su !== v && ekranKirli(su) && !onayla()) return true;
     goView(v);
-    if (tip) { const r = q('input[name="tpTip"][value="' + tip + '"]'); if (r && !r.checked) r.click(); }
+    if (tip) { if (v === 'stokhareket') shModSec(tip); else { const r = q('input[name="tpTip"][value="' + tip + '"]'); if (r && !r.checked) r.click(); } }
     // Odak bir metin alanına KOYULMAZ: aksi halde art arda ikinci bir Alt+harf kısayolu 'yazarken tetiklenmez' kuralı yüzünden çalışmazdı. Aramaya F3 ile geçilir.
     if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
     return true;
@@ -10147,8 +10702,8 @@ const KISAYOL = (function () {
     { id: 'tabloara', tus: 'Ctrl+f',       etiket: 'Ctrl + F',  grup: 'genel', girdide: true,  modalda: false, harita: 'tabloAra', ac: L('Mevcut tabloda/listede arama yapar (ekranda yoksa tarayıcı araması çalışır).', 'Searches the current table/list (the browser find applies if the screen has none).'), calistir: F.tabloAra },
     { id: 'geri',    tus: 'Alt+ArrowLeft', etiket: 'Alt + ←',   grup: 'genel', girdide: false, modalda: false, harita: null,   ac: L('Önceki ekrana döner.', 'Returns to the previous screen.'), calistir: F.geri, hep: true },
     { id: 'genelara', tus: '/',            etiket: '/',         grup: 'genel', girdide: false, modalda: false, harita: null,   ac: L('Genel aramaya odaklanır (var olan kısayol).', 'Focuses the global search (existing shortcut).'), calistir: F.genelAra },
-    { id: 'giris',   tus: 'Alt+g',         etiket: 'Alt + G',   grup: 'depo',  girdide: false, modalda: false, hedef: 'hareket',   ac: L('Malzeme giriş ekranını açar.', 'Opens the material receipt (goods in) screen.'), calistir: function () { return ekranGit('hareket', 'GİRİŞ'); } },
-    { id: 'cikis',   tus: 'Alt+ç',         etiket: 'Alt + Ç',   grup: 'depo',  girdide: false, modalda: false, hedef: 'hareket',   ac: L('Malzeme çıkış ekranını açar.', 'Opens the material issue (goods out) screen.'), calistir: function () { return ekranGit('hareket', 'ÇIKIŞ'); } },
+    { id: 'giris',   tus: 'Alt+g',         etiket: 'Alt + G',   grup: 'depo',  girdide: false, modalda: false, hedef: 'stokhareket',   ac: L('Malzeme giriş ekranını açar.', 'Opens the material receipt (goods in) screen.'), calistir: function () { return ekranGit('stokhareket', 'GİRİŞ'); } },
+    { id: 'cikis',   tus: 'Alt+ç',         etiket: 'Alt + Ç',   grup: 'depo',  girdide: false, modalda: false, hedef: 'stokhareket',   ac: L('Malzeme çıkış ekranını açar.', 'Opens the material issue (goods out) screen.'), calistir: function () { return ekranGit('stokhareket', 'ÇIKIŞ'); } },
     { id: 'zimmet',  tus: 'Alt+z',         etiket: 'Alt + Z',   grup: 'depo',  girdide: false, modalda: false, hedef: 'stokzimmet', ac: L('Malzeme zimmet ekranını açar.', 'Opens the material custody (zimmet) screen.'), calistir: function () { return ekranGit('stokzimmet', null); } },
     { id: 'transfer', tus: 'Alt+t',        etiket: 'Alt + T',   grup: 'depo',  girdide: false, modalda: false, hedef: 'irsaliye',  ac: L('Depolar arası transfer ekranını açar.', 'Opens the warehouse-to-warehouse transfer screen.'), calistir: function () { return ekranGit('irsaliye', null); } },
     { id: 'sorgu',   tus: 'Alt+r',         etiket: 'Alt + R',   grup: 'depo',  girdide: false, modalda: false, hedef: 'ara',       ac: L('Stok ve raf sorgulama ekranını (Stok Kartları) açar.', 'Opens the stock and shelf lookup screen (Stock Cards).'), calistir: function () { return ekranGit('ara', null); } }
@@ -10323,13 +10878,14 @@ document.querySelectorAll('.tabbar .tab[data-tab]').forEach(function(t){ t.addEv
 $('tabMenu').addEventListener('click', function(){ kayanMenuAc(); });
 function hizliSheetAc() {
   const items = [
-    { v: 'hareket', t: 'Giriş / Çıkış', s: 'Stok giriş veya çıkış fişi', ic: 'arrows', c: 'st-fazla', depo: true },
-    { v: 'hizli', t: 'Hızlı Çıkış', s: 'Tek malzemeyi hızlıca çıkar', ic: 'bolt', c: 'st-kritik', depo: true },
+    { v: 'stokhareket', m: 'GİRİŞ', t: 'Stok Girişi', s: 'Çoklu satır, depo ve raf otomatik', ic: 'in', c: 'st-fazla', depo: true },
+    { v: 'stokhareket', m: 'ÇIKIŞ', t: 'Stok Çıkışı', s: 'Çoklu satır, depo ve raf otomatik', ic: 'out', c: 'st-kritik', depo: true },
+    { v: 'stokhareket', m: 'TRANSFER', t: 'Depolar Arası Transfer', s: 'Kaynaktan hedef depoya', ic: 'arrows', c: 'st-primary', depo: true },
     { v: 'talep', t: 'Depo Malzeme Talebi', s: 'Depodan malzeme talep et', ic: 'clip', c: 'st-talep' },
     { v: 'karekod', t: 'Karekod / Raf', s: 'Raf veya QR ile malzeme bul', ic: 'scan', c: 'st-primary' }
   ].filter(function(x){ return izinVarMi(x.v) && !(x.depo && state.rol === 'departman'); });
   $('hizliList').innerHTML = items.map(function(x){
-    return '<button class="' + x.c + '" data-hizli="' + x.v + '"><span class="ico"><svg class="ic"><use href="#i-' + x.ic + '"/></svg></span><span>' + x.t + '<small>' + x.s + '</small></span></button>';
+    return '<button class="' + x.c + '" data-hizli="' + x.v + '" data-hizli-mod="' + (x.m || '') + '"><span class="ico"><svg class="ic"><use href="#i-' + x.ic + '"/></svg></span><span>' + x.t + '<small>' + x.s + '</small></span></button>';
   }).join('') || '<div class="empty">Kullanılabilir işlem yok.</div>';
   $('hizliSheet').classList.add('on');
 }
@@ -10337,7 +10893,7 @@ function hizliSheetKapat() { $('hizliSheet').classList.remove('on'); }
 $('tabHizli').addEventListener('click', hizliSheetAc);
 $('hizliSheet').addEventListener('click', function(e){
   if (e.target.classList.contains('bd')) { hizliSheetKapat(); return; }
-  const b = e.target.closest('[data-hizli]'); if (b) { hizliSheetKapat(); goView(b.dataset.hizli); }
+  const b = e.target.closest('[data-hizli]'); if (b) { hizliSheetKapat(); if (b.dataset.hizliMod) shAc(b.dataset.hizliMod); else goView(b.dataset.hizli); }
 });
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape') { hizliSheetKapat(); uiPopKapat(); kayanMenuyuKapat(); }
@@ -10346,10 +10902,17 @@ document.addEventListener('keydown', function(e){
 
 // Genel arama: Stok Kartları ekranında aranır
 let gqTimer = null;
-function genelAra() {
+async function genelAra() {
   const q = $('gQ').value.trim(); if (!q) return;
+  // Raf kodu (örn. B-03-02) → raf ekranı
+  if (/^[A-Za-zÇĞİÖŞÜçğıöşü]{1,3}-\d{1,3}(-\d{1,3})?$/.test(q) && izinVarMi('karekod')) { goView('karekod'); $('krfQ').value = q.toUpperCase(); $('krfQ').dispatchEvent(new Event('input', { bubbles: true })); return; }
   if (!izinVarMi('ara')) { toast('Stok kartlarına erişim yetkiniz yok.', true); return; }
-  goView('ara'); $('araQ').value = q; araYukle(true);
+  ARA_CHIP = 'all'; $('araDurum').value = ''; araChipCiz();
+  goView('ara'); $('araQ').value = q; await araYukle(true);
+  // Kart bulunamadıysa personel / zimmet kayıtlarında ara
+  if (!(window._araItems || []).length && izinVarMi('zimmetler')) {
+    try { const tum = await zimmetVeriGetir(), f = zimmetFold(q); if (tum.some(function (z) { return zimmetAramaMetni(z).indexOf(f) >= 0; })) { goView('zimmetler'); kpDoldur('zmAra', q); toast(i18nT('Zimmet kayıtlarında bulundu.')); } } catch (e) {}
+  }
 }
 $('gQ').addEventListener('keydown', function(e){ if (e.key === 'Enter') { clearTimeout(gqTimer); genelAra(); } });
 $('gQ').addEventListener('input', function(){ clearTimeout(gqTimer); if (this.value.trim().length >= 3) gqTimer = setTimeout(genelAra, 700); });
