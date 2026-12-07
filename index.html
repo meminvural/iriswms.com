@@ -630,6 +630,14 @@ details.tp-form[open] summary{margin-bottom:10px}
 @media (min-width:720px) and (max-width:1099.98px){.navgrp+.navgrp{border-top-color:color-mix(in srgb,var(--gc) 45%,transparent)}}
 @media (min-width:1100px){:root.collapsed .navgrp+.navgrp{border-top-color:color-mix(in srgb,var(--gc) 45%,transparent)}}
 
+/* ===== 14. ÇATI EKRAN SEKMELERİ (V02.20) ===== */
+.hubbar{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:0 0 2px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.hubbar[hidden]{display:none!important}
+.hubtab{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink-2,var(--muted));background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.hubtab:hover{color:var(--ink)}
+.hubtab.on{color:var(--primary);border-bottom-color:var(--primary)}
+.hubtab:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;border-radius:8px}
+
 /* ===== 12. KLAVYE KISAYOLLARI (V02.06): yardim penceresi, secili satir, ust cubuk dugmesi ===== */
 .ks-ort{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,13,26,.58);backdrop-filter:blur(2px)}
 .ks-kutu{width:min(980px,100%);max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 20px 20px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
@@ -901,49 +909,26 @@ body.sz-acik .sz-backdrop{display:block}
       <div class="navgrp" data-grp="depo" data-varsayilan="acik">
         <button type="button" class="navsec navhead" aria-expanded="true"><span>Depo</span><svg class="ic chev"><use href="#i-right"/></svg></button>
         <div class="navitems">
-          <a data-view="pano" class="active"><svg class="ic"><use href="#i-dash"/></svg><span class="lbl">KPI &amp; Pano</span></a>
-          <a data-view="ara"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">Stok Kartları</span></a>
-          <a data-view="hareket" class="depoOnly"><svg class="ic"><use href="#i-arrows"/></svg><span class="lbl">Giriş / Çıkış</span></a>
-          <a data-view="talep"><svg class="ic"><use href="#i-clip"/></svg><span class="lbl">Depo Malzeme Talebi</span><span class="badge" id="navTalepRozet" hidden></span></a>
-          <a data-view="irsaliye" class="depoOnly"><svg class="ic"><use href="#i-truck"/></svg><span class="lbl">Toplu Transfer / İrsaliye</span></a>
-          <a data-view="sayim" class="depoOnly"><svg class="ic"><use href="#i-count"/></svg><span class="lbl">Sayım</span></a>
-          <a data-view="hizli" class="depoOnly"><svg class="ic"><use href="#i-bolt"/></svg><span class="lbl">Hızlı Çıkış</span></a>
-          <a data-view="karekod"><svg class="ic"><use href="#i-scan"/></svg><span class="lbl">Karekod / Raf</span></a>
-          <a data-view="etiket"><svg class="ic"><use href="#i-tag"/></svg><span class="lbl">Stok Etiketi</span></a>
+          <a data-view="pano" class="active"><svg class="ic"><use href="#i-dash"/></svg><span class="lbl">Ana Sayfa</span></a>
+          <a data-view="ara" data-uyeler="etiket,yenikart"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">Stok Kartları</span></a>
+          <a data-view="hareket" class="depoOnly" data-uyeler="hizli,toplu"><svg class="ic"><use href="#i-arrows"/></svg><span class="lbl">Stok Hareketleri</span></a>
+          <a data-view="karekod" data-uyeler="raf"><svg class="ic"><use href="#i-scan"/></svg><span class="lbl">Raf &amp; Lokasyon</span></a>
+          <a data-view="irsaliye" class="depoOnly" data-uyeler="sayim"><svg class="ic"><use href="#i-truck"/></svg><span class="lbl">Transfer &amp; Sayım</span></a>
+          <a data-view="talep" data-uyeler="satinalma"><svg class="ic"><use href="#i-clip"/></svg><span class="lbl">Talepler</span><span class="badge" id="navTalepRozet" hidden></span></a>
           <a data-view="kritik"><svg class="ic"><use href="#i-alert"/></svg><span class="lbl">Kritik Stok</span></a>
-          <a data-view="satinalma" class="depoOnly"><svg class="ic"><use href="#i-cart"/></svg><span class="lbl">Satın Alma Talepleri</span></a>
         </div>
       </div>
       <div class="navgrp depoOnly" data-grp="zimmet" data-varsayilan="acik">
         <button type="button" class="navsec navhead" aria-expanded="true"><span>Zimmet ve hasar</span><svg class="ic chev"><use href="#i-right"/></svg></button>
         <div class="navitems">
-          <a data-view="stokzimmet" class="depoOnly"><svg class="ic"><use href="#i-user"/></svg><span class="lbl">Malzeme Zimmet</span></a>
-          <a data-view="demirbas" class="depoOnly"><svg class="ic"><use href="#i-tag"/></svg><span class="lbl">Demirbaşlar</span></a>
-          <a data-view="zimmetler" class="depoOnly"><svg class="ic"><use href="#i-idcard"/></svg><span class="lbl">Zimmet Kayıtları</span></a>
-          <a data-view="zimmetraporlar" class="depoOnly"><svg class="ic"><use href="#i-chart"/></svg><span class="lbl">Zimmet Raporları</span></a>
-          <a data-view="zimmetkontrol" class="depoOnly"><svg class="ic"><use href="#i-folder"/></svg><span class="lbl">Zimmet Kontrol</span></a>
-          <a data-view="hasarkesinti" class="depoOnly"><svg class="ic"><use href="#i-hardhat"/></svg><span class="lbl">Hasar &amp; Kesinti</span></a>
+          <a data-view="stokzimmet" class="depoOnly" data-uyeler="demirbas,zimmetler,zimmetkontrol,hasarkesinti,zimmetraporlar"><svg class="ic"><use href="#i-user"/></svg><span class="lbl">Zimmet Merkezi</span></a>
         </div>
       </div>
       <div class="navgrp" data-grp="yonetim" data-varsayilan="acik">
         <button type="button" class="navsec navhead" aria-expanded="true"><span>Yönetim</span><svg class="ic chev"><use href="#i-right"/></svg></button>
         <div class="navitems">
-          <a data-view="raporlar"><svg class="ic"><use href="#i-chart"/></svg><span class="lbl">Raporlar</span></a>
-          <a data-view="formlar"><svg class="ic"><use href="#i-filetext"/></svg><span class="lbl">Formlar</span></a>
-          <a data-view="raf" class="adminOnly"><svg class="ic"><use href="#i-rack"/></svg><span class="lbl">Raf Yönetimi</span></a>
-          <a data-view="toplu" class="adminOnly"><svg class="ic"><use href="#i-layers"/></svg><span class="lbl">Toplu Giriş / Çıkış</span></a>
-          <a data-view="kullanicilar" class="adminOnly"><svg class="ic"><use href="#i-users"/></svg><span class="lbl">Kullanıcılar</span></a>
-          <a data-view="ayarlar" class="adminOnly"><svg class="ic"><use href="#i-sliders"/></svg><span class="lbl">Ayarlar</span></a>
-        </div>
-      </div>
-      <div class="navgrp adminOnly" data-grp="sistem" data-varsayilan="kapali">
-        <button type="button" class="navsec navhead" aria-expanded="true"><span>Sistem</span><svg class="ic chev"><use href="#i-right"/></svg></button>
-        <div class="navitems">
-          <a data-view="araclar" class="adminOnly"><svg class="ic"><use href="#i-wrench"/></svg><span class="lbl">Araçlar</span></a>
-          <a data-view="duzeltme" class="adminOnly"><svg class="ic"><use href="#i-edit"/></svg><span class="lbl">Kayıt Düzeltme</span></a>
-          <a data-view="veriindirme" class="adminOnly"><svg class="ic"><use href="#i-in"/></svg><span class="lbl">Veri İndirme</span></a>
-          <a data-view="denetim" class="adminOnly"><svg class="ic"><use href="#i-filetext"/></svg><span class="lbl">Sistem Kayıtları</span></a>
-          <a data-view="aktivitekaydi" class="superAdminOnly"><svg class="ic"><use href="#i-lock"/></svg><span class="lbl">Aktivite Kaydı</span></a>
+          <a data-view="raporlar" data-uyeler="formlar,veriindirme"><svg class="ic"><use href="#i-chart"/></svg><span class="lbl">Raporlar &amp; Formlar</span></a>
+          <a data-view="kullanicilar" class="adminOnly" data-uyeler="ayarlar,duzeltme,denetim,araclar,aktivitekaydi"><svg class="ic"><use href="#i-sliders"/></svg><span class="lbl">Yönetim</span></a>
         </div>
       </div>
     </div>
@@ -997,6 +982,7 @@ body.sz-acik .sz-backdrop{display:block}
       </div>
     </div>
     <main>
+      <div class="hubbar" id="hubBar" hidden role="tablist" aria-label="Ekran sekmeleri"></div>
 
       
 <section class="view active" id="view-pano">
@@ -2869,7 +2855,8 @@ async function boot() {
   document.body.classList.toggle('is-super-admin', !!state.superAdmin);
   // Kisitli kullanicilar icin: erisimi olmayan menu linklerini gizle
   document.querySelectorAll('.nav a[data-view]').forEach(function(a){
-    a.style.display = izinVarMi(a.dataset.view) ? '' : 'none';
+    const uy = [a.dataset.view].concat((a.dataset.uyeler || '').split(',').filter(Boolean));
+    a.style.display = uy.some(izinVarMi) ? '' : 'none';
   });
   navGruplariGuncelle();
   ['tbDepo','syDepo','rfDepo','rfAutoDepo','hzDepo','tpDepo','irKaynak','irHedef','rpDepo','tlDepo','hgIslemDepo'].forEach(id => fillSelect($(id), state.settings.depolar, 'ad'));
@@ -3033,27 +3020,28 @@ i18nStartObserver();
 // ==================== /I18N ENGINE ====================
 
 const I18N_NAV = {
-  pano: { tr:'📊 KPI & Pano', en:'📊 KPI & Dashboard' },
+  pano: { tr:'🏠 Ana Sayfa', en:'🏠 Home' },
   ara: { tr:'📦 Stok Kartları', en:'📦 Stock Cards' },
-  karekod: { tr:'🔎 Karekod / Raf', en:'🔎 Barcode / Shelf' },
+  karekod: { tr:'📍 Raf & Lokasyon', en:'📍 Shelf & Location' },
   etiket: { tr:'🏷️ Stok Etiketi', en:'🏷️ Stock Label' },
   kritik: { tr:'⚠️ Kritik Stok', en:'⚠️ Critical Stock' },
   raf: { tr:'🏷️ Raf Yönetimi', en:'🏷️ Shelf Management' },
-  hareket: { tr:'↔️ Giriş / Çıkış', en:'↔️ Stock In / Out' },
+  hareket: { tr:'↔️ Stok Hareketleri', en:'↔️ Stock Movements' },
   toplu: { tr:'📑 Toplu İşlem', en:'📑 Bulk Operations' },
-  irsaliye: { tr:'🚚 Toplu Transfer / İrsaliye', en:'🚚 Batch Transfer / Waybill' },
-  talep: { tr:'📋 Depo Malzeme Talebi', en:'📋 Warehouse Material Request' },
+  irsaliye: { tr:'🚚 Transfer & Sayım', en:'🚚 Transfer & Count' },
+  talep: { tr:'📋 Talepler', en:'📋 Requests' },
   sayim: { tr:'🧮 Sayım', en:'🧮 Stock Count' },
   hizli: { tr:'⚡ Hızlı Çıkış', en:'⚡ Quick Exit' },
-  raporlar: { tr:'📈 Raporlar', en:'📈 Reports' },
-  kullanicilar: { tr:'👤 Kullanıcılar', en:'👤 Users' },
+  raporlar: { tr:'📈 Raporlar & Formlar', en:'📈 Reports & Forms' },
+  stokzimmet: { tr:'🧰 Zimmet Merkezi', en:'🧰 Custody Center' },
+  kullanicilar: { tr:'⚙️ Yönetim', en:'⚙️ Administration' },
   ayarlar: { tr:'⚙️ Ayarlar', en:'⚙️ Settings' },
   araclar: { tr:'🛠️ Araçlar', en:'🛠️ Tools' }
 };
 const I18N_TITLE = {
-  pano:{tr:'KPI & Pano',en:'KPI & Dashboard'}, ara:{tr:'Stok Kartları',en:'Stock Cards'}, karekod:{tr:'Karekod / Raf',en:'Barcode / Shelf'},
+  pano:{tr:'Ana Sayfa',en:'Home'}, ara:{tr:'Stok Kartları',en:'Stock Cards'}, karekod:{tr:'Karekod / Raf',en:'Barcode / Shelf'},
   kritik:{tr:'Kritik Stok',en:'Critical Stock'}, raf:{tr:'Raf Yönetimi',en:'Shelf Management'},
-  hareket:{tr:'Giriş / Çıkış',en:'Stock In / Out'}, formlar:{tr:'Formlar',en:'Forms'}, toplu:{tr:'Toplu İşlem',en:'Bulk Operations'},
+  hareket:{tr:'Stok Hareketleri',en:'Stock Movements'}, formlar:{tr:'Formlar',en:'Forms'}, toplu:{tr:'Toplu İşlem',en:'Bulk Operations'},
   irsaliye:{tr:'Toplu Transfer / İrsaliye',en:'Batch Transfer / Waybill'},
   talep:{tr:'Depo Malzeme Talebi',en:'Warehouse Material Request'}, sayim:{tr:'Sayım',en:'Stock Count'}, hizli:{tr:'Hızlı Çıkış',en:'Quick Exit'},
   raporlar:{tr:'Raporlar',en:'Reports'}, yenikart:{tr:'Yeni Stok Kartı',en:'New Stock Card'},
@@ -3099,14 +3087,36 @@ if ($('langEnLogin')) $('langEnLogin').addEventListener('click', function(){ app
 applyLang(appLang); // kayitli dil tercihini giris ekranina da hemen uygula
 
 const TITLES = {
-  pano:'KPI & Pano', ara:'Stok Kartları', karekod:'Karekod / Raf', etiket:'Stok Etiketi', kritik:'Kritik Stok', raf:'Raf Yönetimi',
-  hareket:'Giriş / Çıkış', formlar:'Formlar', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye',
+  pano:'Ana Sayfa', ara:'Stok Kartları', karekod:'Karekod / Raf', etiket:'Stok Etiketi', kritik:'Kritik Stok', raf:'Raf Yönetimi',
+  hareket:'Stok Hareketleri', formlar:'Formlar', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye',
   talep:'Depo Malzeme Talebi', sayim:'Sayım', hizli:'Hızlı Çıkış', raporlar:'Raporlar', yenikart:'Yeni Stok Kartı',
   demirbas:'Demirbaşlar', zimmetler:'Zimmet Kayıtları', zimmetraporlar:'Zimmet Raporları', zimmetkontrol:'Zimmet Kontrol', hasarkesinti:'Hasar & Kesinti',
   aktivitekaydi:'Aktivite Kaydı',
   kullanicilar:'Kullanıcılar', ayarlar:'Ayarlar', araclar:'Araçlar', duzeltme:'Kayıt Düzeltme', denetim:'Sistem Kayıtları', satinalma:'Satın Alma Talepleri',
   stokzimmet:'Malzeme Zimmetle', veriindirme:'Veri İndirme'
 };
+// ── ÇATI EKRANLAR (V02.20): 28 menü → 11 başlık; eski ekranlar sekme olarak korunur ─────────
+const HUBLAR = [
+  { ana: 'ara', sek: [['ara','Kartlar',''],['etiket','Stok Etiketi','']] },
+  { ana: 'hareket', sek: [['hareket','Giriş / Çıkış','depoOnly'],['hizli','Hızlı Çıkış','depoOnly'],['toplu','Toplu İşlem','adminOnly']] },
+  { ana: 'karekod', sek: [['karekod','Raf Ara / Tara',''],['raf','Raf Yönetimi','adminOnly']] },
+  { ana: 'irsaliye', sek: [['irsaliye','Transfer / İrsaliye','depoOnly'],['sayim','Sayım','depoOnly']] },
+  { ana: 'talep', sek: [['talep','Depo Malzeme Talebi',''],['satinalma','Satın Alma Talepleri','depoOnly']] },
+  { ana: 'stokzimmet', sek: [['zimmetler','Zimmet Kayıtları','depoOnly'],['stokzimmet','Malzeme Zimmetle','depoOnly'],['demirbas','Demirbaşlar','depoOnly'],['zimmetkontrol','Kontrol','depoOnly'],['hasarkesinti','Hasar & Kesinti','depoOnly'],['zimmetraporlar','Raporlar','depoOnly']] },
+  { ana: 'raporlar', sek: [['raporlar','Raporlar',''],['formlar','Formlar',''],['veriindirme','Veri İndirme','adminOnly']] },
+  { ana: 'kullanicilar', sek: [['kullanicilar','Kullanıcılar','adminOnly'],['ayarlar','Ayarlar','adminOnly'],['duzeltme','Kayıt Düzeltme','adminOnly'],['denetim','Sistem Kayıtları','adminOnly'],['araclar','Araçlar','adminOnly'],['aktivitekaydi','Aktivite Kaydı','superAdminOnly']] }
+];
+const HUB_ANA = {}; HUBLAR.forEach(function (h) { h.sek.forEach(function (t) { HUB_ANA[t[0]] = h.ana; }); }); HUB_ANA.yenikart = 'ara';
+function hubBarCiz(name) {
+  const bar = document.getElementById('hubBar'); if (!bar) return;
+  const h = HUBLAR.find(function (x) { return x.sek.some(function (t) { return t[0] === name; }); });
+  if (!h) { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.hidden = false;
+  bar.innerHTML = h.sek.filter(function (t) { return izinVarMi(t[0]); }).map(function (t) {
+    return '<button type="button" role="tab" class="hubtab ' + t[2] + (t[0] === name ? ' on' : '') + '" aria-selected="' + (t[0] === name) + '" data-hubgit="' + t[0] + '">' + i18nT(t[1]) + '</button>';
+  }).join('');
+}
+document.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('[data-hubgit]'); if (b) goView(b.dataset.hubgit); });
 function goView(name) {
   if (!izinVarMi(name)) {
     toast('Bu ekrana erişim yetkiniz yok. Ana Yönetici ile görüşün.', true);
@@ -3123,7 +3133,9 @@ function goView(name) {
     const izgaraSinifi = el.classList.contains('view-ara-grid') || el.classList.contains('view-irsaliye-grid');
     el.style.setProperty('display', izgaraSinifi ? 'grid' : 'block', 'important');
   }
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.view === name));
+  const hubAna = (HUB_ANA[name] || name);
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.view === hubAna));
+  hubBarCiz(name);
   $('pageTitle').textContent = (I18N_TITLE[name] && I18N_TITLE[name][appLang]) || TITLES[name] || name;
   if (name === 'pano') loadDashboard();
   if (name === 'ara') { araYukle(false); }
@@ -6492,7 +6504,7 @@ async function loadUsers() {
 }
 
 // ── Erisim Yetkileri Paneli (yalnizca Ana Yonetici) ─────────────────────
-const IZIN_VIEW_ETIKET = { pano:'KPI & Pano', ara:'Stok Kartları', karekod:'Karekod / Raf', etiket:'Stok Etiketi', kritik:'Kritik Stok', raf:'Raf Yönetimi',
+const IZIN_VIEW_ETIKET = { pano:'Ana Sayfa', ara:'Stok Kartları', karekod:'Karekod / Raf', etiket:'Stok Etiketi', kritik:'Kritik Stok', raf:'Raf Yönetimi',
   hareket:'Giriş / Çıkış', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye', stokzimmet:'Malzeme Zimmetle',
   demirbas:'Demirbaşlar', zimmetler:'Zimmet Kayıtları', zimmetraporlar:'Zimmet Raporları', zimmetkontrol:'Zimmet Kontrol', hasarkesinti:'Hasar & Kesinti', kullanicilar:'Kullanıcılar',
   ayarlar:'Ayarlar', talep:'Depo Malzeme Talebi', sayim:'Sayım', hizli:'Hızlı Çıkış', raporlar:'Raporlar', araclar:'Araçlar',
