@@ -753,6 +753,12 @@ body.kp-acik{overflow:hidden}
 
 .kp-hz{display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;border:0;flex:1 1 30%;min-width:0;padding:7px 4px;font-size:12.5px}.kp-hz .ic{width:15px;height:15px}
 .kp-hz.gir{background:var(--ok)}.kp-hz.cik{background:var(--danger)}.kp-hz.trf{background:var(--primary)}.kp-hizli{flex-wrap:wrap}
+
+/* V02.23b: Stok Hareketleri üç renkli dolgulu mod butonu */
+#tpSeg label{color:#fff!important;border:2px solid transparent;opacity:.72;font-weight:700}
+#tpSeg label.gir{background:var(--ok)!important}#tpSeg label.cik{background:var(--danger)!important}#tpSeg label.trf{background:var(--primary)!important}
+#tpSeg label.on{opacity:1;box-shadow:0 0 0 3px var(--surface),0 0 0 5px currentColor;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+#tpSeg label:hover{opacity:.9}
 /* ===== 12. KLAVYE KISAYOLLARI (V02.06): yardim penceresi, secili satir, ust cubuk dugmesi ===== */
 .ks-ort{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,13,26,.58);backdrop-filter:blur(2px)}
 .ks-kutu{width:min(980px,100%);max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 20px 20px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
@@ -1026,7 +1032,7 @@ body.sz-acik .sz-backdrop{display:block}
         <div class="navitems">
           <a data-view="pano" class="active"><svg class="ic"><use href="#i-dash"/></svg><span class="lbl">Ana Sayfa</span></a>
           <a data-view="ara" data-uyeler="etiket,yenikart"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">Stok Kartları</span></a>
-          <a data-view="stokhareket" class="depoOnly" data-uyeler="hareket,hizli,toplu"><svg class="ic"><use href="#i-arrows"/></svg><span class="lbl">Stok Hareketleri</span></a>
+          <a data-view="hareket" class="depoOnly" data-uyeler="stokhareket,hizli,toplu"><svg class="ic"><use href="#i-arrows"/></svg><span class="lbl">Stok Hareketleri</span></a>
           <a data-view="karekod" data-uyeler="raf"><svg class="ic"><use href="#i-scan"/></svg><span class="lbl">Raf &amp; Lokasyon</span></a>
           <a data-view="irsaliye" class="depoOnly" data-uyeler="sayim"><svg class="ic"><use href="#i-truck"/></svg><span class="lbl">Transfer &amp; Sayım</span></a>
           <a data-view="talep" data-uyeler="satinalma"><svg class="ic"><use href="#i-clip"/></svg><span class="lbl">Talepler</span><span class="badge" id="navTalepRozet" hidden></span></a>
@@ -1364,13 +1370,15 @@ body.sz-acik .sz-backdrop{display:block}
       
 <section class="view" id="view-hareket">
         <div class="card">
-          <h3>📋 Malzeme Giriş / Çıkış Fişi</h3>
+          <h3>📋 Malzeme Giriş / Çıkış Fişi ve Transfer</h3>
           <p style="font-size:13px;color:var(--muted);margin-top:-8px">Tek fiş içine istediğiniz kadar malzeme ekleyin. Kaydedince tüm satırlar tek bir Fiş No altında toplu işlenir.</p>
           <div class="seg" id="tpSeg">
             <label class="on gir"><input type="radio" name="tpTip" value="GİRİŞ" checked>Giriş Fişi</label>
             <label class="cik"><input type="radio" name="tpTip" value="ÇIKIŞ">Çıkış Fişi</label>
+            <label class="trf"><input type="radio" name="tpTip" value="TRANSFER">Transfer</label>
           </div>
-          <div class="field"><label>Depo</label><select id="tpDepo"></select></div>
+          <div class="grid2"><div class="field"><label id="tpDepoEtiket">Depo</label><select id="tpDepo"></select></div>
+          <div class="field" id="tpHedefKap" hidden><label>Hedef depo</label><select id="tpHedef"></select></div></div>
 
           <div style="border-top:1px dashed var(--line);margin:14px 0;padding-top:14px">
             <div style="font-weight:700;font-size:14px;margin-bottom:10px">Malzeme Ekle</div>
@@ -3191,7 +3199,7 @@ const I18N_NAV = {
   etiket: { tr:'🏷️ Stok Etiketi', en:'🏷️ Stock Label' },
   kritik: { tr:'⚠️ Kritik Stok', en:'⚠️ Critical Stock' },
   raf: { tr:'🏷️ Raf Yönetimi', en:'🏷️ Shelf Management' },
-  hareket: { tr:'📋 Fiş ve Form', en:'📋 Slip & Form' },
+  hareket: { tr:'↔️ Stok Hareketleri', en:'↔️ Stock Movements' },
   stokhareket: { tr:'↔️ Stok Hareketleri', en:'↔️ Stock Movements' },
   toplu: { tr:'📑 Toplu İşlem', en:'📑 Bulk Operations' },
   irsaliye: { tr:'🚚 Transfer & Sayım', en:'🚚 Transfer & Count' },
@@ -3207,7 +3215,7 @@ const I18N_NAV = {
 const I18N_TITLE = {
   pano:{tr:'Ana Sayfa',en:'Home'}, ara:{tr:'Stok Kartları',en:'Stock Cards'}, karekod:{tr:'Karekod / Raf',en:'Barcode / Shelf'},
   kritik:{tr:'Kritik Stok',en:'Critical Stock'}, raf:{tr:'Raf Yönetimi',en:'Shelf Management'},
-  hareket:{tr:'Fiş ve Form (Ayrıntılı)',en:'Slip & Form (Detailed)'}, stokhareket:{tr:'Stok Hareketleri',en:'Stock Movements'}, formlar:{tr:'Formlar',en:'Forms'}, toplu:{tr:'Toplu İşlem',en:'Bulk Operations'},
+  hareket:{tr:'Stok Hareketleri',en:'Stock Movements'}, stokhareket:{tr:'Stok Hareketleri',en:'Stock Movements'}, formlar:{tr:'Formlar',en:'Forms'}, toplu:{tr:'Toplu İşlem',en:'Bulk Operations'},
   irsaliye:{tr:'Toplu Transfer / İrsaliye',en:'Batch Transfer / Waybill'},
   talep:{tr:'Depo Malzeme Talebi',en:'Warehouse Material Request'}, sayim:{tr:'Sayım',en:'Stock Count'}, hizli:{tr:'Hızlı Çıkış',en:'Quick Exit'},
   raporlar:{tr:'Raporlar',en:'Reports'}, yenikart:{tr:'Yeni Stok Kartı',en:'New Stock Card'},
@@ -3254,7 +3262,7 @@ applyLang(appLang); // kayitli dil tercihini giris ekranina da hemen uygula
 
 const TITLES = {
   pano:'Ana Sayfa', ara:'Stok Kartları', karekod:'Karekod / Raf', etiket:'Stok Etiketi', kritik:'Kritik Stok', raf:'Raf Yönetimi',
-  hareket:'Fiş ve Form (Ayrıntılı)', stokhareket:'Stok Hareketleri', formlar:'Formlar', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye',
+  hareket:'Stok Hareketleri', stokhareket:'Stok Hareketleri', formlar:'Formlar', toplu:'Toplu İşlem', irsaliye:'Toplu Transfer / İrsaliye',
   talep:'Depo Malzeme Talebi', sayim:'Sayım', hizli:'Hızlı Çıkış', raporlar:'Raporlar', yenikart:'Yeni Stok Kartı',
   demirbas:'Demirbaşlar', zimmetler:'Zimmet Kayıtları', zimmetraporlar:'Zimmet Raporları', zimmetkontrol:'Zimmet Kontrol', hasarkesinti:'Hasar & Kesinti',
   aktivitekaydi:'Aktivite Kaydı',
@@ -3264,7 +3272,7 @@ const TITLES = {
 // ── ÇATI EKRANLAR (V02.20): 28 menü → 11 başlık; eski ekranlar sekme olarak korunur ─────────
 const HUBLAR = [
   { ana: 'ara', sek: [['ara','Kartlar',''],['etiket','Stok Etiketi','']] },
-  { ana: 'stokhareket', sek: [['stokhareket','Stok Hareketleri','depoOnly'],['hareket','Fiş ve Form (Ayrıntılı)','depoOnly'],['toplu','Toplu İşlem','adminOnly']] },
+  { ana: 'hareket', sek: [['hareket','Stok Hareketleri','depoOnly'],['toplu','Toplu İşlem','adminOnly']] },
   { ana: 'karekod', sek: [['karekod','Raf Ara / Tara',''],['raf','Raf Yönetimi','adminOnly']] },
   { ana: 'irsaliye', sek: [['irsaliye','Transfer / İrsaliye','depoOnly'],['sayim','Sayım','depoOnly']] },
   { ana: 'talep', sek: [['talep','Depo Malzeme Talebi',''],['satinalma','Satın Alma Talepleri','depoOnly']] },
@@ -3272,7 +3280,7 @@ const HUBLAR = [
   { ana: 'raporlar', sek: [['raporlar','Raporlar',''],['formlar','Formlar',''],['veriindirme','Veri İndirme','adminOnly']] },
   { ana: 'kullanicilar', sek: [['kullanicilar','Kullanıcılar','adminOnly'],['ayarlar','Ayarlar','adminOnly'],['duzeltme','Kayıt Düzeltme','adminOnly'],['denetim','Sistem Kayıtları','adminOnly'],['araclar','Araçlar','adminOnly'],['aktivitekaydi','Aktivite Kaydı','superAdminOnly']] }
 ];
-const HUB_ANA = {}; HUBLAR.forEach(function (h) { h.sek.forEach(function (t) { HUB_ANA[t[0]] = h.ana; }); }); HUB_ANA.yenikart = 'ara'; HUB_ANA.hizli = 'stokhareket';
+const HUB_ANA = {}; HUBLAR.forEach(function (h) { h.sek.forEach(function (t) { HUB_ANA[t[0]] = h.ana; }); }); HUB_ANA.yenikart = 'ara'; HUB_ANA.hizli = 'hareket'; HUB_ANA.stokhareket = 'hareket';
 function hubBarCiz(name) {
   const bar = document.getElementById('hubBar'); if (!bar) return;
   const h = HUBLAR.find(function (x) { return x.sek.some(function (t) { return t[0] === name; }); });
@@ -3288,6 +3296,7 @@ document.querySelectorAll('#navList a[data-uyeler]').forEach(function (a) {
 });
 document.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('[data-hubgit]'); if (b) goView(b.dataset.hubgit); });
 function goView(name) {
+  if (name === 'stokhareket') name = 'hareket';
   const _oncekiView = (document.querySelector('.view.active') || {}).id;
   if (!izinVarMi(name)) {
     toast('Bu ekrana erişim yetkiniz yok. Ana Yönetici ile görüşün.', true);
@@ -3325,7 +3334,6 @@ function goView(name) {
   if (name === 'denetim') dnYukle();
   if (name === 'satinalma') { saYukle(); saSelectleriDoldur(); }
   if (name === 'hareket') tpFisYukle();
-  if (name === 'stokhareket') shAcilis();
   if (name === 'toplu') tbPersonelYukle();
   if (name === 'kullanicilar') loadUsers();
   if (name === 'araclar') loadAiDurum();
@@ -4771,8 +4779,17 @@ $('tpDogrulamaKod').addEventListener('input', function() {
 });
 document.querySelectorAll('#tpSeg input').forEach(function(r){ r.addEventListener('change', function() {
   document.querySelectorAll('#tpSeg label').forEach(function(l){ l.classList.toggle('on', l.querySelector('input').checked); });
-  depoSecenekleriGirisKisitla('tpDepo', this.value);
+  depoSecenekleriGirisKisitla('tpDepo', this.value === 'GİRİŞ' ? 'GİRİŞ' : 'ÇIKIŞ');
+  tpTransferUi();
 }); });
+function tpTransferUi() {
+  const tr = tpTip() === 'TRANSFER';
+  $('tpHedefKap').hidden = !tr;
+  $('tpDepoEtiket').textContent = i18nT(tr ? 'Kaynak depo' : 'Depo');
+  if (tr) { const o = $('tpHedef').value; fillSelect($('tpHedef'), state.settings.depolar, 'ad'); if (o) $('tpHedef').value = o; }
+  $('tpBtn').textContent = i18nT(tr ? 'Transferi Kaydet' : 'Fişi Kaydet');
+  const f = $('tpFormBilgi'); if (f) f.style.display = tr ? 'none' : '';
+}
 // ── MALZEME GİRİŞ / ÇIKIŞ FİŞİ ────────────────────────────────────────────
 let tpSeciliKart = null, tpAramaTimer = null, tpKalemler = [], tpKaynakTalepId = null;
 $('tpAramaKod').addEventListener('input', function() {
@@ -4838,7 +4855,7 @@ $('tpEkleBtn').addEventListener('click', function() {
   const miktar = Number($('tpMiktar').value);
   if (!miktar || miktar <= 0) { toast(i18nT('Geçerli miktar girin.'), true); return; }
   const raf = $('tpRaf').value.trim().toUpperCase();
-  if (!raf) { toast(i18nT('Raf kodu girin.'), true); return; }
+  if (!raf && tpTip() !== 'TRANSFER') { toast(i18nT('Raf kodu girin.'), true); return; }
   const masrafSel = $('tpMasraf'), masrafId = masrafSel.value;
   if (!masrafId) { toast(i18nT('Masraf merkezi seçin.'), true); return; }
   const teslimSel = $('tpTeslimAlan');
@@ -4865,6 +4882,7 @@ $('tpBtn').addEventListener('click', async function() {
   if (!depo) { toast(i18nT('Depo seçin.'), true); return; }
   if (!tpKalemler.length) { toast(i18nT('En az bir malzeme ekleyin.'), true); return; }
   const tip = document.querySelector('#tpSeg input:checked').value;
+  if (tip === 'TRANSFER') { tpTransferKaydet(depo); return; }
   const baglantiliTalepIdler = tpKalemler.filter(function(k){ return k.kaynakTalepId; }).map(function(k){ return k.kaynakTalepId; });
   $('tpBtn').disabled = true; $('tpBtn').textContent = 'Kaydediliyor…';
   try {
@@ -4887,8 +4905,23 @@ $('tpBtn').addEventListener('click', async function() {
       toast(baglantiliTalepIdler.length + ' talep "Karşılandı" olarak işaretlendi.');
     }
   } catch (e) { toast(e.message, true); $('tpSonuc').innerHTML = '<div class="empty">' + e.message + '</div>'; }
-  finally { $('tpBtn').disabled = false; $('tpBtn').textContent = 'Fişi Kaydet'; }
+  finally { $('tpBtn').disabled = false; tpTransferUi(); }
 });
+async function tpTransferKaydet(depo) {
+  const hedef = $('tpHedef').value;
+  if (!hedef) { toast(i18nT('Hedef depo seçin.'), true); return; }
+  if (hedef === depo) { toast(i18nT('Kaynak ve hedef aynı olamaz.'), true); return; }
+  const masraf = tpKalemler[0].masrafMerkeziId, teslim = tpKalemler[0].teslimAlanId, teslimAd = tpKalemler[0].teslimAlanAdi;
+  $('tpBtn').disabled = true; $('tpBtn').textContent = 'Kaydediliyor…';
+  try {
+    const r = await api('warehouse-transfer-batch', { method: 'POST', body: { kaynak_depo_id: depo, hedef_depo_id: hedef, masraf_merkezi_id: masraf, ek_masraf_merkezi: null, aciklama: tpKalemler[0].aciklama || null, durum: ($('irDurum') || {}).value || 'Tamamlandı / Completed', talep_eden_departman_id: null, talep_eden_personel_id: teslim, tasiyici_firma: null, arac_plakasi: null, sofor_adi: null, teslim_alan_personel: teslimAd,
+      items: tpKalemler.map(function (k) { return { stokKodu: k.stokKodu, miktar: k.miktar, aciklama: k.aciklama || null }; }) } });
+    $('tpSonuc').innerHTML = '<div class="pill ok">' + i18nT('İrsaliye #') + r.transferNo + ' — ' + r.kalem + ' kalem</div>';
+    toast(i18nT('İrsaliye #') + r.transferNo + ' oluşturuldu (' + r.kalem + ' kalem).');
+    tpKalemler = []; tpKalemListesiCiz();
+  } catch (e) { toast(e.message, true); $('tpSonuc').innerHTML = '<div class="empty">' + e.message + '</div>'; }
+  finally { $('tpBtn').disabled = false; tpTransferUi(); }
+}
 
 // ── STOK HAREKETLERİ (V02.23): tek ekran · çoklu satır · Giriş / Çıkış / Transfer · depo ve raf otomatik ──
 const SH = { mod: 'GİRİŞ', satir: [], oturum: [], bulunan: [], kaydediliyor: false, n: 0 };
@@ -4934,18 +4967,8 @@ function shSecenekDoldur() {
   tut('shHedef', function (e) { fillSelect(e, state.settings.depolar, 'ad'); });
 }
 function shModSec(mod) {
-  if (!SH_MOD[mod]) mod = 'GİRİŞ';
-  SH.mod = mod;
-  document.querySelectorAll('#shMod [data-shmod]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.shmod === mod); });
-  const izinli = shDepoListe(mod);
-  SH.satir.forEach(function (s) {
-    const ad = shDepoAd(s.depoId);
-    const uygunDegil = !izinli.some(function (d) { return d.id === s.depoId; });
-    if (uygunDegil || (mod !== 'GİRİŞ' && shDepoMiktar(s.k, ad) <= 0 && shVarsayilanDepo(s.k, mod) !== s.depoId && shDepoMiktar(s.k, shDepoAd(shVarsayilanDepo(s.k, mod))) > 0)) {
-      s.depoId = shVarsayilanDepo(s.k, mod); s.raf = shVarsayilanRaf(s.k, s.depoId, mod);
-    }
-  });
-  shCiz();
+  const r = document.querySelector('#tpSeg input[value="' + (SH_MOD[mod] ? mod : 'GİRİŞ') + '"]');
+  if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
 }
 function shEkle(k, mod) {
   const m = mod || SH.mod;
@@ -4998,8 +5021,8 @@ function shOturumCiz() {
 }
 function shAcilis() { shSecenekDoldur(); shSonCiz(); shModSec(SH.mod); shOturumCiz(); }
 function shAc(mod, kart) {
-  goView('stokhareket'); shModSec(mod || SH.mod);
-  if (kart) shEkle(kart, mod || SH.mod);
+  goView('hareket'); shModSec(mod || 'GİRİŞ');
+  if (kart) setTimeout(function () { tpKartSec(kart); }, 60);
 }
 // ── Arama ──
 let shTimer = null;
@@ -6413,7 +6436,7 @@ async function bkHareketeGit(tip, kod, raf) {
   let k = null;
   if (kod) { try { k = await api('get-cards?stok_kodu=' + encodeURIComponent(kod)); } catch (e) { toast(e.message, true); } }
   shAc(tip === 'cikis' ? 'ÇIKIŞ' : 'GİRİŞ', k);
-  if (raf && SH.satir.length) { SH.satir[SH.satir.length - 1].raf = String(raf).toUpperCase(); shCiz(); }
+  if (raf) setTimeout(function () { $('tpRaf').value = String(raf).toUpperCase(); }, 150);
 }
 document.addEventListener('click', function(e) {
   const el = e.target.closest('[data-bk-act]');
@@ -9066,7 +9089,7 @@ const TP_SATIR_ALAN = {
 };
 function tpTip() { const r = document.querySelector('#tpSeg input:checked'); return r ? r.value : 'GİRİŞ'; }
 function tpFormAlanCiz() {
-  const tip = tpTip();
+  const tip = tpTip() === 'ÇIKIŞ' ? 'ÇIKIŞ' : 'GİRİŞ';   // Transfer'de form alanı kullanılmaz (gizli)
   const ad = $('tpFormAd'); if (ad) ad.textContent = tip === 'ÇIKIŞ' ? 'Çıkış / Sevkiyat Formu (P-DC-001)' : 'Mal Kabul Formu (P-DG-001)';
   const ust = $('tpFormUst'); if (ust) ust.innerHTML = TP_UST_ALAN[tip].map(function(a){ return '<div class="field"><label>' + a[1] + '</label><input data-tpust="' + a[0] + '"></div>'; }).join('');
   const sat = $('tpFormSatir'); if (sat) sat.innerHTML = '<div class="field" style="grid-column:1/-1;margin-bottom:0"><label>Bu satır için form bilgisi <span style="color:var(--muted);font-weight:400">(opsiyonel)</span></label></div>' + TP_SATIR_ALAN[tip].map(function(a){ return '<div class="field"><label>' + a[1] + '</label><input data-tpsat="' + a[0] + '"></div>'; }).join('');
