@@ -638,6 +638,49 @@ details.tp-form[open] summary{margin-bottom:10px}
 .hubtab.on{color:var(--primary);border-bottom-color:var(--primary)}
 .hubtab:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;border-radius:8px}
 
+/* ===== 15. STOK KARTI PENCERESİ (V02.21) ===== */
+body.kp-acik{overflow:hidden}
+#view-yenikart.kp{position:fixed;inset:0;z-index:640;align-items:center;justify-content:center;padding:18px;background:rgba(8,13,26,.55);backdrop-filter:blur(2px)}
+.kp-kutu{width:min(1180px,100%);height:min(860px,100%);display:grid;grid-template-columns:250px minmax(0,1fr);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.kp-yan{display:flex;flex-direction:column;gap:10px;padding:14px 12px;background:var(--surface-2);border-right:1px solid var(--line);min-height:0;overflow:auto}
+.kp-bas{display:flex;flex-direction:column;gap:4px;padding:2px 6px 10px;border-bottom:1px solid var(--line)}
+.kp-bas b{font-size:16px;line-height:1.25;word-break:break-word}.kp-bas small{font-family:ui-monospace,Consolas,monospace;color:var(--muted)}
+.kp-menu{display:flex;flex-direction:column;gap:2px}
+.kp-tab{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:600;text-align:left;color:var(--ink-2,var(--ink));background:none;border:0;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
+.kp-tab:hover{background:var(--nav-hover,rgba(0,0,0,.05))}.kp-tab .ic{width:22px;text-align:center}
+.kp-tab.on{background:var(--primary);color:#fff}
+.kp-tab:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.kp-hizli{display:flex;gap:8px;margin-top:auto}.kp-hizli .btn{flex:1}
+.kp-ic{display:flex;flex-direction:column;min-width:0;min-height:0}
+.kp-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.kp-ust b{font-size:17px}
+.kp-govde{flex:1;min-height:0;overflow:auto;padding:16px 18px}
+.kp-govde .card{box-shadow:none}
+.kp-eylem{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kp-not{font-size:13.5px;color:var(--muted);margin:6px 0}
+.kp-uyari{font-size:13.5px;background:var(--warn-50);color:var(--warn);border-radius:8px;padding:8px 12px}
+#view-yenikart[data-kpgor]:not([data-kpgor="bilgi"]) [data-kp="bilgi"],
+#view-yenikart[data-kpgor]:not([data-kpgor="barkod"]) [data-kp="barkod"],
+#view-yenikart[data-kpgor]:not([data-kpgor="stok"]) [data-kp="stok"],
+#view-yenikart[data-kpgor]:not([data-kpgor="hareket"]) [data-kp="hareket"],
+#view-yenikart[data-kpgor]:not([data-kpgor="ozel"]) [data-kp="ozel"],
+#view-yenikart[data-kpgor]:not([data-kpgor="bilgi"]):not([data-kpgor="barkod"]) [data-kpwrap]{display:none!important}
+#view-yenikart .kp-ic > [data-kpwrap]{margin-bottom:0}
+#view-yenikart.kp [data-kpwrap] > h3 [data-nav="ara"]{display:none}
+@media (max-width:719.98px){
+  #view-yenikart.kp{padding:0}
+  .kp-kutu{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:100%;border-radius:0;border:0}
+  .kp-yan{border-right:0;border-bottom:1px solid var(--line);padding:10px;gap:6px}
+  .kp-bas{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px;padding-bottom:6px}
+  .kp-menu{flex-direction:row;overflow-x:auto;gap:4px}.kp-tab{flex:none;padding:8px 12px}
+  .kp-hizli{display:none}
+  .kp-govde{padding:12px}
+}
+
+.pn-hizli{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:0 0 14px}
+.pn-hz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:68px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;padding:10px 6px}
+.pn-hz:hover{border-color:var(--primary);color:var(--primary)}.pn-hz .ic{width:22px;height:22px}
+.pn-hz:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 /* ===== 12. KLAVYE KISAYOLLARI (V02.06): yardim penceresi, secili satir, ust cubuk dugmesi ===== */
 .ks-ort{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,13,26,.58);backdrop-filter:blur(2px)}
 .ks-kutu{width:min(980px,100%);max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px 20px 20px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
@@ -1007,6 +1050,14 @@ body.sz-acik .sz-backdrop{display:block}
         </div>
         <p class="pn-note" id="pnNote" hidden>Depo süzgeci, o depoda stoğu bulunan kartları gösterir; durum, kartın toplam stoğuna göre belirlenir. Alttaki listeler tüm depoları kapsar.</p>
 
+        <div class="pn-hizli" id="pnHizli" role="group" aria-label="Hızlı erişim">
+          <button type="button" class="pn-hz depoOnly" data-nav="hareket" data-hz-mod="GİRİŞ"><svg class="ic"><use href="#i-arrows"/></svg><span>Giriş</span></button>
+          <button type="button" class="pn-hz depoOnly" data-nav="hareket" data-hz-mod="ÇIKIŞ"><svg class="ic"><use href="#i-bolt"/></svg><span>Çıkış</span></button>
+          <button type="button" class="pn-hz" data-nav="ara"><svg class="ic"><use href="#i-package"/></svg><span>Kart Ara</span></button>
+          <button type="button" class="pn-hz" data-nav="karekod"><svg class="ic"><use href="#i-scan"/></svg><span>Raf / QR</span></button>
+          <button type="button" class="pn-hz depoOnly" data-nav="stokzimmet"><svg class="ic"><use href="#i-user"/></svg><span>Zimmet Ver</span></button>
+          <button type="button" class="pn-hz" data-nav="talep"><svg class="ic"><use href="#i-clip"/></svg><span>Talep</span></button>
+        </div>
         <div class="pn-kpis" id="kpiGrid"></div>
 
         <div class="card" id="kpiAcilirPanel" style="display:none">
@@ -3118,6 +3169,7 @@ function hubBarCiz(name) {
 }
 document.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('[data-hubgit]'); if (b) goView(b.dataset.hubgit); });
 function goView(name) {
+  const _oncekiView = (document.querySelector('.view.active') || {}).id;
   if (!izinVarMi(name)) {
     toast('Bu ekrana erişim yetkiniz yok. Ana Yönetici ile görüşün.', true);
     if (name !== 'pano') goView('pano');
@@ -3159,9 +3211,118 @@ function goView(name) {
   if (name === 'araclar') loadAiDurum();
   if (name === 'ayarlar') loadAyarListe();
   if (name === 'formlar') formlarEkraniCiz();
+  if (name === 'yenikart') kpAc(_oncekiView); else kpKapat();
   tabbarGuncelle(name);
   window.scrollTo(0, 0);
 }
+document.addEventListener('click', function (e) {
+  const b = e.target.closest && e.target.closest('.pn-hz[data-hz-mod]'); if (!b) return;
+  setTimeout(function () { const r = document.querySelector('#tpSeg input[value="' + b.dataset.hzMod + '"]'); if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } }, 60);
+});
+// ── STOK KARTI PENCERESİ (V02.21): kart formu, depo/raf, barkod/etiket ve hareket geçmişi tek pencerede, sol işlem menüsüyle ──
+const KP_SEK = [
+  ['bilgi', '📋', 'Kart Bilgileri'], ['stok', '📍', 'Stok & Raflar'], ['barkod', '🏷️', 'Barkod & Etiket'], ['hareket', '🔁', 'Hareketler'],
+  ['islem', '⚡', 'Giriş / Çıkış'], ['zimmet', '🧰', 'Zimmet'], ['talep', '📝', 'Talepler'], ['gecmis', '🕘', 'Geçmiş']
+];
+let KP = { sek: 'bilgi', onc: 'ara' };
+function kpKur() {
+  const v = $('view-yenikart'); if (!v || v.dataset.kpKuruldu) return;
+  v.dataset.kpKuruldu = '1';
+  const ana = $('ncKod').closest('.card');
+  Array.from(ana.children).forEach(function (ch) { ch.dataset.kp = (ch.id === 'ncBarkodWrap' || ch.id === 'ncEtiketSatir') ? 'barkod' : 'bilgi'; });
+  ana.dataset.kpwrap = '1';
+  $('ncDepoDagilimKutu').dataset.kp = 'stok';
+  $('hgKutu').dataset.kp = 'hareket';
+  const kutu = document.createElement('div'); kutu.className = 'kp-kutu';
+  kutu.innerHTML = '<aside class="kp-yan"><div class="kp-bas"><b id="kpAd"></b><small id="kpKod"></small><span id="kpDurum"></span></div>' +
+    '<nav class="kp-menu" id="kpMenu" role="tablist" aria-label="Kart işlemleri"></nav>' +
+    '<div class="kp-hizli"><button type="button" class="btn btn-primary btn-sm" data-kpgit="GİRİŞ">⬆️ Giriş</button><button type="button" class="btn btn-navy btn-sm" data-kpgit="ÇIKIŞ">⬇️ Çıkış</button></div></aside>' +
+    '<section class="kp-ic"><div class="kp-ust"><b id="kpSekAd"></b><button type="button" class="btn btn-ghost btn-sm" id="kpKapatBtn">✕ Kapat <span class="kbd">Esc</span></button></div><div class="kp-govde" id="kpIcerik"></div></section>';
+  const icerik = kutu.querySelector('#kpIcerik');
+  Array.from(v.children).forEach(function (c) { icerik.appendChild(c); });
+  const pane = document.createElement('div'); pane.id = 'kpPane'; pane.className = 'card'; pane.dataset.kp = 'ozel'; icerik.appendChild(pane);
+  v.appendChild(kutu);
+  $('kpKapatBtn').addEventListener('click', kpKapatGit);
+  $('kpMenu').addEventListener('click', function (e) { const b = e.target.closest('[data-kpsek]'); if (b) kpSekme(b.dataset.kpsek); });
+  $('kpMenu').addEventListener('keydown', function (e) {
+    if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    const l = Array.from($('kpMenu').querySelectorAll('[data-kpsek]')); const i = l.findIndex(function (b) { return b.dataset.kpsek === KP.sek; });
+    const n = l[(i + (/Down|Right/.test(e.key) ? 1 : l.length - 1)) % l.length]; kpSekme(n.dataset.kpsek); n.focus();
+  });
+  v.addEventListener('click', function (e) { if (e.target === v) kpKapatGit(); });
+}
+function kpKapatGit() { goView(KP.onc && KP.onc !== 'yenikart' ? KP.onc : 'ara'); }
+function kpAc(onc) {
+  kpKur();
+  const v = $('view-yenikart');
+  KP.onc = (onc && onc !== 'view-yenikart') ? onc.replace('view-', '') : 'ara';
+  v.classList.add('kp'); v.style.setProperty('display', 'flex', 'important'); document.body.classList.add('kp-acik');
+  const ov = $('view-' + KP.onc);
+  if (ov) ov.style.setProperty('display', (ov.classList.contains('view-ara-grid') || ov.classList.contains('view-irsaliye-grid')) ? 'grid' : 'block', 'important');
+  const k = window._kpKart, yeni = !editingCardId;
+  $('kpAd').textContent = yeni ? 'Yeni Stok Kartı' : (k ? k.malzeme : '');
+  $('kpKod').textContent = yeni ? '' : (k ? k.stokKodu : '');
+  $('kpDurum').innerHTML = (!yeni && k && typeof durumPill === 'function') ? durumPill(k.durum) : '';
+  document.querySelector('#view-yenikart .kp-hizli').style.display = yeni ? 'none' : '';
+  kpMenuCiz(yeni); kpSekme('bilgi');
+}
+function kpKapat() {
+  const v = $('view-yenikart'); if (!v) return;
+  v.classList.remove('kp'); document.body.classList.remove('kp-acik');
+}
+function kpMenuCiz(yeni) {
+  const liste = KP_SEK.filter(function (s) { return !yeni || s[0] === 'bilgi' || s[0] === 'barkod'; });
+  $('kpMenu').innerHTML = liste.map(function (s) {
+    return '<button type="button" role="tab" class="kp-tab" data-kpsek="' + s[0] + '" aria-selected="false"><span class="ic">' + s[1] + '</span><span>' + s[2] + '</span></button>';
+  }).join('');
+}
+function kpSekme(t) {
+  const v = $('view-yenikart'); KP.sek = t;
+  v.dataset.kpgor = ['bilgi', 'stok', 'barkod', 'hareket'].indexOf(t) >= 0 ? t : 'ozel';
+  $('kpMenu').querySelectorAll('[data-kpsek]').forEach(function (b) { const on = b.dataset.kpsek === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  $('kpSekAd').textContent = (KP_SEK.find(function (s) { return s[0] === t; }) || [])[2] || '';
+  if (v.dataset.kpgor === 'ozel') $('kpPane').innerHTML = kpPaneHtml(t);
+  $('kpIcerik').scrollTop = 0;
+}
+function kpBtn(view, yaz, cls, git, uyari) {
+  if (!izinVarMi(view)) return '';
+  return '<button type="button" class="btn ' + (cls || 'btn-ghost') + '" data-kpgo="' + git + '">' + yaz + '</button>';
+}
+function kpPaneHtml(t) {
+  const k = window._kpKart || {};
+  const ozet = '<p class="kp-not"><b>' + esc(k.malzeme || '') + '</b> · ' + esc(k.stokKodu || '') + ' · toplam: ' + fmt(k.toplam) + ' ' + esc(k.birim || '') + '</p>' + depoDagilimHtml(k);
+  if (t === 'islem') return '<h3>Giriş / Çıkış</h3>' + ozet + '<p class="kp-not">Kart, Stok Hareketleri ekranına seçili olarak gelir; depo ve raf otomatik doldurulur.</p><div class="kp-eylem">' + (izinVarMi('hareket') ? '<button type="button" class="btn btn-primary" data-kpgit="GİRİŞ">⬆️ Giriş yap</button><button type="button" class="btn btn-navy" data-kpgit="ÇIKIŞ">⬇️ Çıkış yap</button>' : '<span class="kp-not">Bu işlem için yetkiniz yok.</span>') + '</div>';
+  if (t === 'zimmet') return '<h3>Zimmet</h3>' + (k.zimmetlenebilir === true
+    ? ozet + '<div class="kp-eylem">' + kpBtn('stokzimmet', '🧰 Zimmet ver', 'btn-primary', 'zimver') + kpBtn('zimmetler', '📋 Bu malzemenin zimmet kayıtları', 'btn-ghost', 'zimkayit') + '</div>'
+    : '<p class="kp-not">Bu malzeme zimmetlenebilir değil. “Kart Bilgileri” sekmesindeki <b>Zimmetlenebilir malzeme</b> kutusu ile açılabilir (yönetici).</p>');
+  if (t === 'talep') return '<h3>Talepler</h3>' + ozet + (k.durum && k.durum !== 'Yeterli' && k.durum !== 'Fazla' ? '<p class="kp-uyari">⚠️ Stok durumu: <b>' + esc(k.durum) + '</b> — talep oluşturmanız önerilir.</p>' : '') +
+    '<div class="kp-eylem">' + kpBtn('talep', '📝 Depo malzeme talebi', 'btn-primary', 'talep') + kpBtn('satinalma', '🛒 Satın alma talebi', 'btn-ghost', 'satinalma') + '</div>';
+  if (t === 'gecmis') return '<h3>Geçmiş</h3><p class="kp-not">Stok hareketleri “Hareketler” sekmesindedir. Kartın oluşturma ve değişiklik kayıtları Sistem Kayıtları’nda tutulur.</p><div class="kp-eylem">' + kpBtn('denetim', '🗂️ Sistem Kayıtları’nı aç', 'btn-ghost', 'denetim') + '<button type="button" class="btn btn-ghost" data-kpsek="hareket">🔁 Hareketleri göster</button></div>';
+  return '';
+}
+function kpDoldur(id, deger) { const e = $(id); if (e) { e.value = deger; e.dispatchEvent(new Event('input', { bubbles: true })); } }
+document.addEventListener('click', function (e) {
+  const g = e.target.closest && e.target.closest('[data-kpgit]');
+  if (g) {
+    const k = window._kpKart; if (!k) return;
+    const mod = g.dataset.kpgit;
+    goView('hareket');
+    const r = document.querySelector('#tpSeg input[value="' + mod + '"]');
+    if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    setTimeout(function () { tpKartSec(k); }, 80);
+    return;
+  }
+  const s = e.target.closest && e.target.closest('#kpPane [data-kpsek]'); if (s) { kpSekme(s.dataset.kpsek); return; }
+  const o = e.target.closest && e.target.closest('[data-kpgo]'); if (!o) return;
+  const k = window._kpKart || {}, kod = k.stokKodu || '', w = o.dataset.kpgo;
+  if (w === 'zimver') { goView('stokzimmet'); setTimeout(function () { kpDoldur('szAramaKod', kod); }, 80); }
+  else if (w === 'zimkayit') { goView('zimmetler'); setTimeout(function () { kpDoldur('zmAra', kod); }, 120); }
+  else if (w === 'talep') { goView('talep'); setTimeout(function () { kpDoldur('tlAramaKod', kod); }, 120); }
+  else if (w === 'satinalma') { goView('satinalma'); setTimeout(function () { kpDoldur('saAramaKod', kod); }, 120); }
+  else if (w === 'denetim') goView('denetim');
+});
+
 document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { goView(a.dataset.view); kayanMenuyuKapat(); }));
 function kayanMenuAc() { $('sidebarNav').classList.add('open'); $('navScrim').classList.add('show'); }
 function kayanMenuyuKapat() { $('sidebarNav').classList.remove('open'); $('navScrim').classList.remove('show'); }
@@ -3603,6 +3764,7 @@ let araTimer = null, araSayfa = 1, araToplam = 0, araPageSize = 30;
 
 let editingCardId = null;
 function openEditCard(k) {
+  window._kpKart = k;
   const duzenlemeYetkisiVar = (state.rol === 'admin');
   editingCardId = k.id;
   $('ncBaslik').textContent = duzenlemeYetkisiVar ? 'Kartı Düzenle: ' + k.malzeme : k.malzeme;
@@ -3643,6 +3805,7 @@ function openEditCard(k) {
 }
 document.querySelectorAll('#araYeniKartBtn').forEach(function(b){ b.addEventListener('click', function() {
   editingCardId = null;
+  window._kpKart = null;
   $('ncBaslik').textContent = 'Yeni Stok Kartı';
   $('ncBtn').textContent = 'Kartı Oluştur';
   $('ncSilBtn').style.display = 'none';
@@ -4317,13 +4480,29 @@ $('tpAramaKod').addEventListener('input', function() {
 document.addEventListener('click', function(e){ if (!e.target.closest('#tpAramaKod') && !e.target.closest('#tpAramaSonuc')) $('tpAramaSonuc').style.display = 'none'; });
 function tpKartSec(k) {
   tpSeciliKart = k;
-  const depoAdi = (state.settings.depolar || []).find(function(d){ return d.id === $('tpDepo').value; })?.ad;
-  const depoBilgisi = (depoAdi && tpSeciliKart.depolar && tpSeciliKart.depolar[depoAdi]) ? tpSeciliKart.depolar[depoAdi] : null;
-  const raflar = depoBilgisi ? [depoBilgisi.raf, depoBilgisi.raf2, depoBilgisi.raf3].filter(Boolean) : [];
+  const depolarK = tpSeciliKart.depolar || {};
+  const tip = (typeof tpTip === 'function') ? tpTip() : 'GİRİŞ';
+  const sel = $('tpDepo');
+  const depoAdiOf = function(id) { return (state.settings.depolar || []).find(function(d){ return d.id === id; })?.ad; };
+  let depoAdi = depoAdiOf(sel.value);
+  // Depo otomatik: çıkışta seçili depoda stok yoksa, stoğu olan ilk depoya geç
+  if (tip !== 'GİRİŞ' && !(depolarK[depoAdi] && Number(depolarK[depoAdi].miktar) > 0)) {
+    const ad = Object.keys(depolarK).find(function(a){ return Number(depolarK[a].miktar) > 0; });
+    const d = ad && (state.settings.depolar || []).find(function(x){ return x.ad === ad; });
+    if (d && Array.from(sel.options).some(function(o){ return o.value === d.id; })) { sel.value = d.id; depoAdi = ad; toast('Depo otomatik seçildi: ' + ad); }
+  }
+  const depoBilgisi = (depoAdi && depolarK[depoAdi]) ? depolarK[depoAdi] : null;
+  const rafListe = depoBilgisi ? [[depoBilgisi.raf, depoBilgisi.rafMiktar], [depoBilgisi.raf2, depoBilgisi.raf2Miktar], [depoBilgisi.raf3, depoBilgisi.raf3Miktar]].filter(function(p){ return p[0]; }) : [];
+  const raflar = rafListe.map(function(p){ return p[0]; });
   $('tpSeciliKutu').style.display = 'block';
-  $('tpSeciliKutu').innerHTML = '<b>' + tpSeciliKart.malzeme + '</b> · ' + tpSeciliKart.stokKodu + ' · ' + (tpSeciliKart.birim||'—') + ' · raf: ' + (raflar.length ? raflar.join(' / ') : '—');
-  // Tek bir bilinen raf varsa otomatik doldur; birden fazla varsa secim yapmasi icin bos birak
-  $('tpRaf').value = raflar.length === 1 ? raflar[0] : '';
+  $('tpSeciliKutu').innerHTML = '<b>' + tpSeciliKart.malzeme + '</b> · ' + tpSeciliKart.stokKodu + ' · ' + (tpSeciliKart.birim||'—') + ' · raf: ' + (raflar.length ? raflar.join(' / ') : '—') + depoDagilimHtml(tpSeciliKart);
+  // Raf otomatik: çıkışta stoğu olan ilk raf, girişte ana raf
+  let secRaf = '';
+  if (rafListe.length) {
+    const dolu = rafListe.find(function(p){ return Number(p[1]) > 0; });
+    secRaf = (tip !== 'GİRİŞ' && dolu) ? dolu[0] : rafListe[0][0];
+  }
+  $('tpRaf').value = secRaf;
   $('tpAramaKod').value = ''; $('tpAramaSonuc').style.display = 'none';
   $('tpMiktar').focus();
 }
@@ -9870,6 +10049,7 @@ const KISAYOL = (function () {
       { ad: 'fgpanel', modal: true, acik: fgPanelAcik, kapat: function () { tikla('#fgVazgec') || (q('#fgPanel').hidden = true); }, kirli: function () { return fgKirli; } },
       { ad: 'fg', modal: true, acik: fgAcik, kapat: function () { fgKapat(); } },
       { ad: 'fisdetay', modal: true, acik: fisDetayAcik, kapat: function () { fisDetayKapatDogrudan(); }, kirli: function () { return typeof fisDetayKirli === 'function' && fisDetayKirli(); } },
+      { ad: 'kartpen', modal: true, acik: function () { const v = q('#view-yenikart'); return !!v && v.classList.contains('kp'); }, kapat: function () { kpKapatGit(); } },
       { ad: 'hizli', modal: true, acik: function () { const s = q('#hizliSheet'); return !!s && s.classList.contains('on'); }, kapat: function () { hizliSheetKapat(); } },
       { ad: 'pop', modal: false, acik: function () { const p = q('#popUi'); return !!p && p.classList.contains('on'); }, kapat: function () { uiPopKapat(); } },
       { ad: 'menu', modal: false, acik: function () { const s = q('#sidebarNav'); return !!s && s.classList.contains('open'); }, kapat: function () { kayanMenuyuKapat(); } },
