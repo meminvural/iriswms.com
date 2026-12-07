@@ -964,7 +964,7 @@ body.sz-acik .sz-backdrop{display:block}
       <div class="navgrp depoOnly" data-grp="zimmet" data-varsayilan="acik">
         <button type="button" class="navsec navhead" aria-expanded="true"><span>Zimmet ve hasar</span><svg class="ic chev"><use href="#i-right"/></svg></button>
         <div class="navitems">
-          <a data-view="stokzimmet" class="depoOnly" data-uyeler="demirbas,zimmetler,zimmetkontrol,hasarkesinti,zimmetraporlar"><svg class="ic"><use href="#i-user"/></svg><span class="lbl">Zimmet Merkezi</span></a>
+          <a data-view="zimmetler" data-uyeler="stokzimmet,demirbas,zimmetkontrol,hasarkesinti,zimmetraporlar" class="depoOnly"><svg class="ic"><use href="#i-user"/></svg><span class="lbl">Zimmet Merkezi</span></a>
         </div>
       </div>
       <div class="navgrp" data-grp="yonetim" data-varsayilan="acik">
@@ -3084,7 +3084,7 @@ const I18N_NAV = {
   sayim: { tr:'🧮 Sayım', en:'🧮 Stock Count' },
   hizli: { tr:'⚡ Hızlı Çıkış', en:'⚡ Quick Exit' },
   raporlar: { tr:'📈 Raporlar & Formlar', en:'📈 Reports & Forms' },
-  stokzimmet: { tr:'🧰 Zimmet Merkezi', en:'🧰 Custody Center' },
+  zimmetler: { tr:'🧰 Zimmet Merkezi', en:'🧰 Custody Center' },
   kullanicilar: { tr:'⚙️ Yönetim', en:'⚙️ Administration' },
   ayarlar: { tr:'⚙️ Ayarlar', en:'⚙️ Settings' },
   araclar: { tr:'🛠️ Araçlar', en:'🛠️ Tools' }
@@ -3153,7 +3153,7 @@ const HUBLAR = [
   { ana: 'karekod', sek: [['karekod','Raf Ara / Tara',''],['raf','Raf Yönetimi','adminOnly']] },
   { ana: 'irsaliye', sek: [['irsaliye','Transfer / İrsaliye','depoOnly'],['sayim','Sayım','depoOnly']] },
   { ana: 'talep', sek: [['talep','Depo Malzeme Talebi',''],['satinalma','Satın Alma Talepleri','depoOnly']] },
-  { ana: 'stokzimmet', sek: [['zimmetler','Zimmet Kayıtları','depoOnly'],['stokzimmet','Malzeme Zimmetle','depoOnly'],['demirbas','Demirbaşlar','depoOnly'],['zimmetkontrol','Kontrol','depoOnly'],['hasarkesinti','Hasar & Kesinti','depoOnly'],['zimmetraporlar','Raporlar','depoOnly']] },
+  { ana: 'zimmetler', sek: [['zimmetler','Zimmet Kayıtları','depoOnly'],['stokzimmet','Malzeme Zimmetle','depoOnly'],['demirbas','Demirbaşlar','depoOnly'],['zimmetkontrol','Kontrol','depoOnly'],['hasarkesinti','Hasar & Kesinti','depoOnly'],['zimmetraporlar','Raporlar','depoOnly']] },
   { ana: 'raporlar', sek: [['raporlar','Raporlar',''],['formlar','Formlar',''],['veriindirme','Veri İndirme','adminOnly']] },
   { ana: 'kullanicilar', sek: [['kullanicilar','Kullanıcılar','adminOnly'],['ayarlar','Ayarlar','adminOnly'],['duzeltme','Kayıt Düzeltme','adminOnly'],['denetim','Sistem Kayıtları','adminOnly'],['araclar','Araçlar','adminOnly'],['aktivitekaydi','Aktivite Kaydı','superAdminOnly']] }
 ];
@@ -3167,6 +3167,10 @@ function hubBarCiz(name) {
     return '<button type="button" role="tab" class="hubtab ' + t[2] + (t[0] === name ? ' on' : '') + '" aria-selected="' + (t[0] === name) + '" data-hubgit="' + t[0] + '">' + i18nT(t[1]) + '</button>';
   }).join('');
 }
+document.querySelectorAll('#navList a[data-uyeler]').forEach(function (a) {
+  const h = HUBLAR.find(function (x) { return x.ana === a.dataset.view; });
+  if (h) a.title = h.sek.map(function (t) { return t[1]; }).join(' · ');
+});
 document.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('[data-hubgit]'); if (b) goView(b.dataset.hubgit); });
 function goView(name) {
   const _oncekiView = (document.querySelector('.view.active') || {}).id;
@@ -3242,7 +3246,7 @@ function kpKur() {
   Array.from(v.children).forEach(function (c) { icerik.appendChild(c); });
   const pane = document.createElement('div'); pane.id = 'kpPane'; pane.className = 'card'; pane.dataset.kp = 'ozel'; icerik.appendChild(pane);
   v.appendChild(kutu);
-  $('kpKapatBtn').addEventListener('click', kpKapatGit);
+  $('kpKapatBtn').addEventListener('click', function () { kpKapatGit(); });
   $('kpMenu').addEventListener('click', function (e) { const b = e.target.closest('[data-kpsek]'); if (b) kpSekme(b.dataset.kpsek); });
   $('kpMenu').addEventListener('keydown', function (e) {
     if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) < 0) return;
@@ -3251,8 +3255,14 @@ function kpKur() {
     const n = l[(i + (/Down|Right/.test(e.key) ? 1 : l.length - 1)) % l.length]; kpSekme(n.dataset.kpsek); n.focus();
   });
   v.addEventListener('click', function (e) { if (e.target === v) kpKapatGit(); });
+  const kirliYap = function (e) { if (v.classList.contains('kp') && e.target.closest && e.target.closest('[data-kp="bilgi"]') && e.isTrusted) KP.kirli = true; };
+  v.addEventListener('input', kirliYap); v.addEventListener('change', kirliYap);
 }
-function kpKapatGit() { goView(KP.onc && KP.onc !== 'yenikart' ? KP.onc : 'ara'); }
+function kpKapatGit(zorla) {
+  if (zorla !== true && KP.kirli && !confirm(i18nT('Kaydedilmemiş değişiklikler var. Kapatırsanız kaybolur. Kapatılsın mı?'))) return;
+  KP.kirli = false;
+  goView(KP.onc && KP.onc !== 'yenikart' ? KP.onc : 'ara');
+}
 function kpAc(onc) {
   kpKur();
   const v = $('view-yenikart');
@@ -3265,6 +3275,7 @@ function kpAc(onc) {
   $('kpKod').textContent = yeni ? '' : (k ? k.stokKodu : '');
   $('kpDurum').innerHTML = (!yeni && k && typeof durumPill === 'function') ? durumPill(k.durum) : '';
   document.querySelector('#view-yenikart .kp-hizli').style.display = yeni ? 'none' : '';
+  KP.kirli = false;
   kpMenuCiz(yeni); kpSekme('bilgi');
 }
 function kpKapat() {
@@ -10049,7 +10060,7 @@ const KISAYOL = (function () {
       { ad: 'fgpanel', modal: true, acik: fgPanelAcik, kapat: function () { tikla('#fgVazgec') || (q('#fgPanel').hidden = true); }, kirli: function () { return fgKirli; } },
       { ad: 'fg', modal: true, acik: fgAcik, kapat: function () { fgKapat(); } },
       { ad: 'fisdetay', modal: true, acik: fisDetayAcik, kapat: function () { fisDetayKapatDogrudan(); }, kirli: function () { return typeof fisDetayKirli === 'function' && fisDetayKirli(); } },
-      { ad: 'kartpen', modal: true, acik: function () { const v = q('#view-yenikart'); return !!v && v.classList.contains('kp'); }, kapat: function () { kpKapatGit(); } },
+      { ad: 'kartpen', modal: true, acik: function () { const v = q('#view-yenikart'); return !!v && v.classList.contains('kp'); }, kapat: function () { kpKapatGit(true); }, kirli: function () { return !!KP.kirli; } },
       { ad: 'hizli', modal: true, acik: function () { const s = q('#hizliSheet'); return !!s && s.classList.contains('on'); }, kapat: function () { hizliSheetKapat(); } },
       { ad: 'pop', modal: false, acik: function () { const p = q('#popUi'); return !!p && p.classList.contains('on'); }, kapat: function () { uiPopKapat(); } },
       { ad: 'menu', modal: false, acik: function () { const s = q('#sidebarNav'); return !!s && s.classList.contains('open'); }, kapat: function () { kayanMenuyuKapat(); } },
