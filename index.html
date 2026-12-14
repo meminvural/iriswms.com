@@ -8299,9 +8299,10 @@ const VI_KOLONLAR = {
     ['onaylanan','Onaylanan'], ['durum','Durum'], ['aciklama','Açıklama']
   ],
   zimmetler: [
-    ['zimmetNo','Zimmet No'], ['demirbasKodu','Demirbaş Kodu'], ['demirbasAdi','Demirbaş Adı'], ['personel','Personel'],
-    ['departman','Departman'], ['teslimTarihi','Teslim Tarihi'], ['teslimEden','Teslim Eden'], ['durum','Durum'],
-    ['iadeTarihi','İade Tarihi'], ['iadeDurumu','İade Durumu'], ['kontrolEden','Kontrol Eden'], ['aciklama','Açıklama']
+    ['tarih','Tarih'], ['formNo','Form No'], ['personelNo','Personel ID No'], ['personelAd','Personel Adı-Soyadı'],
+    ['ekipmanTr','Ekipman Açıklaması (TR)'], ['ekipmanEn','Ekipman Açıklaması (İNG)'], ['markaModel','Marka-Model'], ['seriNo','Seri No'],
+    ['miktar','Miktar'], ['durum','Durum'], ['gorev','Görev-Pozisyon'], ['departman','Departman'],
+    ['iseGiris','İşe Giriş Tarihi'], ['istenCikis','İşten Çıkış Tarihi'], ['iadeTarihi','Zimmet İade Tarihi'], ['aciklama','Açıklama']
   ],
   transferler: [
     ['transferNo','Transfer No'], ['tarih','Tarih'], ['stokKodu','Stok Kodu'], ['malzeme','Malzeme'],
@@ -8393,6 +8394,27 @@ $('viExcelBtn').addEventListener('click', function() {
   try {
     const tip = $('viTip').value;
     const baslik = VI_BASLIKLAR[tip];
+    if (tip === 'zimmetler') {
+      // Zimmet aktarım (yükleme) Excel'i ile aynı düzen: ZIMMETLER sayfası, 16 sütun, çift dilli başlık; son sütun Açıklama
+      const VI_ZIMMET_EXCEL = [
+        ['tarih','Tarih\nDate',12], ['formNo','Form No\nForm Number',24], ['personelNo','Personel ID No\nEmployee ID No',20], ['personelAd','Personel Adı-Soyadı\nEmployee Full Name',34],
+        ['ekipmanTr','Ekipman Açıklaması (TR)\nEquipment Description (TR)',40], ['ekipmanEn','Ekipman Açıklaması (İNG)\nEquipment Description (EN)',40],
+        ['markaModel','Marka-Model\nBrand-Model',22], ['seriNo','Seri No\nSerial No',19], ['miktar','Miktar\nQuantity',10], ['durum','Durum\nCondition',12],
+        ['gorev','Görev-Pozisyon\nJob Position',36], ['departman','Departman\nDepartment',24], ['iseGiris','İşe Giriş Tarihi\nJoin Date',16],
+        ['istenCikis','İşten Çıkış Tarihi\nTerminated Date',18], ['iadeTarihi','Zimmet İade Tarihi\nAsset Return Date',20], ['aciklama','Açıklama\nRemarks',32]
+      ];
+      const aoaZ = [VI_ZIMMET_EXCEL.map(function(k){ return k[1]; })].concat(viSonSatirlar.map(function(row){
+        return VI_ZIMMET_EXCEL.map(function(k){ const v = row[k[0]]; return (v == null || v === '') ? null : v; });
+      }));
+      const wsZ = XLSX.utils.aoa_to_sheet(aoaZ);
+      wsZ['!cols'] = VI_ZIMMET_EXCEL.map(function(k){ return { wch: k[2] }; });
+      wsZ['!rows'] = [{ hpx: 38 }];
+      wsZ['!autofilter'] = { ref: 'A1:P' + aoaZ.length };
+      const wbZ = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wbZ, wsZ, 'ZIMMETLER');
+      excelKaydet(wbZ, 'IRIS_WMS_zimmetler_' + new Date().toISOString().slice(0,10) + '.xlsx');
+      return;
+    }
     const baslikSatiri = ['IRIS WAREHOUSE MANAGEMENT SYSTEM (WMS) — ' + baslik.toUpperCase()];
     const bilgiSatiri = ['Oluşturulma: ' + new Date().toLocaleString('tr-TR') + '   |   Kayıt sayısı: ' + viSonSatirlar.length];
     const basliklar = viSonKolonlar.map(function(k){ return k[1]; });
