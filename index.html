@@ -10002,38 +10002,32 @@ function tutanakPdfIndir(t) {
 })();
 
 
-// ── Excel raporu: süzülmüş liste + özet + kontrol gerekenler + form çakışmaları ──
+// ── Excel raporu: süzülmüş liste, aktarım (yükleme) Excel'iyle aynı düzen — tek sayfa 'ZIMMETLER', 16 sütun, son sütun Açıklama ──
 function zmExcelIndir() {
   if (typeof XLSX === 'undefined') { toast(i18nT('Excel kütüphanesi yüklenemedi. Uygulamayı yeniden başlatıp tekrar deneyin.'), true); return; }
-  const liste = zmFiltrele();
+  const liste = zmFiltrele().slice().sort(function (a, b) { return (new Date(a.teslimTarihi) - new Date(b.teslimTarihi)) || ((a.zimmetNo || 0) - (b.zimmetNo || 0)); });
   if (!liste.length) { toast(i18nT('İndirilecek kayıt yok.'), true); return; }
-  const bas = ['Zimmet No', 'Form No', 'Sicil No', 'Personel', 'Departman', 'Görev', 'Ekipman (TR)', 'Ekipman (EN)', 'Marka / Model', 'Seri No', 'Ekipman Durumu', 'Miktar', 'Teslim Tarihi', 'Durum', 'İade Tarihi', 'İade Durumu', 'Kontrol Notu'];
-  const satir = function (z) { return [z.zimmetNo, z.formNo || '', z.personelNo || '', z.personel || '', z.personelDepartman || z.departman || '', z.personelGorev || '', z.ekipmanAdi || z.malzeme || z.demirbasAdi || '', z.ekipmanAdiEn || '',
-    z.markaModel || '', z.seriNo || '', zimmetDurumTr(z.ekipmanDurumu), z.miktar, zimmetTarih(z.teslimTarihi), z.durum, zimmetTarih(z.iadeTarihi), z.iadeDurumu || '', z.aktarimNotu || '']; };
-  const genislik = [10, 14, 10, 30, 22, 18, 30, 24, 18, 18, 14, 8, 13, 12, 13, 12, 60].map(function (w) { return { wch: w }; });
-  const formlar = {}, kisiler = {}; let aktif = 0, iade = 0, devir = 0, kontrol = 0;
-  const formBilgi = {};
-  liste.forEach(function (z) {
-    if (z.formNo) { formlar[z.formNo] = 1; const b = formBilgi[z.formNo] = formBilgi[z.formNo] || { kisi: {}, tarih: {}, satir: 0 }; b.kisi[z.personelNo || z.personel || '?'] = z.personel; b.tarih[zimmetTarih(z.teslimTarihi)] = 1; b.satir++; }
-    const k = z.personelNo || z.personel; if (k) kisiler[k] = 1; if (z.durum === 'Aktif') aktif++; else if (z.durum === 'Devredildi') devir++; else iade++; if (z.aktarimNotu) kontrol++;
-  });
-  const filtre = [($('zmAra') || {}).value || '', ($('zmKontrol') && $('zmKontrol').checked) ? 'Yalnızca kontrol gerekenler' : '', (($('zmFiltre') || {}).value ? $('zmFiltre').selectedOptions[0].textContent : '')].filter(Boolean).join(' · ') || 'Yok (tüm kayıtlar)';
+  const SUT = [
+    ['Tarih\nDate', 12], ['Form No\nForm Number', 24], ['Personel ID No\nEmployee ID No', 20], ['Personel Adı-Soyadı\nEmployee Full Name', 34],
+    ['Ekipman Açıklaması (TR)\nEquipment Description (TR)', 40], ['Ekipman Açıklaması (İNG)\nEquipment Description (EN)', 40],
+    ['Marka-Model\nBrand-Model', 22], ['Seri No\nSerial No', 19], ['Miktar\nQuantity', 10], ['Durum\nCondition', 12],
+    ['Görev-Pozisyon\nJob Position', 36], ['Departman\nDepartment', 24], ['İşe Giriş Tarihi\nJoin Date', 16],
+    ['İşten Çıkış Tarihi\nTerminated Date', 18], ['Zimmet İade Tarihi\nAsset Return Date', 20], ['Açıklama\nRemarks', 32]
+  ];
+  const bos = function (v) { return (v == null || v === '') ? null : v; };
+  const satir = function (z) {
+    return [bos(zimmetTarih(z.teslimTarihi)), bos(z.formNo), bos(z.personelNo), bos(z.personel), bos(z.ekipmanAdi || z.malzeme || z.demirbasAdi), bos(z.ekipmanAdiEn),
+      bos(z.markaModel), bos(z.seriNo), (z.miktar == null ? 1 : Number(z.miktar)), bos(z.ekipmanDurumu ? String(z.ekipmanDurumu).toUpperCase() : ''),
+      bos(z.personelGorev || z.gorev), bos(z.departman || z.personelDepartman), bos(zimmetTarih(z.personelIseGiris)), bos(zimmetTarih(z.personelIstenCikis)),
+      bos(zimmetTarih(z.iadeTarihi)), bos(z.aciklama || z.kontrolNotu)];
+  };
+  const aoa = [SUT.map(function (k) { return k[0]; })].concat(liste.map(satir));
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = SUT.map(function (k) { return { wch: k[1] }; });
+  ws['!rows'] = [{ hpx: 38 }];
+  ws['!autofilter'] = { ref: 'A1:P' + aoa.length };
   const wb = XLSX.utils.book_new();
-  const ozet = XLSX.utils.aoa_to_sheet([['IRIS WMS - Zimmet Kayıtları Raporu'], [], ['Rapor tarihi', new Date().toLocaleString('tr-TR')], ['Uygulanan filtre', filtre], [],
-    ['Kayıt sayısı', liste.length], ['Aktif zimmet', aktif], ['İade edilmiş', iade], ['Form sayısı', Object.keys(formlar).length], ['Personel sayısı', Object.keys(kisiler).length], ['Kontrol gerekli kayıt', kontrol], [],
-    ['Not', 'Zimmet verme ve iade işlemleri stoğu etkilemez. "Kontrol Gerekli" sayfasındaki kayıtlar Zimmet Kontrol verisinden aktarılırken tespit edilen tutarsızlıklardır; düzeltme daha sonra yapılacaktır.']]);
-  ozet['!cols'] = [{ wch: 26 }, { wch: 90 }];
-  XLSX.utils.book_append_sheet(wb, ozet, 'Özet');
-  const ana = XLSX.utils.aoa_to_sheet([bas].concat(liste.map(satir))); ana['!cols'] = genislik;
-  XLSX.utils.book_append_sheet(wb, ana, 'Zimmet Kayıtları');
-  const isaretli = liste.filter(function (z) { return z.aktarimNotu; });
-  if (isaretli.length) { const k = XLSX.utils.aoa_to_sheet([bas].concat(isaretli.map(satir))); k['!cols'] = genislik; XLSX.utils.book_append_sheet(wb, k, 'Kontrol Gerekli'); }
-  const cak = Object.keys(formBilgi).filter(function (f) { return Object.keys(formBilgi[f].kisi).length > 1 || Object.keys(formBilgi[f].tarih).length > 1; });
-  if (cak.length) {
-    const c = XLSX.utils.aoa_to_sheet([['Form No', 'Satır Sayısı', 'Farklı Personel', 'Personeller', 'Farklı Tarih', 'Tarihler']].concat(cak.map(function (f) { const b = formBilgi[f]; return [f, b.satir, Object.keys(b.kisi).length, Object.keys(b.kisi).map(function (k) { return b.kisi[k] + ' (' + k + ')'; }).join('; '), Object.keys(b.tarih).length, Object.keys(b.tarih).join('; ')]; })));
-    c['!cols'] = [{ wch: 14 }, { wch: 12 }, { wch: 16 }, { wch: 70 }, { wch: 12 }, { wch: 40 }];
-    XLSX.utils.book_append_sheet(wb, c, 'Form Çakışmaları');
-  }
+  XLSX.utils.book_append_sheet(wb, ws, 'ZIMMETLER');
   excelKaydet(wb, 'IRIS_WMS_Zimmet_Kayitlari_' + new Date().toISOString().slice(0, 10) + '.xlsx');
   toast(i18nT('Excel raporu indirildi.'));
 }
