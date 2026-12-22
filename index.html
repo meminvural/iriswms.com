@@ -1577,6 +1577,7 @@ body.sz-acik .sz-backdrop{display:block}
             </div>
             <div style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px">
               <div style="font-weight:700;font-size:13.5px">Zimmet Ver</div>
+              <div id="szTeslimTarihGrup"><label style="display:block;font-size:12px;font-weight:700;color:var(--ink,inherit);margin-bottom:4px">Teslim tarihi <span style="color:var(--danger)">*</span> <span style="font-weight:400">(varsayılan bugün; geçmiş tarihli zimmet için değiştirin)</span></label><input id="szTeslimTarih" type="date" style="width:100%;max-width:240px"></div>
         <div id="szSerbestAlanlar" class="sz-serbest" style="display:none">
           <div><label>Zimmet form no <span style="font-weight:400">(boş bırakılırsa sistem otomatik U-ZTF numarası verir)</span></label><div style="display:flex;gap:6px"><input id="szsFormNo" placeholder="örn. U-ZTF-1472" autocomplete="off"><button type="button" class="btn btn-ghost btn-sm" id="szsFormOner">Sonraki no</button></div></div>
           <div style="position:relative"><label>Personel adı <span style="color:var(--danger)">*</span> <span style="font-weight:400">(yazarak arayın; listeden seçmek zorunlu değil)</span></label><input id="szsPersAd" placeholder="Ad Soyad" autocomplete="off"><div class="szp-sonuc" id="szsPersSonuc"></div></div>
@@ -1591,7 +1592,6 @@ body.sz-acik .sz-backdrop{display:block}
               <div id="szPersonelGrup"><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px">Personel (listeden)</label><select id="szPersonel" style="width:100%"><option value="">Seçin…</option></select></div>
               <div id="szPersonelSerbestGrup"><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px">veya serbest isim</label><input id="szPersonelSerbest" placeholder="Listede yoksa buraya yazın"></div>
               <div><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px">Departman</label><select id="szDepartman" style="width:100%"><option value="">Seçin…</option></select></div>
-              <div id="szTeslimTarihGrup"><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px">Teslim tarihi <span style="color:var(--danger)">*</span> <span style="font-weight:400">(varsayılan bugün; geçmiş tarihli zimmet için değiştirin)</span></label><input id="szTeslimTarih" type="date" style="width:100%"></div>
               <div><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px">Açıklama / Note <span style="font-weight:400">(tüm malzemeler için, opsiyonel)</span></label><textarea id="szAciklama" rows="2" placeholder="Ek açıklama yazabilirsiniz" style="width:100%;resize:vertical"></textarea></div>
               <div><label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px">📷 Fotoğraf <span style="font-weight:400">(opsiyonel)</span></label>
                 <input id="szFoto" type="file" accept="image/*" capture="environment" style="width:100%;font-size:12px">
