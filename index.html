@@ -248,7 +248,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--primary)}
 .seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
 #bildirimRozet{position:absolute;top:2px;right:2px;background:var(--s-yok-solid);color:#fff;font-size:10.5px;font-weight:700;border-radius:999px;min-width:17px;height:17px;line-height:17px;text-align:center;padding:0 4px;border:2px solid var(--surface);box-sizing:content-box}
 #bildirimDropdown{position:absolute;right:0;top:calc(100% + 10px);width:min(320px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-pop);z-index:260;padding:10px;max-height:70vh;overflow-y:auto}
-main{padding:22px calc(24px + var(--sar)) 48px calc(24px + var(--sal));max-width:1500px;width:100%;margin:0 auto;flex:1}
+main{padding:22px calc(24px + var(--sar)) 48px calc(24px + var(--sal));max-width:1500px;width:100%;margin:0 auto;flex:1;min-width:0}
+/* Güvenlik ağı: herhangi bir öğe yatay taşsa bile sayfa genişlemesin/uzaklaşmasın (mobil tarayıcılar "sığdır" yapıp küçültüyor) */
+@supports (overflow:clip){main{overflow-x:clip}}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
 .tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:350;grid-template-columns:repeat(5,1fr);align-items:center;background:var(--surface);border-top:1px solid var(--line);padding:6px calc(6px + var(--sar)) calc(6px + var(--sab)) calc(6px + var(--sal))}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:10px;font-size:11.5px;font-weight:500;color:var(--ink-3)}
 .tab.on{color:var(--primary)}
@@ -339,6 +342,10 @@ main{padding:22px calc(24px + var(--sar)) 48px calc(24px + var(--sal));max-width
 .itemrow:last-child{border-bottom:none}
 .itemrow .nm{font-weight:600;font-size:15.5px}
 .itemrow .meta{font-size:13.5px;color:var(--ink-3);margin-top:2px}
+/* Mobil: boşluksuz uzun malzeme adı satırı genişletip sayfayı yana taşırmasın (tarayıcı sayfayı küçültüp sola sıkıştırıyordu) */
+.itemrow>div:first-child{min-width:0;flex:1 1 auto}
+.itemrow .nm,.itemrow .meta{overflow-wrap:anywhere;word-break:break-word}
+.itemrow>:not(:first-child){flex:none}
 .seg{display:flex;gap:8px;margin-bottom:14px}
 .seg label{flex:1;text-align:center;padding:10px;border:1.5px solid var(--line-strong);border-radius:10px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--ink-2);background:var(--surface)}
 .seg input{display:none}
