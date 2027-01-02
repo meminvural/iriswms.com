@@ -3801,7 +3801,7 @@ async function pmKartEslesSec(j) {
   if (!confirm('"' + s.aciklama + '" kalemi ' + k.stok_kodu + ' — ' + k.malzeme + ' kartıyla eşleştirilecek. Onaylıyor musunuz?')) return;
   try {
     const r = await pmApi('kalem_kart_ata', { siparis_kalem_id: s.id, kart_id: k.id });
-    s.kart_id = r.kart_id; s.stok_kodu = r.stok_kodu;
+    s.kart_id = r.kart_id; s.stok_kodu = r.stok_kodu; s.aciklama = r.malzeme;
     toast('Eşleştirildi: ' + r.stok_kodu + ' — ' + r.malzeme); pmKartPanelKapat(); pmGrnCiz();
   } catch (e) { toast(e.message, true); }
 }
@@ -3814,7 +3814,7 @@ async function pmKartYeniKaydet() {
   const b = $('pmKpKaydet'); b.disabled = true; b.textContent = 'Kaydediliyor…';
   try {
     const r = await pmApi('kart_olustur_ata', { siparis_kalem_id: s.id, kart: { malzeme: ad, kategori_id: $('pmKpKat').value, birim_id: $('pmKpBirim').value, min_stok: $('pmKpMin').value, max_stok: $('pmKpMax').value, fiyat: $('pmKpFiyat').value } });
-    s.kart_id = r.kart_id; s.stok_kodu = r.stok_kodu;
+    s.kart_id = r.kart_id; s.stok_kodu = r.stok_kodu; s.aciklama = r.malzeme;
     toast('Yeni stok kartı açıldı: ' + r.stok_kodu + ' — ' + r.malzeme); pmKartPanelKapat(); pmGrnCiz();
   } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Kartı Aç ve Kaleme Ata'; }
 }
