@@ -4310,8 +4310,8 @@ function pnDepoKartlariCiz() {
 async function pnUyarilarCiz() {
   const el = $('pnUyarilar'); if (!el) return;
   const d = PN.d || {}, g = window._apiYazmaSayaci || 0;
-  if (!PN.uy || PN.uyG !== g) {
-    PN.uyG = g;
+  if ((!PN.uy || PN.uyG !== g) && Date.now() - (PN.uyT || 0) > 30000) {
+    PN.uyG = g; PN.uyT = Date.now();
     bkApi({ action: 'uyari_ozet', v: 2 }).then(function (r) { PN.uy = r; pnUyarilarCiz(); }).catch(function () { PN.uy = PN.uy || {}; });
   }
   const uy = PN.uy || {}, s = (d.durum || {}), l = [];
