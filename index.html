@@ -2737,7 +2737,7 @@ async function api(path, opts) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) { if (state.token && /oturum/i.test(data.error || '')) window._oturumGecersiz = true; throw new Error(data.error || ('İstek başarısız (' + res.status + ')')); }
     if (state.token) window._oturumGecersiz = false;
-    if ((opts.method || 'GET') !== 'GET' && !/^(get-|reports|export-data|system-health)/.test(endpointAdi) && !(opts.body && /^(getir|getir_cok|ayarlar|fis_listele|fis_detay|sonraki_form_no|listele)$/.test(opts.body.action || ''))) window._apiYazmaSayaci = (window._apiYazmaSayaci || 0) + 1;
+    if ((opts.method || 'GET') !== 'GET' && !/^(get-|reports|export-data|system-health)/.test(endpointAdi) && !(opts.body && /^(getir|getir_cok|ayarlar|fis_listele|fis_detay|sonraki_form_no|listele|uyari_ozet|barkodlu_idler|kart_ozet|coz|raf_ac|lokasyon_listesi)$/.test(opts.body.action || ''))) window._apiYazmaSayaci = (window._apiYazmaSayaci || 0) + 1;
     return data;
   } catch (e) {
     const cevrimdisiMi = !navigator.onLine || (e instanceof TypeError);
@@ -4312,7 +4312,7 @@ async function pnUyarilarCiz() {
   const d = PN.d || {}, g = window._apiYazmaSayaci || 0;
   if (!PN.uy || PN.uyG !== g) {
     PN.uyG = g;
-    bkApi({ action: 'uyari_ozet' }).then(function (r) { PN.uy = r; pnUyarilarCiz(); }).catch(function () { PN.uy = PN.uy || {}; });
+    bkApi({ action: 'uyari_ozet', v: 2 }).then(function (r) { PN.uy = r; pnUyarilarCiz(); }).catch(function () { PN.uy = PN.uy || {}; });
   }
   const uy = PN.uy || {}, s = (d.durum || {}), l = [];
   const ekle = function (n, cls, ic, metin, view, chip) { if (n > 0 && izinVarMi(view)) l.push('<button type="button" class="pn-uy ' + cls + '" data-pnuy="' + view + (chip ? ':' + chip : '') + '">' + pnIc(ic) + fmt(n) + ' ' + i18nT(metin) + '</button>'); };
