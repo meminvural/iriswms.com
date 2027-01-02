@@ -3472,7 +3472,7 @@ async function pmTalepYukle() {
       { h: 'Talep Eden', f: function (x) { return pmE(x.talep_eden || '—'); } }, { h: 'İstenen Tarih', f: function (x) { return pmD(x.istenen_tarih); } },
       { h: 'Kalem', r: 1, f: function (x) { return x.kalem_sayisi; } }, { h: 'İstenen', r: 1, f: function (x) { return pmN(x.toplam_istenen); } },
       { h: 'Sipariş', r: 1, f: function (x) { return pmN(x.toplam_siparis); } }, { h: 'Onay', f: function (x) { return pmPill(x.onay_durumu); } },
-      { h: 'Durum', f: function (x) { return pmPill(x.durum); } }, { h: '📎', r: 1, f: function (x) { return x.belge_sayisi || ''; } }
+      { h: 'Durum', f: function (x) { return pmPill(x.durum); } }, { h: 'EKLER', f: function (x) { return x.belge_sayisi > 0 ? '<span class="pill info" title="Ekli belge sayısı">📎 ' + x.belge_sayisi + '</span>' : '<span style="color:var(--muted)">—</span>'; } }
     ], r.items, 'id');
   } catch (e) { $('pmTList').innerHTML = '<div class="empty">' + pmE(e.message) + '</div>'; }
 }
@@ -3544,7 +3544,7 @@ async function pmTalepForm() {
     '<div class="field"><label>Onay Durumu</label><select id="pmFOnay"><option value="Onay Bekliyor">Onay Bekliyor</option>' + (pmIzin('approve') ? '<option value="Onaylandı">Onaylandı</option>' : '') + '</select></div>' +
     '</div><div class="field"><label>Notlar</label><input id="pmFNot"></div>' +
     '<div class="pm-h">Malzemeler</div>' + pmKartKutusu('talep') + '<div id="pmSatirKutu" style="margin-top:10px"></div>' +
-    '<div class="field" style="margin-top:12px"><label>İmzalı Talep Formu (PDF / resim, opsiyonel)</label><input type="file" id="pmFDosya" accept=".pdf,image/*,.doc,.docx"></div>' +
+    '<div class="field" style="margin-top:12px"><label>EKLER — İmzalı Talep Formu (PDF / resim, opsiyonel)</label><input type="file" id="pmFDosya" accept=".pdf,image/*,.doc,.docx"></div>' +
     '<button type="button" class="btn btn-primary btn-block" id="pmFKaydet" onclick="pmTalepKaydet()">Talebi Oluştur</button>');
   pmSatirYenile('talep');
 }
@@ -3574,9 +3574,9 @@ function pmBelgeBlok(tip, id, belgeler, tipler, yenile) {
     return '<div class="pm-doc"><span>📎 <b>' + pmE(PM_BELGE[b.belge_tipi] || b.belge_tipi) + '</b> · ' + pmE(b.dosya_adi || '') + ' <span style="color:var(--muted)">' + pmD(b.created_at) + '</span></span><span>' +
       (b.url ? '<a class="btn btn-ghost btn-sm" href="' + pmE(b.url) + '" target="_blank" rel="noopener">Aç</a> ' : '') +
       (pmIzin('delete') ? '<button type="button" class="btn btn-ghost btn-sm" onclick="pmBelgeSil(\'' + b.id + '\',\'' + yenile + '\')">Sil</button>' : '') + '</span></div>';
-  }).join('') : '<div class="empty" style="padding:8px">Belge yok.</div>';
+  }).join('') : '<div class="empty" style="padding:8px">Ek yok.</div>';
   const yukle = pmIzin('create') ? '<div class="pm-up"><select id="pmBTip">' + tipler.map(function (t) { return '<option value="' + t + '">' + PM_BELGE[t] + '</option>'; }).join('') + '</select><input type="file" id="pmBDosya" accept=".pdf,image/*,.doc,.docx,.xls,.xlsx"><button type="button" class="btn btn-navy btn-sm" onclick="pmBelgeYukleBtn(\'' + tip + '\',\'' + id + '\',\'' + yenile + '\')">⬆ Yükle</button></div>' : '';
-  return '<div class="pm-h">Belgeler</div>' + liste + yukle;
+  return '<div class="pm-h">EKLER' + (belgeler.length ? ' <span class="pill info" style="margin-left:6px">📎 ' + belgeler.length + '</span>' : '') + '</div>' + liste + yukle;
 }
 async function pmBelgeYukleBtn(tip, id, yenile) {
   const f = $('pmBDosya').files[0]; if (!f) { toast('Dosya seçin.', true); return; }
@@ -3619,7 +3619,7 @@ async function pmSiparisYukle() {
       { h: 'Sipariş No', f: function (x) { return '<b>' + pmE(x.siparis_no) + '</b>'; } }, { h: 'Talep', f: function (x) { return pmE(x.talep_no || '—'); } }, { h: 'Tedarikçi', f: function (x) { return pmE(x.tedarikci_ad || '—'); } },
       { h: 'Tarih', f: function (x) { return pmD(x.tarih); } }, { h: 'Beklenen Teslim', f: function (x) { return pmD(x.beklenen_teslim) + (x.gecikmis ? ' <span class="pill danger">Gecikmiş</span>' : ''); } },
       { h: 'Sipariş', r: 1, f: function (x) { return pmN(x.toplam_siparis); } }, { h: 'Kabul', r: 1, f: function (x) { return pmN(x.kabul_toplam); } }, { h: 'Kalan', r: 1, f: function (x) { return '<b>' + pmN(x.kalan_toplam) + '</b>'; } },
-      { h: 'Tutar', r: 1, f: function (x) { return pmN(x.toplam_tutar) + ' ' + pmE(x.para_birimi); } }, { h: 'Durum', f: function (x) { return pmPill(x.durum); } }, { h: '📎', r: 1, f: function (x) { return x.belge_sayisi || ''; } }
+      { h: 'Tutar', r: 1, f: function (x) { return pmN(x.toplam_tutar) + ' ' + pmE(x.para_birimi); } }, { h: 'Durum', f: function (x) { return pmPill(x.durum); } }, { h: 'EKLER', f: function (x) { return x.belge_sayisi > 0 ? '<span class="pill info" title="Ekli belge sayısı">📎 ' + x.belge_sayisi + '</span>' : '<span style="color:var(--muted)">—</span>'; } }
     ], r.items, 'id');
   } catch (e) { $('pmSList').innerHTML = '<div class="empty">' + pmE(e.message) + '</div>'; }
 }
@@ -3639,7 +3639,7 @@ async function pmSiparisForm(talepId) {
     '<div class="field"><label>Hedef Depo</label><select id="pmPoDepo">' + pmOpts(depolar, 'Talepten / seçin…') + '</select></div>' +
     '</div><div class="field"><label>Notlar</label><input id="pmPoNot"></div>' +
     '<div class="pm-h">Sipariş Kalemleri</div><div id="pmPoEkle">' + pmKartKutusu('po') + '</div><div id="pmPoSatirKutu" style="margin-top:10px"></div>' +
-    '<div class="field" style="margin-top:12px"><label>Belgeler (Proforma / LPO / Fatura) sipariş oluşturulduktan sonra sipariş ekranından yüklenir.</label></div>' +
+    '<div class="field" style="margin-top:12px"><label>EKLER (Proforma / LPO / Fatura) sipariş oluşturulduktan sonra sipariş ekranından yüklenir.</label></div>' +
     '<button type="button" class="btn btn-primary btn-block" id="pmPoKaydet" onclick="pmSiparisKaydet()">Siparişi Oluştur</button>');
   if (talepId) await pmPoTalepSec(talepId); else pmSatirYenile('po');
 }
