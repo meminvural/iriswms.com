@@ -3632,8 +3632,7 @@ async function pmSiparisForm(talepId) {
     '<div class="pm-grid">' +
     '<div class="field"><label>PO Number (Sipariş No) *</label><input id="pmPoNo" placeholder="Elle girin, örn. PO-001" autocomplete="off"></div>' +
     '<div class="field"><label>Talep Referansı</label><select id="pmPoTalep" onchange="pmPoTalepSec(this.value)"><option value="">— Taleple ilişkisiz —</option>' + acik.map(function (x) { return '<option value="' + x.id + '"' + (x.id === talepId ? ' selected' : '') + '>' + pmE(x.talep_no + ' · ' + (x.departman_ad || '') + ' · kalan ' + pmN(x.toplam_kalan)) + '</option>'; }).join('') + '</select></div>' +
-    '<div class="field"><label>Tedarikçi * <a href="#" onclick="pmTedKutu();return false" style="font-weight:600;margin-left:6px">➕ Yeni tedarikçi</a></label><select id="pmPoTed">' + pmOpts(lk.tedarikciler, 'Seçin…') + '</select>' +
-    '<div id="pmTedKutu" hidden style="display:none;gap:6px;margin-top:6px"><input id="pmTedAd" placeholder="Tedarikçi adı" autocomplete="off" maxlength="120" style="flex:1" onkeydown="if(event.key===\'Enter\'){event.preventDefault();pmTedEkle();}"><button type="button" class="btn btn-primary" id="pmTedBtn" onclick="pmTedEkle()">Ekle</button></div></div>' +
+    '<div class="field"><label>Tedarikçi * <span style="font-weight:400;color:var(--muted)">(yazın; kayıtlı değilse otomatik eklenir)</span></label><input id="pmPoTedAd" list="pmTedDl" placeholder="Tedarikçi adını yazın veya listeden seçin" autocomplete="off" maxlength="120"><datalist id="pmTedDl">' + lk.tedarikciler.map(function (x) { return '<option value="' + pmE(x.ad) + '">'; }).join('') + '</datalist></div>' +
     '<div class="field"><label>Sipariş Tarihi</label><input type="date" id="pmPoTarih" value="' + pmBugun() + '"></div>' +
     '<div class="field"><label>Para Birimi</label><select id="pmPoPara" onchange="pmPoToplam()"><option>USD</option><option>TZS</option><option>EUR</option><option>TRY</option></select></div>' +
     '<div class="field"><label>Beklenen Teslim Tarihi</label><input type="date" id="pmPoBeklenen"></div>' +
@@ -3643,27 +3642,6 @@ async function pmSiparisForm(talepId) {
     '<div class="field" style="margin-top:12px"><label>Belgeler (Proforma / LPO / Fatura) sipariş oluşturulduktan sonra sipariş ekranından yüklenir.</label></div>' +
     '<button type="button" class="btn btn-primary btn-block" id="pmPoKaydet" onclick="pmSiparisKaydet()">Siparişi Oluştur</button>');
   if (talepId) await pmPoTalepSec(talepId); else pmSatirYenile('po');
-}
-function pmTedKutu() {
-  const k = $('pmTedKutu'); k.hidden = !k.hidden;
-  if (!k.hidden) { k.style.display = 'flex'; $('pmTedAd').focus(); } else { k.style.display = 'none'; }
-}
-async function pmTedEkle() {
-  const ad = $('pmTedAd').value.trim();
-  if (ad.length < 2) { toast('Tedarikçi adını girin.', true); return; }
-  const b = $('pmTedBtn'); b.disabled = true;
-  try {
-    const r = await pmApi('tedarikci_ekle', { ad: ad });
-    const lk = await pmLookups();
-    if (!lk.tedarikciler.some(function (x) { return x.id === r.id; })) { lk.tedarikciler.push({ id: r.id, ad: r.ad }); lk.tedarikciler.sort(function (x, y) { return x.ad.localeCompare(y.ad); }); }
-    $('pmPoTed').innerHTML = pmOpts(lk.tedarikciler, 'Seçin…', r.id);
-    $('pmPoTed').value = r.id;
-    if ($('pmSTed')) $('pmSTed').innerHTML = pmOpts(lk.tedarikciler, 'Tedarikçi: Tümü', $('pmSTed').value);
-    if ($('pmRTed')) $('pmRTed').innerHTML = pmOpts(lk.tedarikciler, 'Tümü', $('pmRTed').value);
-    $('pmTedAd').value = ''; $('pmTedKutu').hidden = true; $('pmTedKutu').style.display = 'none';
-    toast(r.mevcut ? 'Bu tedarikçi zaten kayıtlıydı, seçildi: ' + r.ad : 'Tedarikçi eklendi ve seçildi: ' + r.ad);
-  } catch (e) { toast(e.message, true); }
-  b.disabled = false;
 }
 async function pmPoTalepSec(tid) {
   PM.poSatir = [];
@@ -3679,13 +3657,21 @@ async function pmPoTalepSec(tid) {
 async function pmSiparisKaydet() {
   if (PM.kilit) return;
   if (!$('pmPoNo').value.trim()) { toast('Sipariş numarasını girin.', true); return; }
-  if (!$('pmPoTed').value) { toast('Tedarikçi seçin.', true); return; }
+  const tedAd = $('pmPoTedAd').value.trim();
+  if (tedAd.length < 2) { toast('Tedarikçi adını girin.', true); return; }
   const sat = PM.poSatir.filter(function (s) { return Number(s.miktar) > 0; });
   if (!sat.length) { toast('En az bir kalem için miktar girin.', true); return; }
   for (const s of sat) { if (!String(s.aciklama || '').trim()) { toast('Malzeme açıklaması boş olamaz.', true); return; } if (s.talep_kalem_id && Number(s.miktar) > Number(s.kalan) + 1e-9) { toast(s.aciklama + ': kalan talep miktarı (' + pmN(s.kalan) + ') aşılamaz.', true); return; } }
   PM.kilit = true; const b = $('pmPoKaydet'); b.disabled = true; b.textContent = 'Kaydediliyor…';
   try {
-    const r = await pmApi('siparis_olustur', { veri: { siparis_no: $('pmPoNo').value.trim(), talep_id: $('pmPoTalep').value || null, tedarikci_id: $('pmPoTed').value, depo_id: $('pmPoDepo').value || null, tarih: $('pmPoTarih').value, para_birimi: $('pmPoPara').value, beklenen_teslim: $('pmPoBeklenen').value || null, notlar: $('pmPoNot').value, kalemler: sat.map(function (s) { return { talep_kalem_id: s.talep_kalem_id || null, kart_id: s.kart_id, stok_kodu: s.stok_kodu, aciklama: s.aciklama, parca_no: s.parca_no, kullanim_yeri: s.kullanim_yeri, miktar: s.miktar, birim: s.birim, birim_fiyat: s.birim_fiyat || 0 }; }) } });
+    const ted = await pmApi('tedarikci_ekle', { ad: tedAd });
+    const lk = await pmLookups();
+    if (!lk.tedarikciler.some(function (x) { return x.id === ted.id; })) {
+      lk.tedarikciler.push({ id: ted.id, ad: ted.ad }); lk.tedarikciler.sort(function (x, y) { return x.ad.localeCompare(y.ad); });
+      if ($('pmSTed')) $('pmSTed').innerHTML = pmOpts(lk.tedarikciler, 'Tedarikçi: Tümü', $('pmSTed').value);
+      if ($('pmRTed')) $('pmRTed').innerHTML = pmOpts(lk.tedarikciler, 'Tümü', $('pmRTed').value);
+    }
+    const r = await pmApi('siparis_olustur', { veri: { siparis_no: $('pmPoNo').value.trim(), talep_id: $('pmPoTalep').value || null, tedarikci_id: ted.id, depo_id: $('pmPoDepo').value || null, tarih: $('pmPoTarih').value, para_birimi: $('pmPoPara').value, beklenen_teslim: $('pmPoBeklenen').value || null, notlar: $('pmPoNot').value, kalemler: sat.map(function (s) { return { talep_kalem_id: s.talep_kalem_id || null, kart_id: s.kart_id, stok_kodu: s.stok_kodu, aciklama: s.aciklama, parca_no: s.parca_no, kullanim_yeri: s.kullanim_yeri, miktar: s.miktar, birim: s.birim, birim_fiyat: s.birim_fiyat || 0 }; }) } });
     toast('🧾 ' + r.siparisNo + ' oluşturuldu.'); PM.kilit = false; pmSiparisYukle(); pmSiparisDetay(r.id);
   } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Siparişi Oluştur'; }
   finally { PM.kilit = false; }
