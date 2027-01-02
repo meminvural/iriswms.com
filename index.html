@@ -3419,6 +3419,66 @@ function pmPill(t) { return '<span class="pill ' + (PM_RENK[t] || 'muted') + '">
 function pmIzin(e) { return eylemIzniVarMi('satinalma', e); }
 async function pmApi(action, extra) { return api('manage-procurement', { method: 'POST', body: Object.assign({ action: action }, extra || {}) }); }
 function pmOpts(arr, bos, sel) { return (bos ? '<option value="">' + pmE(bos) + '</option>' : '') + (arr || []).map(function (x) { return '<option value="' + pmE(x.id) + '"' + (sel === x.id ? ' selected' : '') + '>' + pmE(x.ad) + '</option>'; }).join(''); }
+/* ---- Liste tabloları: sütun başlığından sıralama + sütun filtresi ---- */
+PM.tbl = {};
+function pmDuz(h) { return String(h).replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim(); }
+function pmSayiMi(t) { return /^-?[\d,]*\.?\d+$/.test(t); }
+function pmListe(id, cols, rows, idKey, bos) {
+  const kutu = $(id);
+  if (!rows || !rows.length) { kutu.innerHTML = '<div class="empty">' + pmE(bos || 'Kayıt bulunamadı.') + '</div>'; delete PM.tbl[id]; return; }
+  const eski = PM.tbl[id];
+  const veri = rows.map(function (r) { return { r: r, h: cols.map(function (c) { return c.f(r); }) }; });
+  veri.forEach(function (v) { v.t = v.h.map(pmDuz); });
+  const meta = cols.map(function (c, i) {
+    const dolu = veri.map(function (v) { return v.t[i]; }).filter(function (t) { return t && t !== '—'; });
+    const uniq = Array.from(new Set(dolu));
+    return { sayisal: dolu.length > 0 && dolu.every(pmSayiMi), secim: uniq.length > 0 && uniq.length <= 10 && uniq.length * 2 <= veri.length ? uniq.sort(function (a, b) { return a.localeCompare(b, 'tr'); }) : null };
+  });
+  PM.tbl[id] = { cols: cols, veri: veri, meta: meta, idKey: idKey, sort: eski ? eski.sort : null, filt: eski ? eski.filt : {} };
+  pmListeCiz(id);
+}
+function pmListeCiz(id) {
+  const T = PM.tbl[id]; if (!T) return;
+  const ok = function (i) { const a = T.sort && T.sort.i === i ? (T.sort.dir > 0 ? ' ▲' : ' ▼') : ' <span style="opacity:.3">⇅</span>'; return a; };
+  const bas = '<tr>' + T.cols.map(function (c, i) { return '<th class="pm-sh" style="cursor:pointer;user-select:none;' + (c.r ? 'text-align:right' : '') + '" onclick="pmListeSirala(\'' + id + '\',' + i + ')" title="Sıralamak için tıklayın">' + pmE(c.h) + ok(i) + '</th>'; }).join('') + '</tr>';
+  const filt = '<tr class="pm-fr">' + T.cols.map(function (c, i) {
+    const m = T.meta[i], v = T.filt[i] || '';
+    if (m.secim) return '<th><select class="pm-in" style="width:100%;min-width:70px;font-weight:400" onchange="pmListeFiltre(\'' + id + '\',' + i + ',this.value)"><option value="">Tümü</option>' + m.secim.map(function (o) { return '<option value="' + pmE(o) + '"' + (o === v ? ' selected' : '') + '>' + pmE(o) + '</option>'; }).join('') + '</select></th>';
+    return '<th><input class="pm-in" style="width:100%;min-width:60px;font-weight:400" placeholder="Filtre" value="' + pmE(v) + '" oninput="pmListeFiltre(\'' + id + '\',' + i + ',this.value)"></th>';
+  }).join('') + '</tr>';
+  $(id).innerHTML = '<div style="display:flex;align-items:center;gap:10px;margin:0 0 6px"><span class="pm-sub" style="margin:0" id="' + id + '_sayi"></span><button type="button" class="btn btn-ghost btn-sm" onclick="pmListeTemizle(\'' + id + '\')">✕ Filtre ve sıralamayı temizle</button></div>' +
+    '<table class="tbl"><thead>' + bas + filt + '</thead><tbody id="' + id + '_tb"></tbody></table>';
+  pmListeGovde(id);
+}
+function pmListeGovde(id) {
+  const T = PM.tbl[id]; if (!T) return;
+  let v = T.veri.filter(function (x) {
+    return Object.keys(T.filt).every(function (k) {
+      const f = T.filt[k]; if (!f) return true;
+      const t = x.t[k];
+      return T.meta[k].secim ? t === f : t.toLocaleLowerCase('tr').indexOf(String(f).toLocaleLowerCase('tr')) >= 0;
+    });
+  });
+  if (T.sort) {
+    const i = T.sort.i, d = T.sort.dir, sy = T.meta[i].sayisal;
+    v = v.slice().sort(function (a, b) {
+      const x = a.t[i], y = b.t[i], xb = !x || x === '—', yb = !y || y === '—';
+      if (xb || yb) return xb && yb ? 0 : (xb ? 1 : -1);
+      return d * (sy ? parseFloat(x.replace(/,/g, '')) - parseFloat(y.replace(/,/g, '')) : x.localeCompare(y, 'tr', { numeric: true }));
+    });
+  }
+  $(id + '_tb').innerHTML = v.length ? v.map(function (x) {
+    return '<tr' + (T.idKey ? ' class="pm-row" data-id="' + pmE(x.r[T.idKey]) + '"' : '') + '>' + x.h.map(function (h, i) { return '<td' + (T.cols[i].r ? ' style="text-align:right"' : '') + '>' + h + '</td>'; }).join('') + '</tr>';
+  }).join('') : '<tr><td colspan="' + T.cols.length + '"><div class="empty">Filtreye uyan kayıt yok.</div></td></tr>';
+  $(id + '_sayi').textContent = v.length + ' / ' + T.veri.length + ' kayıt';
+}
+function pmListeSirala(id, i) {
+  const T = PM.tbl[id]; if (!T) return;
+  T.sort = (T.sort && T.sort.i === i) ? (T.sort.dir > 0 ? { i: i, dir: -1 } : null) : { i: i, dir: 1 };
+  pmListeCiz(id);
+}
+function pmListeFiltre(id, i, val) { const T = PM.tbl[id]; if (!T) return; if (val) T.filt[i] = val; else delete T.filt[i]; pmListeGovde(id); }
+function pmListeTemizle(id) { const T = PM.tbl[id]; if (!T) return; T.sort = null; T.filt = {}; pmListeCiz(id); }
 function pmTablo(cols, rows, idKey, bos) {
   if (!rows || !rows.length) return '<div class="empty">' + pmE(bos || 'Kayıt bulunamadı.') + '</div>';
   return '<table class="tbl"><thead><tr>' + cols.map(function (c) { return '<th' + (c.r ? ' style="text-align:right"' : '') + '>' + pmE(c.h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -3466,7 +3526,7 @@ async function pmTalepYukle() {
   $('pmTList').innerHTML = '<div class="spin"></div>';
   try {
     const r = await pmApi('talep_liste', { filtre: { ara: $('pmTAra').value, onay_durumu: $('pmTOnay').value, durum: $('pmTDurum').value, depo_id: $('pmTDepo').value } });
-    $('pmTList').innerHTML = pmTablo([
+    pmListe('pmTList', [
       { h: 'Talep No', f: function (x) { return '<b>' + pmE(x.talep_no) + '</b>'; } }, { h: 'Tarih', f: function (x) { return pmD(x.tarih); } },
       { h: 'Depo', f: function (x) { return pmE(x.depo_ad || '—'); } }, { h: 'Departman', f: function (x) { return pmE(x.departman_ad || '—'); } },
       { h: 'Talep Eden', f: function (x) { return pmE(x.talep_eden || '—'); } }, { h: 'İstenen Tarih', f: function (x) { return pmD(x.istenen_tarih); } },
@@ -3615,7 +3675,7 @@ async function pmSiparisYukle() {
   $('pmSList').innerHTML = '<div class="spin"></div>';
   try {
     const r = await pmApi('siparis_liste', { filtre: { ara: $('pmSAra').value, durum: $('pmSDurum').value, tedarikci_id: $('pmSTed').value } });
-    $('pmSList').innerHTML = pmTablo([
+    pmListe('pmSList', [
       { h: 'Sipariş No', f: function (x) { return '<b>' + pmE(x.siparis_no) + '</b>'; } }, { h: 'Talep', f: function (x) { return pmE(x.talep_no || '—'); } }, { h: 'Tedarikçi', f: function (x) { return pmE(x.tedarikci_ad || '—'); } },
       { h: 'Tarih', f: function (x) { return pmD(x.tarih); } }, { h: 'Beklenen Teslim', f: function (x) { return pmD(x.beklenen_teslim) + (x.gecikmis ? ' <span class="pill danger">Gecikmiş</span>' : ''); } },
       { h: 'Sipariş', r: 1, f: function (x) { return pmN(x.toplam_siparis); } }, { h: 'Kabul', r: 1, f: function (x) { return pmN(x.kabul_toplam); } }, { h: 'Kalan', r: 1, f: function (x) { return '<b>' + pmN(x.kalan_toplam) + '</b>'; } },
@@ -3701,7 +3761,7 @@ async function pmKabulYukle() {
   $('pmGList').innerHTML = '<div class="spin"></div>';
   try {
     const r = await pmApi('teslimat_liste', { filtre: { ara: $('pmGAra').value, depo_id: $('pmGDepo').value } });
-    $('pmGList').innerHTML = pmTablo([
+    pmListe('pmGList', [
       { h: 'GRN No', f: function (x) { return '<b>' + pmE(x.grn_no) + '</b>'; } }, { h: 'Sipariş', f: function (x) { return pmE(x.siparis_no); } }, { h: 'Tedarikçi', f: function (x) { return pmE(x.tedarikci_ad || '—'); } },
       { h: 'Teslim Tarihi', f: function (x) { return pmD(x.teslim_tarihi); } }, { h: 'Fatura', f: function (x) { return pmE(x.fatura_no || '—'); } }, { h: 'İrsaliye', f: function (x) { return pmE(x.irsaliye_no || '—'); } }, { h: 'Depo', f: function (x) { return pmE(x.depo_ad || '—'); } },
       { h: 'Gelen', r: 1, f: function (x) { return pmN(x.gelen); } }, { h: 'Kabul (Stoğa)', r: 1, f: function (x) { return '<b>' + pmN(x.kabul) + '</b>'; } }, { h: 'Red', r: 1, f: function (x) { return pmN(x.red); } }, { h: 'Hasarlı', r: 1, f: function (x) { return pmN(x.hasarli); } },
@@ -3864,14 +3924,14 @@ async function pmAcikTalepYukle() {
   $('pmAList').innerHTML = '<div class="spin"></div>';
   try {
     const r = await pmApi('acik_talepler', { filtre: { ara: $('pmAAra').value } });
-    $('pmAList').innerHTML = pmTablo([{ h: 'Talep No', f: function (x) { return '<a href="#" onclick="pmTalepDetay(\'' + x.talep_id + '\');return false">' + pmE(x.talep_no) + '</a>'; } }, { h: 'Tarih', f: function (x) { return pmD(x.tarih); } }, { h: 'Depo', f: function (x) { return pmE(x.depo_ad || '—'); } }, { h: 'Departman', f: function (x) { return pmE(x.departman_ad || '—'); } }, { h: 'Stok Kodu', f: function (x) { return pmE(x.stok_kodu || '—'); } }, { h: 'Malzeme', f: function (x) { return pmE(x.aciklama); } }, { h: 'Parça No', f: function (x) { return pmE(x.parca_no || '—'); } }, { h: 'Kullanım Yeri', f: function (x) { return pmE(x.kullanim_yeri || '—'); } }, { h: 'Birim', f: function (x) { return pmE(x.birim || ''); } }, { h: 'Talep Edilen', r: 1, f: function (x) { return pmN(x.istenen); } }, { h: 'Sipariş Edilen', r: 1, f: function (x) { return pmN(x.siparis_edilen); } }, { h: 'Sipariş Edilecek', r: 1, f: function (x) { return '<b>' + pmN(x.kalan) + '</b>'; } }, { h: 'Onay', f: function (x) { return pmPill(x.onay_durumu); } }], r.items, null, 'Açık talep kalemi yok.');
+    pmListe('pmAList', [{ h: 'Talep No', f: function (x) { return '<a href="#" onclick="pmTalepDetay(\'' + x.talep_id + '\');return false">' + pmE(x.talep_no) + '</a>'; } }, { h: 'Tarih', f: function (x) { return pmD(x.tarih); } }, { h: 'Depo', f: function (x) { return pmE(x.depo_ad || '—'); } }, { h: 'Departman', f: function (x) { return pmE(x.departman_ad || '—'); } }, { h: 'Stok Kodu', f: function (x) { return pmE(x.stok_kodu || '—'); } }, { h: 'Malzeme', f: function (x) { return pmE(x.aciklama); } }, { h: 'Parça No', f: function (x) { return pmE(x.parca_no || '—'); } }, { h: 'Kullanım Yeri', f: function (x) { return pmE(x.kullanim_yeri || '—'); } }, { h: 'Birim', f: function (x) { return pmE(x.birim || ''); } }, { h: 'Talep Edilen', r: 1, f: function (x) { return pmN(x.istenen); } }, { h: 'Sipariş Edilen', r: 1, f: function (x) { return pmN(x.siparis_edilen); } }, { h: 'Sipariş Edilecek', r: 1, f: function (x) { return '<b>' + pmN(x.kalan) + '</b>'; } }, { h: 'Onay', f: function (x) { return pmPill(x.onay_durumu); } }], r.items, null, 'Açık talep kalemi yok.');
   } catch (e) { $('pmAList').innerHTML = '<div class="empty">' + pmE(e.message) + '</div>'; }
 }
 async function pmAcikSiparisYukle() {
   $('pmBList').innerHTML = '<div class="spin"></div>';
   try {
     const r = await pmApi('acik_siparisler', { filtre: { ara: $('pmBAra').value } });
-    $('pmBList').innerHTML = pmTablo([{ h: 'Sipariş No', f: function (x) { return '<a href="#" onclick="pmSiparisDetay(\'' + x.siparis_id + '\');return false">' + pmE(x.siparis_no) + '</a>'; } }, { h: 'Tedarikçi', f: function (x) { return pmE(x.tedarikci_ad || '—'); } }, { h: 'Beklenen Teslim', f: function (x) { return pmD(x.beklenen_teslim) + (x.gecikmis ? ' <span class="pill danger">Gecikmiş</span>' : ''); } }, { h: 'Stok Kodu', f: function (x) { return pmE(x.stok_kodu || '—'); } }, { h: 'Malzeme', f: function (x) { return pmE(x.aciklama); } }, { h: 'Parça No', f: function (x) { return pmE(x.parca_no || '—'); } }, { h: 'Kullanım Yeri', f: function (x) { return pmE(x.kullanim_yeri || '—'); } }, { h: 'Birim', f: function (x) { return pmE(x.birim || ''); } }, { h: 'Sipariş Edilen', r: 1, f: function (x) { return pmN(x.siparis_miktari); } }, { h: 'Önceki Kabul', r: 1, f: function (x) { return pmN(x.onceki_kabul); } }, { h: 'Kalan Teslimat', r: 1, f: function (x) { return '<b>' + pmN(x.kalan) + '</b>'; } }], r.items, null, 'Açık sipariş kalemi yok.');
+    pmListe('pmBList', [{ h: 'Sipariş No', f: function (x) { return '<a href="#" onclick="pmSiparisDetay(\'' + x.siparis_id + '\');return false">' + pmE(x.siparis_no) + '</a>'; } }, { h: 'Tedarikçi', f: function (x) { return pmE(x.tedarikci_ad || '—'); } }, { h: 'Beklenen Teslim', f: function (x) { return pmD(x.beklenen_teslim) + (x.gecikmis ? ' <span class="pill danger">Gecikmiş</span>' : ''); } }, { h: 'Stok Kodu', f: function (x) { return pmE(x.stok_kodu || '—'); } }, { h: 'Malzeme', f: function (x) { return pmE(x.aciklama); } }, { h: 'Parça No', f: function (x) { return pmE(x.parca_no || '—'); } }, { h: 'Kullanım Yeri', f: function (x) { return pmE(x.kullanim_yeri || '—'); } }, { h: 'Birim', f: function (x) { return pmE(x.birim || ''); } }, { h: 'Sipariş Edilen', r: 1, f: function (x) { return pmN(x.siparis_miktari); } }, { h: 'Önceki Kabul', r: 1, f: function (x) { return pmN(x.onceki_kabul); } }, { h: 'Kalan Teslimat', r: 1, f: function (x) { return '<b>' + pmN(x.kalan) + '</b>'; } }], r.items, null, 'Açık sipariş kalemi yok.');
   } catch (e) { $('pmBList').innerHTML = '<div class="empty">' + pmE(e.message) + '</div>'; }
 }
 
