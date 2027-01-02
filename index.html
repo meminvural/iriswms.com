@@ -3723,11 +3723,12 @@ async function pmKabulForm(sipId) {
     '<div class="field"><label>Masraf Merkezi * <span style="font-weight:400;color:var(--muted)">(stok girişi için)</span></label><select id="pmGMM">' + pmOpts(lk.masraf_merkezleri, 'Seçin…', varMM) + '</select></div>' +
     '<div class="field"><label>Departman Onayı</label><select id="pmGDeptOnay"><option value="Bekliyor">Bekliyor</option><option value="Onaylandı">Onaylandı</option></select></div></div>' +
     '<div class="field"><label>Notlar</label><input id="pmGNot"></div>' +
-    '<div class="pm-h">Teslim Alınan Malzemeler <span class="pm-sub" style="margin:0">Gelen = Kabul + Red + Hasarlı. Yalnızca <b>Kabul</b> edilen miktar belirtilen rafa stok olarak girer.</span></div><div id="pmGSatirKutu"><div class="empty">Önce sipariş seçin.</div></div>' +
+    '<div class="pm-h">Teslim Alınan Malzemeler <span class="pm-sub" style="margin:0">Gelen = Kabul + Red + Hasarlı. Yalnızca <b>Kabul</b> edilen miktar belirtilen rafa stok olarak girer.</span></div><div id="pmGSatirKutu"><div class="empty">Önce sipariş seçin.</div></div><div id="pmGPanel"></div>' +
     '<button type="button" class="btn btn-primary btn-block" id="pmGKaydet" style="margin-top:14px" onclick="pmKabulKaydet()">Mal Kabulü Kaydet ve Stoğa İşle</button>');
   if (sipId) await pmKabulPoSec(sipId);
 }
 async function pmKabulPoSec(id) {
+  if (typeof pmKartPanelKapat === "function") pmKartPanelKapat();
   PM.grnSatir = [];
   if (id) {
     try {
@@ -3744,9 +3745,78 @@ function pmGrnCiz() {
   $('pmGSatirKutu').innerHTML = '<table class="tbl"><thead><tr><th>Malzeme</th><th>Parça No</th><th>Kullanım Yeri</th><th style="text-align:right">Sipariş</th><th style="text-align:right">Önceki Kabul</th><th style="text-align:right">Kalan</th><th>Gelen</th><th>Red</th><th>Hasarlı</th><th style="text-align:right">Kabul</th><th>Raf</th></tr></thead><tbody>' +
     PM.grnSatir.map(function (s, i) {
       const n = function (alan) { return '<td><input class="pm-in num" type="number" step="any" min="0" value="' + pmE(s[alan]) + '" oninput="pmGrnDeg(' + i + ',\'' + alan + '\',this.value)"></td>'; };
-      return '<tr><td>' + pmE((s.stok_kodu ? s.stok_kodu + ' — ' : '') + s.aciklama) + ' <span style="color:var(--muted)">' + pmE(s.birim || '') + '</span>' + (s.kart_id ? '' : ' <span class="pill danger">Stok kartı yok</span>') + '</td><td>' + pmE(s.parca_no || '—') + '</td><td>' + pmE(s.kullanim_yeri || '—') + '</td><td style="text-align:right">' + pmN(s.miktar) + '</td><td style="text-align:right">' + pmN(s.onceki) + '</td><td style="text-align:right"><b>' + pmN(s.kalan) + '</b></td>' + n('gelen') + n('red') + n('has') +
+      return '<tr><td>' + pmE((s.stok_kodu ? s.stok_kodu + ' — ' : '') + s.aciklama) + ' <span style="color:var(--muted)">' + pmE(s.birim || '') + '</span>' + (s.kart_id ? '' : ' <span class="pill danger">Stok kartı yok</span><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" onclick="pmKartPanel(\'yeni\',' + i + ')">🆕 Yeni stok kartı aç</button><button type="button" class="btn btn-ghost btn-sm" onclick="pmKartPanel(\'esle\',' + i + ')">🔗 Mevcut kartla eşleştir</button></div>') + '</td><td>' + pmE(s.parca_no || '—') + '</td><td>' + pmE(s.kullanim_yeri || '—') + '</td><td style="text-align:right">' + pmN(s.miktar) + '</td><td style="text-align:right">' + pmN(s.onceki) + '</td><td style="text-align:right"><b>' + pmN(s.kalan) + '</b></td>' + n('gelen') + n('red') + n('has') +
         '<td style="text-align:right"><b id="pmGKb_' + i + '">' + pmN(pmGrnKabul(s)) + '</b></td><td><input class="pm-in" style="min-width:90px;text-transform:uppercase" value="' + pmE(s.raf) + '" placeholder="örn. A-01" oninput="pmGrnDeg(' + i + ',\'raf\',this.value)"></td></tr>';
     }).join('') + '</tbody></table>';
+}
+/* ---- Mal kabul: stok kartı olmayan kalem için yeni kart aç / mevcut kartla eşleştir (aynı pencerede) ---- */
+PM.kp = { mod: null, i: -1, q: '', kat: '', sayfa: 0, sonuc: [], toplam: 0 };
+function pmKartPanelKapat() { PM.kp.mod = null; const el = $('pmGPanel'); if (el) el.innerHTML = ''; }
+async function pmKartPanel(mod, i) {
+  const s = PM.grnSatir[i]; if (!s) return;
+  PM.kp = { mod: mod, i: i, q: (mod === 'esle' ? String(s.aciklama || '').split(/\s+/).slice(0, 2).join(' ') : ''), kat: '', sayfa: 0, sonuc: [], toplam: 0 };
+  const lk = await pmLookups();
+  const kats = (lk.kategoriler && lk.kategoriler.length) ? lk.kategoriler : ((window.state && state.settings && state.settings.kategoriler) || []);
+  PM.kp.kats = kats;
+  const el = $('pmGPanel');
+  if (mod === 'yeni') {
+    const b = (lk.birimler || []).find(function (x) { return String(x.ad).toLowerCase() === String(s.birim || '').toLowerCase(); });
+    el.innerHTML = '<div class="card" style="margin-top:12px;border:2px solid var(--primary,#5b3fd1);padding:12px"><div class="pm-h" style="margin-top:0">🆕 Yeni stok kartı — ' + pmE(s.aciklama) + '</div>' +
+      '<div class="pm-grid"><div class="field" style="grid-column:1/-1"><label>Malzeme Adı *</label><input id="pmKpAd" value="' + pmE(s.aciklama) + '" maxlength="200"></div>' +
+      '<div class="field"><label>Kategori *</label><select id="pmKpKat">' + pmOpts(kats, 'Seçin…') + '</select></div>' +
+      '<div class="field"><label>Birim *</label><select id="pmKpBirim">' + pmOpts(lk.birimler, 'Seçin…', b ? b.id : '') + '</select></div>' +
+      '<div class="field"><label>Min Stok</label><input id="pmKpMin" type="number" step="any" min="0" placeholder="0"></div>' +
+      '<div class="field"><label>Max Stok</label><input id="pmKpMax" type="number" step="any" min="0" placeholder="0"></div>' +
+      '<div class="field"><label>Birim Fiyat</label><input id="pmKpFiyat" type="number" step="any" min="0" placeholder="0"></div></div>' +
+      '<div class="pm-sub">Kart açılış stoğu olmadan açılır; stok yalnızca bu mal kabuldeki <b>Kabul</b> miktarı kadar girer. Stok kodu otomatik verilir.</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-primary" id="pmKpKaydet" onclick="pmKartYeniKaydet()">Kartı Aç ve Kaleme Ata</button><button type="button" class="btn btn-ghost" onclick="pmKartPanelKapat()">Vazgeç</button></div></div>';
+    $('pmKpAd').focus();
+  } else {
+    el.innerHTML = '<div class="card" style="margin-top:12px;border:2px solid var(--primary,#5b3fd1);padding:12px"><div class="pm-h" style="margin-top:0">🔗 Stok kartıyla eşleştir — ' + pmE(s.aciklama) + '</div>' +
+      '<div class="pm-grid"><div class="field"><label>Ara (stok kodu / malzeme)</label><input id="pmKpAra" value="' + pmE(PM.kp.q) + '" placeholder="Yazın…" autocomplete="off" oninput="pmKartListeGec()"></div>' +
+      '<div class="field"><label>Kategori</label><select id="pmKpKatF" onchange="pmKartListeYukle(0)">' + pmOpts(kats, 'Tüm kategoriler') + '</select></div></div>' +
+      '<div id="pmKpListe"><div class="empty">Yükleniyor…</div></div>' +
+      '<div style="margin-top:8px"><button type="button" class="btn btn-ghost" onclick="pmKartPanelKapat()">Vazgeç</button></div></div>';
+    pmKartListeYukle(0);
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+let pmKartListeTimer = null;
+function pmKartListeGec() { clearTimeout(pmKartListeTimer); pmKartListeTimer = setTimeout(function () { pmKartListeYukle(0); }, 300); }
+async function pmKartListeYukle(sayfa) {
+  const kutu = $('pmKpListe'); if (!kutu) return;
+  PM.kp.q = $('pmKpAra').value; PM.kp.kat = $('pmKpKatF').value; PM.kp.sayfa = sayfa;
+  try {
+    const r = await pmApi('kart_liste', { q: PM.kp.q, kategori_id: PM.kp.kat || null, sayfa: sayfa });
+    if ($('pmKpAra').value !== PM.kp.q) return;
+    PM.kp.sonuc = r.items; PM.kp.toplam = r.toplam;
+    const bas = r.toplam ? sayfa * r.adet + 1 : 0, bit = Math.min((sayfa + 1) * r.adet, r.toplam);
+    kutu.innerHTML = (r.items.length ? '<div style="max-height:280px;overflow:auto"><table class="tbl"><thead><tr><th>Stok Kodu</th><th>Malzeme</th><th>Kategori</th><th>Birim</th><th></th></tr></thead><tbody>' +
+      r.items.map(function (k, j) { return '<tr><td><b>' + pmE(k.stok_kodu) + '</b></td><td>' + pmE(k.malzeme) + '</td><td>' + pmE(k.kategori) + '</td><td>' + pmE(k.birim) + '</td><td><button type="button" class="btn btn-primary btn-sm" onclick="pmKartEslesSec(' + j + ')">Seç</button></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">Eşleşen stok kartı yok.</div>') +
+      '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><button type="button" class="btn btn-ghost btn-sm" ' + (sayfa <= 0 ? 'disabled' : '') + ' onclick="pmKartListeYukle(' + (sayfa - 1) + ')">‹ Önceki</button><span class="pm-sub" style="margin:0">' + bas + '–' + bit + ' / ' + r.toplam + ' kart</span><button type="button" class="btn btn-ghost btn-sm" ' + (bit >= r.toplam ? 'disabled' : '') + ' onclick="pmKartListeYukle(' + (sayfa + 1) + ')">Sonraki ›</button></div>';
+  } catch (e) { kutu.innerHTML = '<div class="empty">' + pmE(e.message) + '</div>'; }
+}
+async function pmKartEslesSec(j) {
+  const k = PM.kp.sonuc[j], s = PM.grnSatir[PM.kp.i]; if (!k || !s) return;
+  if (!confirm('"' + s.aciklama + '" kalemi ' + k.stok_kodu + ' — ' + k.malzeme + ' kartıyla eşleştirilecek. Onaylıyor musunuz?')) return;
+  try {
+    const r = await pmApi('kalem_kart_ata', { siparis_kalem_id: s.id, kart_id: k.id });
+    s.kart_id = r.kart_id; s.stok_kodu = r.stok_kodu;
+    toast('Eşleştirildi: ' + r.stok_kodu + ' — ' + r.malzeme); pmKartPanelKapat(); pmGrnCiz();
+  } catch (e) { toast(e.message, true); }
+}
+async function pmKartYeniKaydet() {
+  const s = PM.grnSatir[PM.kp.i]; if (!s) return;
+  const ad = $('pmKpAd').value.trim();
+  if (!ad) { toast('Malzeme adını girin.', true); return; }
+  if (!$('pmKpKat').value) { toast('Kategori seçin.', true); return; }
+  if (!$('pmKpBirim').value) { toast('Birim seçin.', true); return; }
+  const b = $('pmKpKaydet'); b.disabled = true; b.textContent = 'Kaydediliyor…';
+  try {
+    const r = await pmApi('kart_olustur_ata', { siparis_kalem_id: s.id, kart: { malzeme: ad, kategori_id: $('pmKpKat').value, birim_id: $('pmKpBirim').value, min_stok: $('pmKpMin').value, max_stok: $('pmKpMax').value, fiyat: $('pmKpFiyat').value } });
+    s.kart_id = r.kart_id; s.stok_kodu = r.stok_kodu;
+    toast('Yeni stok kartı açıldı: ' + r.stok_kodu + ' — ' + r.malzeme); pmKartPanelKapat(); pmGrnCiz();
+  } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Kartı Aç ve Kaleme Ata'; }
 }
 function pmGrnDeg(i, alan, v) { PM.grnSatir[i][alan] = v; const el = $('pmGKb_' + i); if (el) { const k = pmGrnKabul(PM.grnSatir[i]); el.textContent = pmN(k); el.style.color = (k < 0 || k > PM.grnSatir[i].kalan + 1e-9) ? 'var(--danger)' : ''; } }
 async function pmKabulKaydet() {
