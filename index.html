@@ -644,7 +644,7 @@ details.tp-form[open] summary{margin-bottom:10px}
 .hubtab:hover{color:var(--ink)}
 .hubtab.on{color:var(--primary);border-bottom-color:var(--primary)}
 .hubtab:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;border-radius:8px}
-/* ── PROCUREMENT MANAGEMENT (PR → PO → GRN) ── */
+/* ── Satınalma Talep Takibi (PR → PO → GRN) ── */
 .pm-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px;-webkit-overflow-scrolling:touch}
 .pm-tab{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink-2,var(--muted));background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
 .pm-tab:hover{color:var(--ink)}.pm-tab.on{color:var(--primary);border-bottom-color:var(--primary)}
@@ -1082,9 +1082,9 @@ body.sz-acik .sz-backdrop{display:block}
         </div>
       </div>
       <div class="navgrp depoOnly" data-grp="procurement" data-varsayilan="acik">
-        <button type="button" class="navsec navhead" aria-expanded="true"><span>Procurement</span><svg class="ic chev"><use href="#i-right"/></svg></button>
+        <button type="button" class="navsec navhead" aria-expanded="true"><span>Satınalma</span><svg class="ic chev"><use href="#i-right"/></svg></button>
         <div class="navitems">
-          <a data-view="tedarik" class="depoOnly"><svg class="ic"><use href="#i-cart"/></svg><span class="lbl">PROCUREMENT MANAGEMENT</span></a>
+          <a data-view="tedarik" class="depoOnly"><svg class="ic"><use href="#i-cart"/></svg><span class="lbl">Satınalma Talep Takibi</span></a>
         </div>
       </div>
       <div class="navgrp depoOnly" data-grp="zimmet" data-varsayilan="acik">
@@ -3335,7 +3335,7 @@ const I18N_TITLE = {
   demirbas:{tr:'Demirbaşlar',en:'Assets'}, zimmetler:{tr:'Zimmet Kayıtları',en:'Custody Records'}, zimmetraporlar:{tr:'Zimmet Raporları',en:'Custody Reports'},
   zimmetkontrol:{tr:'Zimmet Kontrol',en:'Custody Control'}, hasarkesinti:{tr:'Hasar & Kesinti',en:'Damage & Deduction'},
   aktivitekaydi:{tr:'Aktivite Kaydı',en:'Activity Log'},
-  kullanicilar:{tr:'Kullanıcılar',en:'Users'}, ayarlar:{tr:'Ayarlar',en:'Settings'}, araclar:{tr:'Araçlar',en:'Tools'}, duzeltme:{tr:'Kayıt Düzeltme',en:'Record Correction'}, denetim:{tr:'Sistem Kayıtları',en:'Audit Log'}, satinalma:{tr:'Satın Alma Talepleri',en:'Purchase Requests'}, tedarik:{tr:'PROCUREMENT MANAGEMENT',en:'PROCUREMENT MANAGEMENT'},
+  kullanicilar:{tr:'Kullanıcılar',en:'Users'}, ayarlar:{tr:'Ayarlar',en:'Settings'}, araclar:{tr:'Araçlar',en:'Tools'}, duzeltme:{tr:'Kayıt Düzeltme',en:'Record Correction'}, denetim:{tr:'Sistem Kayıtları',en:'Audit Log'}, satinalma:{tr:'Satın Alma Talepleri',en:'Purchase Requests'}, tedarik:{tr:'Satınalma Talep Takibi',en:'Satınalma Talep Takibi'},
   stokzimmet:{tr:'Malzeme Zimmetle',en:'Assign Material Custody'}, veriindirme:{tr:'Veri İndirme',en:'Data Export'}
 };
 let appLang = localStorage.getItem('iris_lang') || 'tr';
@@ -3379,7 +3379,7 @@ const TITLES = {
   talep:'Depo Malzeme Talebi', sayim:'Sayım', hizli:'Hızlı Çıkış', raporlar:'Raporlar', yenikart:'Yeni Stok Kartı',
   demirbas:'Demirbaşlar', zimmetler:'Zimmet Kayıtları', zimmetraporlar:'Zimmet Raporları', zimmetkontrol:'Zimmet Kontrol', hasarkesinti:'Hasar & Kesinti',
   aktivitekaydi:'Aktivite Kaydı',
-  kullanicilar:'Kullanıcılar', ayarlar:'Ayarlar', araclar:'Araçlar', duzeltme:'Kayıt Düzeltme', denetim:'Sistem Kayıtları', satinalma:'Satın Alma Talepleri', tedarik:'PROCUREMENT MANAGEMENT',
+  kullanicilar:'Kullanıcılar', ayarlar:'Ayarlar', araclar:'Araçlar', duzeltme:'Kayıt Düzeltme', denetim:'Sistem Kayıtları', satinalma:'Satın Alma Talepleri', tedarik:'Satınalma Talep Takibi',
   stokzimmet:'Malzeme Zimmetle', veriindirme:'Veri İndirme'
 };
 // ── ÇATI EKRANLAR (V02.20): 28 menü → 11 başlık; eski ekranlar sekme olarak korunur ─────────
@@ -3407,7 +3407,7 @@ document.querySelectorAll('#navList a[data-uyeler]').forEach(function (a) {
   if (h) a.title = h.sek.map(function (t) { return t[1]; }).join(' · ');
 });
 document.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('[data-hubgit]'); if (b) goView(b.dataset.hubgit); });
-// ══ PROCUREMENT MANAGEMENT: Talep (PR) → Sipariş (PO) → Mal Kabul (GRN) → Stok Girişi ══════════
+// ══ Satınalma Talep Takibi: Talep (PR) → Sipariş (PO) → Mal Kabul (GRN) → Stok Girişi ══════════
 const PM = { lk: null, tab: 'talep', satir: [], poSatir: [], grnSatir: [], grnAnahtar: null, rapor: null, kilit: false };
 const PM_RENK = { 'Onaylandı': 'ok', 'Onay Bekliyor': 'warn', 'Açık': 'info', 'Kısmen Sipariş': 'warn', 'Siparişe Dönüştü': 'ok', 'İptal': 'danger', 'Bekliyor': 'info', 'Kısmen Teslim': 'warn', 'Tamamlandı': 'ok' };
 const PM_BELGE = { imzali_talep: 'İmzalı Talep Formu', proforma: 'Proforma', lpo: 'LPO', fatura: 'Fatura', irsaliye: 'İrsaliye', diger: 'Diğer' };
@@ -3834,7 +3834,7 @@ function pmRaporPdf() {
   if (!PM.rapor) { toast('Önce raporu getirin.', true); return; }
   if (typeof jspdf === 'undefined') { toast('PDF bileşeni (jsPDF) yüklenemedi.', true); return; }
   const doc = new jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' }); pdfFontHazirla(doc);
-  doc.setFont('Poppins', 'bold'); doc.setFontSize(15); doc.text('IRIS - PROCUREMENT MANAGEMENT Report', 14, 14);
+  doc.setFont('Poppins', 'bold'); doc.setFontSize(15); doc.text('IRIS - Satınalma Talep Takibi Report', 14, 14);
   doc.setFont('Poppins', 'normal'); doc.setFontSize(9); const f = pmRaporFiltre();
   doc.text('Tarih: ' + pmBugun() + '   Aralık: ' + (f.bas || '…') + ' → ' + (f.bit || '…'), 14, 20);
   let y = 25;
