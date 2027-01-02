@@ -3472,7 +3472,7 @@ async function pmTalepYukle() {
       { h: 'Talep Eden', f: function (x) { return pmE(x.talep_eden || '—'); } }, { h: 'İstenen Tarih', f: function (x) { return pmD(x.istenen_tarih); } },
       { h: 'Kalem', r: 1, f: function (x) { return x.kalem_sayisi; } }, { h: 'İstenen', r: 1, f: function (x) { return pmN(x.toplam_istenen); } },
       { h: 'Sipariş', r: 1, f: function (x) { return pmN(x.toplam_siparis); } }, { h: 'Onay', f: function (x) { return pmPill(x.onay_durumu); } },
-      { h: 'Durum', f: function (x) { return pmPill(x.durum); } }, { h: 'EKLER', f: function (x) { return x.belge_sayisi > 0 ? '<span class="pill info" title="Ekli belge sayısı">📎 ' + x.belge_sayisi + '</span>' : '<span style="color:var(--muted)">—</span>'; } }
+      { h: 'Durum', f: function (x) { return pmPill(x.durum); } }, { h: 'Ek', f: function (x) { return x.belge_sayisi > 0 ? '<span class="pill info" title="Ekli belge sayısı">📎 ' + x.belge_sayisi + '</span>' : '<span style="color:var(--muted)">—</span>'; } }
     ], r.items, 'id');
   } catch (e) { $('pmTList').innerHTML = '<div class="empty">' + pmE(e.message) + '</div>'; }
 }
@@ -3619,7 +3619,7 @@ async function pmSiparisYukle() {
       { h: 'Sipariş No', f: function (x) { return '<b>' + pmE(x.siparis_no) + '</b>'; } }, { h: 'Talep', f: function (x) { return pmE(x.talep_no || '—'); } }, { h: 'Tedarikçi', f: function (x) { return pmE(x.tedarikci_ad || '—'); } },
       { h: 'Tarih', f: function (x) { return pmD(x.tarih); } }, { h: 'Beklenen Teslim', f: function (x) { return pmD(x.beklenen_teslim) + (x.gecikmis ? ' <span class="pill danger">Gecikmiş</span>' : ''); } },
       { h: 'Sipariş', r: 1, f: function (x) { return pmN(x.toplam_siparis); } }, { h: 'Kabul', r: 1, f: function (x) { return pmN(x.kabul_toplam); } }, { h: 'Kalan', r: 1, f: function (x) { return '<b>' + pmN(x.kalan_toplam) + '</b>'; } },
-      { h: 'Tutar', r: 1, f: function (x) { return pmN(x.toplam_tutar) + ' ' + pmE(x.para_birimi); } }, { h: 'Durum', f: function (x) { return pmPill(x.durum); } }, { h: 'EKLER', f: function (x) { return x.belge_sayisi > 0 ? '<span class="pill info" title="Ekli belge sayısı">📎 ' + x.belge_sayisi + '</span>' : '<span style="color:var(--muted)">—</span>'; } }
+      { h: 'Tutar', r: 1, f: function (x) { return pmN(x.toplam_tutar) + ' ' + pmE(x.para_birimi); } }, { h: 'Durum', f: function (x) { return pmPill(x.durum); } }, { h: 'Ek', f: function (x) { return x.belge_sayisi > 0 ? '<span class="pill info" title="Ekli belge sayısı">📎 ' + x.belge_sayisi + '</span>' : '<span style="color:var(--muted)">—</span>'; } }
     ], r.items, 'id');
   } catch (e) { $('pmSList').innerHTML = '<div class="empty">' + pmE(e.message) + '</div>'; }
 }
