@@ -1162,7 +1162,7 @@ body.sz-acik .sz-backdrop{display:block}
           </div>
           <div class="pn-upd">
             <span>Son güncelleme: <b id="panoSonGuncelleme">—</b></span>
-            <label><input type="checkbox" id="panoOtoYenile" checked> Otomatik yenile (30sn)</label>
+            <button type="button" class="btn btn-ghost btn-sm" id="panoYenileBtn">↻ Yenile</button>
           </div>
         </div>
 
@@ -3122,7 +3122,33 @@ async function doLogin() {
     $('lgBtn').disabled = false; $('lgBtn').textContent = 'Giriş Yap';
   }
 }
+// ── Hareketsizlik: 5 dk islem yapilmazsa oturum kapanir, yeniden giris gerekir ──
+const BOSTA_SURE_MS = 5 * 60 * 1000;
+let _sonEtkinlik = Date.now(), _bostaTimer = null;
+function bostaKontrol() {
+  clearTimeout(_bostaTimer); _bostaTimer = null;
+  if (!state.token) return;
+  const gecen = Date.now() - _sonEtkinlik;
+  if (gecen >= BOSTA_SURE_MS) { bostaCikis(); return; }
+  _bostaTimer = setTimeout(bostaKontrol, BOSTA_SURE_MS - gecen + 500);
+}
+function bostaBaslat() { _sonEtkinlik = Date.now(); bostaKontrol(); }
+function bostaCikis() {
+  try { if (typeof stopScanner === 'function') stopScanner(); } catch (e) {}
+  if (state.token) {
+    fetch(BASE + '/logout', { method: 'POST', keepalive: true, headers: { 'apikey': ANON, 'Authorization': 'Bearer ' + state.token } }).catch(function () {});
+  }
+  logout();
+  const eb = $('loginErr');
+  if (eb) { eb.textContent = 'Hareketsizlik nedeniyle (5 dakika) oturumunuz kapatıldı. Lütfen tekrar giriş yapın.'; eb.style.display = 'block'; }
+}
+['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel', 'click', 'scroll', 'input'].forEach(function (ev) {
+  window.addEventListener(ev, function () { _sonEtkinlik = Date.now(); }, { passive: true, capture: true });
+});
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') bostaKontrol(); });
+window.addEventListener('focus', bostaKontrol);
 function logout() {
+  clearTimeout(_bostaTimer); _bostaTimer = null; clearInterval(bildirimTimer); clearTimeout(_panoRefreshTimer);
   localStorage.removeItem('iris_token'); localStorage.removeItem('iris_ad'); localStorage.removeItem('iris_rol'); localStorage.removeItem('iris_onay_yetkisi');
   localStorage.removeItem('iris_super_admin'); localStorage.removeItem('iris_izinler');
   state.token = null;
@@ -3168,8 +3194,9 @@ async function boot() {
   loadDashboard();
   bildirimYukle();
   clearInterval(bildirimTimer);
-  bildirimTimer = setInterval(function () { if (document.visibilityState === 'visible' && !window._oturumGecersiz) bildirimYukle(); }, 60000);
+  bildirimTimer = setInterval(function () { if (document.visibilityState === 'visible' && !window._oturumGecersiz) bildirimYukle(); }, 300000);
   offlineRozetGuncelle();
+  bostaBaslat();
 }
 
 
@@ -4029,7 +4056,6 @@ function goView(name) {
   if (name === 'veriindirme') { viFiltreleriGuncelle(); }
   if (_trfGit) shModSec('TRANSFER');
   if (name === 'talep') loadRequests();
-  if (name === 'kritik') loadCriticalStock();
   if (name === 'raf') rfListeCiz();
   if (name === 'sayim' && state.rol === 'admin') syBekleyenYukle();
   if (name === 'stokzimmet') { szSelectleriDoldur(); szListeYukle(); }
@@ -4709,7 +4735,7 @@ let _dashBekleyen = null, _dashZaman = 0, _dashYazma = -1;
 async function loadDashboard(zorla) {
   const yazma = window._apiYazmaSayaci || 0;
   // Veri taze (45 sn) ve aradan yazma islemi olmadiysa agi hic kullanma: hafizadakiyle aninda ciz
-  if (zorla !== true && PN.d && _dashYazma === yazma && (Date.now() - _dashZaman) < 45000) { pnRenderAll(); planPanoYenileme(); return; }
+  if (zorla !== true && PN.d && _dashYazma === yazma && (Date.now() - _dashZaman) < 300000) { pnRenderAll(); planPanoYenileme(); return; }
   if (_dashBekleyen) return _dashBekleyen;   // ayni anda ikinci istek gitmez (giriste boot + goView)
   _dashBekleyen = (async function () {
     try {
@@ -4724,21 +4750,13 @@ async function loadDashboard(zorla) {
   })();
   return _dashBekleyen;
 }
-function planPanoYenileme() {
-  clearTimeout(_panoRefreshTimer);
-  if (!$('panoOtoYenile') || !$('panoOtoYenile').checked) return;
-  if (!$('view-pano').classList.contains('active')) return;
-  if (document.visibilityState === 'hidden') return;   // arka plandaki sekme yenileme yapmaz
-  if (window._oturumGecersiz) return;                // suresi dolmus oturumla bosuna sunucuya gitme
-  _panoRefreshTimer = setTimeout(function () { loadDashboard(true); }, 30000);
-}
+// Kota tasarrufu: Ana Sayfa otomatik yenilenmez; yalnizca giriste/ekrana girisde (5 dk onbellek) ve 'Yenile' dugmesiyle yuklenir.
+function planPanoYenileme() { clearTimeout(_panoRefreshTimer); }
 document.addEventListener('visibilitychange', function () {
-  if (document.visibilityState === 'hidden') { clearTimeout(_panoRefreshTimer); return; }
-  const pano = $('view-pano') && $('view-pano').classList.contains('active') && $('panoOtoYenile') && $('panoOtoYenile').checked;
-  if (pano && Date.now() - _dashZaman > 30000) loadDashboard(true); else planPanoYenileme();
-  if (state.token && !window._oturumGecersiz && Date.now() - (window._bildirimZaman || 0) > 60000) bildirimYukle();
+  if (document.visibilityState === 'hidden') return;
+  if (state.token && !window._oturumGecersiz && Date.now() - (window._bildirimZaman || 0) > 300000) bildirimYukle();
 });
-document.addEventListener('change', function(e){ if (e.target && e.target.id === 'panoOtoYenile') planPanoYenileme(); });
+document.addEventListener('click', function(e){ if (e.target && e.target.id === 'panoYenileBtn') loadDashboard(true); });
 
 // Pano olayları (tek noktadan, olay devri)
 document.addEventListener('click', function(e) {
